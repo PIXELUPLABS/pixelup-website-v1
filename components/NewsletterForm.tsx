@@ -16,7 +16,13 @@ const initialValues = { name: "", email: "" };
 type FieldName = keyof typeof initialValues;
 type Status = "idle" | "submitting" | "success" | "error";
 
-export function NewsletterForm() {
+export function NewsletterForm({
+  redirectTo,
+}: {
+  /** Where to send the visitor once the signup is saved. The footer sends them
+      to designforb2b.com, the library its copy promises. */
+  redirectTo?: string;
+} = {}) {
   const [values, setValues] = useState(initialValues);
   const [status, setStatus] = useState<Status>("idle");
   const isComplete = Object.values(values).every((value) => value.trim() !== "");
@@ -42,6 +48,8 @@ export function NewsletterForm() {
       if (!res.ok) throw new Error("Submit failed");
       setStatus("success");
       setValues(initialValues);
+      // Same tab, not window.open: a popup opened after an await gets blocked.
+      if (redirectTo) window.location.assign(redirectTo);
     } catch {
       setStatus("error");
     }
@@ -76,7 +84,7 @@ export function NewsletterForm() {
         <button
           type="submit"
           disabled={!isComplete || status === "submitting"}
-          aria-label="Subscribe to newsletter"
+          aria-label={redirectTo ? "Get the B2B website library" : "Subscribe to newsletter"}
           className={`shrink-0 transition-opacity ${
             isComplete && status !== "submitting"
               ? "cursor-pointer hover:opacity-70"
@@ -96,7 +104,7 @@ export function NewsletterForm() {
       </div>
       {status === "success" && (
         <p className="text-[14px] font-normal text-white/60">
-          Thanks, you&apos;re subscribed.
+          {redirectTo ? "Thanks, taking you to the library…" : "Thanks, you're subscribed."}
         </p>
       )}
       {status === "error" && (

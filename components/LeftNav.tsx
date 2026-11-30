@@ -24,6 +24,7 @@ export function LeftNav({
   headingFontClassName = "",
   variant = "default",
   testimonials,
+  testimonialsDesktopOnly = false,
   showCtaButtons = true,
 }: {
   heading?: React.ReactNode;
@@ -48,6 +49,10 @@ export function LeftNav({
   variant?: "default" | "clients";
   /** Cross-fading testimonial card below the trusted strip (/call). */
   testimonials?: Testimonial[];
+  /** Hide the testimonial card below `desk`, for pages that place their own
+      mobile copy further down (/call puts it under the booking embed so the
+      embed sits right below the trusted strip). */
+  testimonialsDesktopOnly?: boolean;
   /** /call drops the CTAs: the page itself is the booking embed, so the
       sidebar ends on proof instead of a competing action. */
   showCtaButtons?: boolean;
@@ -119,7 +124,11 @@ export function LeftNav({
           </div>
         )}
         {testimonials && testimonials.length > 0 && (
-          <div className="fade-up [animation-delay:350ms]">
+          <div
+            className={`fade-up [animation-delay:350ms] ${
+              testimonialsDesktopOnly ? "hidden desk:block" : ""
+            }`}
+          >
             <TestimonialSlider testimonials={testimonials} />
           </div>
         )}

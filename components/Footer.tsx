@@ -116,13 +116,14 @@ export function Footer() {
             <div className="flex flex-col gap-8 p-6 desk:h-full desk:justify-between desk:border-l-[0.5px] desk:border-hairline">
               <div className="flex flex-col gap-8">
                 {/* No uppercase column label here (unlike the other two columns) —
-                    the copy names the newsletter itself. text-pretty keeps the
-                    last line from dropping to a single orphaned word. */}
+                    the copy names the offer itself. text-pretty keeps the
+                    last line from dropping to a single orphaned word. Signups
+                    still land in the newsletter list, then go on to
+                    designforb2b.com, the library the copy promises. */}
                 <p className="text-pretty text-[14px] font-normal leading-[150%] text-white/60">
-                  Design strategies that work for enterprise companies, written by
-                  Daksh. Two emails a month, no spam.
+                  110+ B2B websites that convert, broken down section by section.
                 </p>
-                <NewsletterForm />
+                <NewsletterForm redirectTo={DESIGN_FOR_B2B_URL} />
               </div>
               {/* Muted so it reads as a legal footnote under the signup rather
                   than a link in the newsletter copy. Pinned to the bottom on

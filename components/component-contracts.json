@@ -41,6 +41,7 @@
       "headingFontClassName": "string prop, extra className applied only to the <h1> — e.g. a next/font className to swap the heading's font on a single page without touching the site-wide font-display.",
       "variant": "default keeps the shared 405px sidebar and standard hero rhythm; clients uses the supplied Figma proportions: a responsive 431px desktop sidebar, 32px heading/description gap, 40px desktop heading, and 16px description.",
       "testimonials": "Testimonial[] prop (lib/testimonials.ts). When set, a TestimonialSlider renders directly below TrustedStrip. /call passes callPageTestimonials.",
+      "testimonialsDesktopOnly": "boolean prop, default false. true hides the sidebar's TestimonialSlider below desk, for a page that renders its own mobile copy further down. /call sets it and places the card under CalEmbed on mobile, so the booking embed sits right below TrustedStrip.",
       "showCtaButtons": "boolean prop, default true. /call sets it false: the page is already the booking embed, so the sidebar ends on the ticker + testimonial card instead of a competing action."
     },
     "states": {
@@ -221,7 +222,7 @@
       "typography.size.14 (quote, name), typography.size.12 (role)",
       "@keyframes testimonial-progress (app/globals.css)"
     ],
-    "when_to_use": "Through LeftNav's testimonials prop, where it sits directly below TrustedStrip. Currently /call only, which also drops CtaButtons.",
+    "when_to_use": "Through LeftNav's testimonials prop, where it sits directly below TrustedStrip. Currently /call only, which also drops CtaButtons and, on mobile, moves the card below CalEmbed via testimonialsDesktopOnly plus a desk:hidden copy in the page.",
     "do_not": [
       "When a quote's wording is adapted, keep the Contra original in a comment beside it (see Greptile) so the attributed text can always be checked against what the client wrote.",
       "Don't size the card to the active slide. All slides share one grid cell so the card holds the tallest quote's height and the sidebar never jumps between quotes. Mind that height when adding a long quote: the card is sized by the longest one, and the /call sidebar is a fixed viewport-height column.",
@@ -262,7 +263,7 @@
   "Footer": {
     "file": "components/Footer.tsx",
     "category": "layout",
-    "description": "Site footer: four columns (brand/tagline + copyright, Quick Links with SocialLinks pinned below, Case Studies, newsletter blurb + NewsletterForm with Privacy Policy pinned below) over a full-width Union wordmark row.",
+    "description": "Site footer: four columns (brand/tagline + copyright, Quick Links with SocialLinks pinned below, Case Studies, B2B website library blurb + NewsletterForm with Privacy Policy pinned below) over a full-width Union wordmark row. The form saves the signup to the newsletter list, then its redirectTo prop sends the visitor to designforb2b.com in the same tab.",
     "status": "Live. Rendered on app/page.tsx, app/blog/page.tsx, app/explorations/page.tsx, app/call/page.tsx, blog/BlogPostPage.tsx and case-study/CaseStudyPage.tsx.",
     "variants": ["none"],
     "states": {

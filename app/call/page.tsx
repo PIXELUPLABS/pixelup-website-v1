@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CalEmbed } from "@/components/CalEmbed";
 import { Footer } from "@/components/Footer";
 import { LeftNav } from "@/components/LeftNav";
+import { TestimonialSlider } from "@/components/TestimonialSlider";
 import { callPageTestimonials } from "@/lib/testimonials";
 
 export const metadata: Metadata = {
@@ -26,6 +27,7 @@ export default function CallPage() {
           subheading="Brands, Websites and product design that leaves a lasting impression."
           balanceHero
           testimonials={callPageTestimonials}
+          testimonialsDesktopOnly
           showCtaButtons={false}
         />
         {/* `main` — this is the page's primary content region. */}
@@ -35,6 +37,12 @@ export default function CallPage() {
         >
           <CalEmbed />
         </main>
+        {/* Mobile only: the testimonial card moves below the booking embed so
+            the embed sits right under the trusted strip. On desktop it stays in
+            the sidebar (LeftNav hides its own copy below `desk`). */}
+        <div className="desk:hidden">
+          <TestimonialSlider testimonials={callPageTestimonials} />
+        </div>
       </div>
       <Footer />
     </>
