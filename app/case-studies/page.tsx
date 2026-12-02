@@ -35,7 +35,7 @@ export default function CaseStudiesPage() {
         </p> */}
       </header>
       <CaseStudyList entries={caseStudyShowcase} />
-      <ClientReviews className="-mb-8" />
+      <ClientReviews layout="page" className="-mb-8" />
       <div className="-mx-4 -mb-4 desk:-mx-5 desk:-mb-5">
         <Footer />
       </div>

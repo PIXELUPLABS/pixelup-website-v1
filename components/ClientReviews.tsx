@@ -11,37 +11,60 @@ import { reviewsId } from "./reviews-anchor";
 
 /**
  * Where the section sits, which sets its grid:
- * - "column": inside a page's padded content column (homepage, /clients,
- *   /blog, blog posts, /case-studies, /faq, /swipe). Same 45/55 split and
- *   desk:pl-5 offset as BlogFaq, so the quotes' right column lines up with
- *   the FAQ accordion's; the slider draws its own rule between the pair.
- *   That rule runs to the section's bottom edge, which must meet the next
- *   hairline (BlogFaq's top rule, the Footer box): in a gap-8 column the
- *   page passes className="-mb-8" to close the gap, as on the case studies,
- *   where the centre rule never breaks.
- * - "inset": inside a case study, whose layout already draws the centre rule.
+ * - "sidebar": in the content column beside a sidebar and its divider
+ *   (homepage, /clients, /blog, blog posts). Same 45/55 split as BlogFaq.
+ * - "page": in a full-width page with p-4 / desk:p-5 padding (/case-studies,
+ *   /faq, /swipe inside its px-4 / desk:px-5 wrapper).
+ * - "inset": inside a case study, whose layout draws the centre rule.
  *   50/50 with 24px cell padding, like SectionShell's rows.
+ *
+ * Every hairline meets the lines around it, as on the case studies: in
+ * "sidebar" and "page" the section bleeds through its column's padding with
+ * negative margins (to the sidebar divider and the page edge) and its cells
+ * put the padding back, so the text stays on the column's edges. BlogFaq's
+ * rules are the agreed exception and stay inside the padding. The slider's own rule between the pair runs to the section's
+ * bottom edge, which must meet the next hairline (BlogFaq's top rule, the
+ * Footer box): in a gap-8 column the page passes className="-mb-8".
  */
-type Layout = "column" | "inset";
+type Layout = "sidebar" | "page" | "inset";
+
+const columnCommon = {
+  section: "pt-8",
+  header: "flex flex-col gap-6 desk:flex-row desk:gap-0",
+  heading:
+    "tracking-display text-[24px] font-medium leading-tight text-white desk:text-[40px]",
+  track: "mt-8",
+  controls: "",
+};
 
 const grid = {
-  column: {
-    section: "pt-8",
-    header: "flex flex-col gap-6 desk:flex-row desk:gap-0",
-    headingCell: "desk:w-[45%] desk:pr-5",
-    introCell: "desk:w-[55%] desk:pl-5",
-    heading:
-      "tracking-display text-[24px] font-medium leading-tight text-white desk:text-[40px]",
-    track: "mt-8",
-    left: "py-8 desk:w-[45%] desk:pr-5 desk:border-r-[0.5px] desk:border-hairline",
-    right: "py-8 desk:w-[55%] desk:pl-5",
-    filler: "desk:w-[55%] py-8 desk:pl-5",
-    controls: "",
-    counter: "w-1/2 pt-6 pb-8 desk:w-[45%] desk:pr-5 desk:border-r-[0.5px] desk:border-hairline",
-    arrows: "w-1/2 pt-6 pb-8 desk:w-[55%] desk:pl-5",
+  sidebar: {
+    ...columnCommon,
+    bleed: "-mx-4 desk:-ml-4 desk:-mr-5",
+    headingCell: "px-4 desk:w-[45%] desk:pl-4 desk:pr-5",
+    introCell: "px-4 desk:w-[55%] desk:px-5",
+    left: "px-4 py-8 desk:w-[45%] desk:pl-4 desk:pr-5 desk:border-r-[0.5px] desk:border-hairline",
+    right: "px-4 py-8 desk:w-[55%] desk:px-5",
+    filler: "py-8 desk:w-[55%] desk:px-5",
+    counter:
+      "w-1/2 pl-4 pt-6 pb-8 desk:w-[45%] desk:pl-4 desk:pr-5 desk:border-r-[0.5px] desk:border-hairline",
+    arrows: "w-1/2 pr-4 pt-6 pb-8 desk:w-[55%] desk:px-5",
+  },
+  page: {
+    ...columnCommon,
+    bleed: "-mx-4 desk:-mx-5",
+    headingCell: "px-4 desk:w-[45%] desk:px-5",
+    introCell: "px-4 desk:w-[55%] desk:px-5",
+    left: "px-4 py-8 desk:w-[45%] desk:px-5 desk:border-r-[0.5px] desk:border-hairline",
+    right: "px-4 py-8 desk:w-[55%] desk:px-5",
+    filler: "py-8 desk:w-[55%] desk:px-5",
+    counter:
+      "w-1/2 pl-4 pt-6 pb-8 desk:w-[45%] desk:px-5 desk:border-r-[0.5px] desk:border-hairline",
+    arrows: "w-1/2 pr-4 pt-6 pb-8 desk:w-[55%] desk:px-5",
   },
   inset: {
     section: "",
+    bleed: "",
     header: "flex flex-col desk:flex-row",
     headingCell: "p-6 desk:w-1/2",
     introCell: "px-6 pb-6 desk:w-1/2 desk:p-6",
@@ -119,9 +142,9 @@ function Source({ review }: { review: Testimonial }) {
 }
 
 /**
- * The reviewer's photo, round like the case study testimonial's headshot.
- * Greyscale until its review is hovered, so photos from different sources sit
- * on the page as one set. The name beside it is the text alternative.
+ * The reviewer's photo, round like the case study testimonial's headshot,
+ * in full colour with no hover effect (Arjun, 2026-12-02). The name beside
+ * it is the text alternative.
  * Without a photo, the reviewer's initials fill the same circle.
  */
 function Person({ review, className = "" }: { review: Testimonial; className?: string }) {
@@ -139,7 +162,7 @@ function Person({ review, className = "" }: { review: Testimonial; className?: s
             alt=""
             fill
             sizes="48px"
-            className={`object-cover grayscale transition-[filter] duration-300 group-hover/review:grayscale-0 motion-reduce:transition-none ${
+            className={`object-cover ${
               photoFrameBySlug[review.slug] ?? ""
             }`}
           />
@@ -178,7 +201,7 @@ function ratingLabel(source: ReviewSource) {
  * review pages.
  */
 export function ClientReviews({
-  layout = "column",
+  layout = "sidebar",
   reviews = clientReviews,
   lead,
   className = "",
@@ -207,7 +230,7 @@ export function ClientReviews({
     <section
       id={reviewsId}
       aria-labelledby="reviews-heading"
-      className={`w-full scroll-mt-16 border-t-[0.5px] border-hairline ${g.section} ${className}`}
+      className={`scroll-mt-16 border-t-[0.5px] border-hairline ${g.section} ${g.bleed} ${className}`}
     >
       <div className={g.header}>
         <div className={g.headingCell}>
@@ -243,7 +266,7 @@ export function ClientReviews({
             return (
               <li
                 key={review.slug}
-                className={`group/review flex w-full shrink-0 snap-start ${
+                className={`flex w-full shrink-0 snap-start ${
                   left ? g.left : `${g.right} desk:snap-align-none`
                 }`}
               >

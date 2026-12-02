@@ -233,7 +233,7 @@
   "ClientReviews": {
     "file": "components/ClientReviews.tsx (track and controls: components/ReviewSlider.tsx)",
     "category": "interactive",
-    "description": "The site-wide reviews section, \"What our clients say\": a heading row with the H2 and one line giving the two public ratings (Contra, Clutch, each linked), then a slider of hairline cells, two to a view from desk up and one below it. Each cell: client wordmark (white, 70%) with a mono source link (Contra, Clutch or X) at the right, the quote (16px, 20px from desk), and the reviewer's real photo (48px round, hairline ring, greyscale until hovered) with name and role on the bottom edge; no photo shows initials. Under the track, a mono counter (first slide in view / total) and previous / next buttons. A native scroll-snap row, so swipes and trackpads work without script; the buttons move one full view, and from desk up only the left slide of each pair is a snap point. An odd count closes on a filler slide linking to both review pages (desk only). The section has id=\"reviews\": the Navbar's Testimonials link goes there.",
+    "description": "The site-wide reviews section, \"What our clients say\": a heading row with the H2 and one line giving the two public ratings (Contra, Clutch, each linked), then a slider of hairline cells, two to a view from desk up and one below it. Each cell: client wordmark (white, 70%) with a mono source link (Contra, Clutch or X) at the right, the quote (16px, 20px from desk), and the reviewer's real photo (48px round, hairline ring, in colour, no hover effect) with name and role on the bottom edge; no photo shows initials. Under the track, a mono counter (first slide in view / total) and previous / next buttons. A native scroll-snap row, so swipes and trackpads work without script; the buttons move one full view, and from desk up only the left slide of each pair is a snap point. An odd count closes on a filler slide linking to both review pages (desk only). The section has id=\"reviews\": the Navbar's Testimonials link goes there.",
     "variants": [
       "layout=\"column\" (default): inside a page's padded content column. 45/55 split with the desk:pl-5 offset, like BlogFaq; draws its own rule between the pair.",
       "layout=\"inset\": inside a case study (story or legacy), whose layout draws the centre rule. 50/50, 24px cell padding, SectionShell's heading size."
@@ -244,7 +244,6 @@
     "states": {
       "default": "First view; previous disabled (30% opacity).",
       "end": "Last view; next disabled.",
-      "hover (a review)": "Its photo goes from greyscale to colour, 300ms; reduced motion drops the transition.",
       "reduced-motion": "The arrows jump instead of smooth-scrolling."
     },
     "tokens_used": [
