@@ -21,8 +21,8 @@ import { reviewsId } from "./reviews-anchor";
  * Every hairline meets the lines around it, as on the case studies: in
  * "sidebar" and "page" the section bleeds through its column's padding with
  * negative margins (to the sidebar divider and the page edge) and its cells
- * put the padding back, so the text stays on the column's edges. BlogFaq's
- * rules are the agreed exception and stay inside the padding. The slider's own rule between the pair runs to the section's
+ * put the padding back, so the text stays on the column's edges. BlogFaq
+ * bleeds its top rule the same way. The slider's own rule between the pair runs to the section's
  * bottom edge, which must meet the next hairline (BlogFaq's top rule, the
  * Footer box): in a gap-8 column the page passes className="-mb-8".
  */
