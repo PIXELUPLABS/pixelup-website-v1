@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { navLinks } from "./Navbar";
+import { jumpToReviews } from "./reviews-anchor";
 
 // Hamburger shown only on mobile (< desk). Toggles a small links panel.
 export function MobileMenu() {
@@ -44,7 +45,10 @@ export function MobileMenu() {
               <Link
                 key={item.label}
                 href={item.href}
-                onClick={() => setOpen(false)}
+                onClick={(event) => {
+                  jumpToReviews(event, item.href);
+                  setOpen(false);
+                }}
                 aria-current={pathname === item.href ? "page" : undefined}
                 className={`rounded-[2px] px-3 py-2.5 text-[14px] font-medium uppercase tracking-[-0.02em] ${
                   pathname === item.href ? "text-white" : "text-white/70 hover:bg-white/5"

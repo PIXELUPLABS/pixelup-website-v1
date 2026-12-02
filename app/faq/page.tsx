@@ -6,6 +6,7 @@ import {
   FaqTabsProvider,
 } from "@/components/faq/FaqTabs";
 import { Footer } from "@/components/Footer";
+import { ClientReviews } from "@/components/ClientReviews";
 import { faqCategories, faqPageSchema } from "@/lib/faq";
 import { withOpenGraph } from "@/lib/open-graph";
 import { siteUpdated } from "@/lib/site-dates";
@@ -82,6 +83,10 @@ export default function FaqPage() {
             </div>
           </div>
         </section>
+        {/* pb-8: the slider controls' breathing room above the Footer. */}
+        <div className="pb-8">
+          <ClientReviews />
+        </div>
         {/* Cancels main's padding so the Footer spans the page, as on /case-studies. */}
         <div className="-mx-4 -mb-4 desk:-mx-5 desk:-mb-5">
           <Footer />

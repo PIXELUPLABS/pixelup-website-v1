@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
+import { ClientReviews } from "@/components/ClientReviews";
 import { DirectoryBadges } from "@/components/swipe/DirectoryBadges";
 import { SwipeExplorer } from "@/components/swipe/SwipeExplorer";
 import { siteUpdated } from "@/lib/site-dates";
@@ -141,6 +142,10 @@ export default function SwipePage() {
         intro={<SwipeIntro />}
       >
         <DirectoryBadges />
+        {/* The explorer's <main> has no side padding: match the badges'. */}
+        <div className="px-4 pb-8 desk:px-5">
+          <ClientReviews />
+        </div>
         <Footer />
       </SwipeExplorer>
     </div>

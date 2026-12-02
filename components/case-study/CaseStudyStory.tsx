@@ -12,6 +12,7 @@ import { Emphasis, hasEmphasis } from "./Emphasis";
 import { EndCta } from "./EndCta";
 import { InlineCta } from "./InlineCta";
 import { MoreProjects } from "./MoreProjects";
+import { ClientReviews } from "../ClientReviews";
 import { SectionShell } from "./SectionShell";
 
 /**
@@ -471,6 +472,9 @@ export function CaseStudyStory({ study }: { study: CaseStudy }) {
               />
             );
           })}
+
+          {/* The reviews open with this study's own client. */}
+          <ClientReviews layout="inset" lead={study.slug} />
 
           {study.endCta && <EndCta endCta={study.endCta} />}
 

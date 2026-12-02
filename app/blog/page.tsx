@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ClientReviews } from "@/components/ClientReviews";
 import { BlogFaq } from "@/components/blog/BlogFaq";
 import { BlogFilterProvider } from "@/components/blog/BlogFilterContext";
 import { BlogList } from "@/components/blog/BlogList";
@@ -36,6 +37,7 @@ export default async function BlogPage() {
         />
         <main className="flex min-w-0 flex-1 flex-col gap-8">
           <BlogList posts={posts} />
+          <ClientReviews />
           <BlogFaq />
           {/* This row's own p-5 insets main's right edge from the true
               viewport edge — BlogList/BlogFaq are fine keeping that inset,

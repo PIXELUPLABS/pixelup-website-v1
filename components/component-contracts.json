@@ -230,6 +230,39 @@
     ]
   },
 
+  "ClientReviews": {
+    "file": "components/ClientReviews.tsx (track and controls: components/ReviewSlider.tsx)",
+    "category": "interactive",
+    "description": "The site-wide reviews section, \"What our clients say\": a heading row with the H2 and one line giving the two public ratings (Contra, Clutch, each linked), then a slider of hairline cells, two to a view from desk up and one below it. Each cell: client wordmark (white, 70%) with a mono source link (Contra, Clutch or X) at the right, the quote (16px, 20px from desk), and the reviewer's real photo (48px round, hairline ring, greyscale until hovered) with name and role on the bottom edge; no photo shows initials. Under the track, a mono counter (first slide in view / total) and previous / next buttons. A native scroll-snap row, so swipes and trackpads work without script; the buttons move one full view, and from desk up only the left slide of each pair is a snap point. An odd count closes on a filler slide linking to both review pages (desk only). The section has id=\"reviews\": the Navbar's Testimonials link goes there.",
+    "variants": [
+      "layout=\"column\" (default): inside a page's padded content column. 45/55 split with the desk:pl-5 offset, like BlogFaq; draws its own rule between the pair.",
+      "layout=\"inset\": inside a case study (story or legacy), whose layout draws the centre rule. 50/50, 24px cell padding, SectionShell's heading size."
+    ],
+    "props": {
+      "lead": "A testimonial slug to open the slider with. Every case study passes its own slug, so the first quote is from the client the page is about; a client with no quote keeps the default order."
+    },
+    "states": {
+      "default": "First view; previous disabled (30% opacity).",
+      "end": "Last view; next disabled.",
+      "hover (a review)": "Its photo goes from greyscale to colour, 300ms; reduced motion drops the transition.",
+      "reduced-motion": "The arrows jump instead of smooth-scrolling."
+    },
+    "tokens_used": [
+      "color.neutral.hairline",
+      "color.neutral.button-dark (arrow buttons)",
+      "color.neutral.muted-65 (intro)",
+      "radius.sm (arrow buttons)",
+      "radius.full (photos)"
+    ],
+    "when_to_use": "Every page except /call (its sidebar has TestimonialSlider) and pages with their own shell or no reviews context (/explorations, /referral, /privacy, /process, /next): homepage, /clients and /blog above BlogFaq; blog posts, /case-studies, /faq and /swipe above the Footer; case studies before EndCta. Reviews live in lib/testimonials.ts (clientReviews, reviewSources).",
+    "do_not": [
+      "Use only a real photo of the reviewer, saved locally in public/media: never hotlinked, no stock or generated faces. A photo framed wider than a headshot gets an entry in photoFrameBySlug.",
+      "Only public reviews (Contra, Clutch, a client's own X post), quotes the client approved in writing, or quotes a case study already carries. Note any edit to a quote in a comment beside it, with the original.",
+      "No autoplay: some quotes run to 70 words.",
+      "No Review or AggregateRating JSON-LD for these: self-serving reviews are not eligible for review rich results."
+    ]
+  },
+
   "MobileMenu": {
     "file": "components/MobileMenu.tsx",
     "category": "interactive",

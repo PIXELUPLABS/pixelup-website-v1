@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { CallButton } from "./CallButton";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
+import { jumpToReviews, reviewsHref } from "./reviews-anchor";
 
 export const navLinks: { label: string; href: string | null }[] = [
   // { label: "About", href: null },
@@ -13,7 +14,8 @@ export const navLinks: { label: string; href: string | null }[] = [
   { label: "Explorations", href: "/explorations" },
   { label: "Clients", href: "/clients" },
   // { label: "Services", href: null },
-  { label: "Blog", href: "/blog" },
+  // Blog was here until 2026-12-02; it stays in the Footer.
+  { label: "Testimonials", href: reviewsHref },
   { label: "Referral", href: "/referral" },
 ];
 
@@ -42,6 +44,7 @@ export function Navbar() {
                 <Link
                   key={item.label}
                   href={item.href}
+                  onClick={(event) => jumpToReviews(event, item.href)}
                   aria-current={pathname === item.href ? "page" : undefined}
                   className={`-mx-1.5 -my-1 px-0.5 py-px font-display text-[13px] font-medium uppercase tracking-[-0.02em] transition-colors hover:bg-accent ${
                     pathname === item.href

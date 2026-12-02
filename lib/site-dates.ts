@@ -19,19 +19,19 @@
 export const siteUpdated = {
   /** /referral: app/referral/page.tsx and lib/referral.ts. */
   referral: "2026-11-07",
-  home: "2026-11-23",
+  home: "2026-12-02",
   call: "2026-10-07",
   explorations: "2026-09-30",
-  clients: "2026-11-26",
+  clients: "2026-12-02",
   privacy: "2026-11-05",
   /** /faq: lib/faq.ts. Its FAQPage `datePublished` stays pinned to 2026-10-27 in lib/faq.ts. */
-  faq: "2026-11-20",
+  faq: "2026-12-02",
   /** The /case-studies index only. Each study carries its own published /
       updated dates on `publication` in lib/case-studies.ts. */
-  caseStudies: "2026-11-23",
+  caseStudies: "2026-12-02",
   /** Swipe by PIXELUP LABS. Live but deliberately unlisted: noindex, out of
       the sitemap, and unlinked (it exists for tool directory listings). */
-  swipe: "2026-10-22",
+  swipe: "2026-12-02",
 } as const;
 
 /** First public commit of the site — used as `datePublished` on the homepage. */

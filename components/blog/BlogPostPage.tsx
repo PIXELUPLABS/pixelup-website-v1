@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { stegaClean } from "@sanity/client/stega";
 import { Footer } from "@/components/Footer";
+import { ClientReviews } from "@/components/ClientReviews";
 import { SocialLinks } from "@/components/SocialLinks";
 import {
   authorName,
@@ -429,6 +430,7 @@ export function BlogPostPage({
             </>
           )}
         </div>
+        <ClientReviews />
         {/* Same treatment as /blog's Footer wrapper — cancels the row's
             p-5 on this wrapper only, so Footer fills the extra space via
             its own w-full without needing any change to Footer itself. */}

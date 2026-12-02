@@ -1,4 +1,5 @@
 import { BlogFaq } from "@/components/blog/BlogFaq";
+import { ClientReviews } from "@/components/ClientReviews";
 import { Footer } from "@/components/Footer";
 import { LeftNav } from "@/components/LeftNav";
 import { Showcase } from "@/components/Showcase";
@@ -104,6 +105,7 @@ export default function Home() {
               </div>
             </div>
           </section>
+          <ClientReviews />
           <BlogFaq />
           {/* Same treatment as /blog's Footer wrapper — cancels the row's
               p-5 on this wrapper only, so Footer fills the extra space via

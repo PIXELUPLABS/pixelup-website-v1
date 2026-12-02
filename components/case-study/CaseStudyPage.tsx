@@ -14,6 +14,7 @@ import { CaseStudyStory } from "./CaseStudyStory";
 import { ClientInfo } from "./ClientInfo";
 import { EndCta } from "./EndCta";
 import { MoreProjects } from "./MoreProjects";
+import { ClientReviews } from "../ClientReviews";
 import { SectionShell } from "./SectionShell";
 
 function LegacyCaseStudy({ study }: { study: CaseStudy }) {
@@ -73,6 +74,9 @@ function LegacyCaseStudy({ study }: { study: CaseStudy }) {
               ))}
             </>
           )}
+
+          {/* The reviews open with this study's own client. */}
+          <ClientReviews layout="inset" lead={study.slug} />
 
           {study.endCta && <EndCta endCta={study.endCta} />}
 

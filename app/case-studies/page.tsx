@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CaseStudyList } from "@/components/case-studies/CaseStudyList";
 import { Footer } from "@/components/Footer";
+import { ClientReviews } from "@/components/ClientReviews";
 import { caseStudyShowcase } from "@/lib/case-studies-showcase";
 import { withOpenGraph } from "@/lib/open-graph";
 
@@ -34,6 +35,10 @@ export default function CaseStudiesPage() {
         </p> */}
       </header>
       <CaseStudyList entries={caseStudyShowcase} />
+      {/* pb-8: the slider controls' breathing room above the Footer. */}
+      <div className="pb-8">
+        <ClientReviews />
+      </div>
       <div className="-mx-4 -mb-4 desk:-mx-5 desk:-mb-5">
         <Footer />
       </div>
