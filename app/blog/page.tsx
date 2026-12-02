@@ -37,7 +37,7 @@ export default async function BlogPage() {
         />
         <main className="flex min-w-0 flex-1 flex-col gap-8">
           <BlogList posts={posts} />
-          <ClientReviews />
+          <ClientReviews className="-mb-8" />
           <BlogFaq />
           {/* This row's own p-5 insets main's right edge from the true
               viewport edge — BlogList/BlogFaq are fine keeping that inset,

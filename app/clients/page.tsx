@@ -75,7 +75,7 @@ export default function ClientsPage() {
         />
         <main className="flex min-w-0 flex-1 flex-col gap-8">
           <ClientRoster clients={clients} />
-          <ClientReviews />
+          <ClientReviews className="-mb-8" />
           <BlogFaq />
           <div className="-mx-4 -mb-4 desk:-mr-5 desk:-mb-5 desk:-ml-4">
             <Footer />

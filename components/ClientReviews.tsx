@@ -15,6 +15,10 @@ import { reviewsId } from "./reviews-anchor";
  *   /blog, blog posts, /case-studies, /faq, /swipe). Same 45/55 split and
  *   desk:pl-5 offset as BlogFaq, so the quotes' right column lines up with
  *   the FAQ accordion's; the slider draws its own rule between the pair.
+ *   That rule runs to the section's bottom edge, which must meet the next
+ *   hairline (BlogFaq's top rule, the Footer box): in a gap-8 column the
+ *   page passes className="-mb-8" to close the gap, as on the case studies,
+ *   where the centre rule never breaks.
  * - "inset": inside a case study, whose layout already draws the centre rule.
  *   50/50 with 24px cell padding, like SectionShell's rows.
  */
@@ -33,8 +37,8 @@ const grid = {
     right: "py-8 desk:w-[55%] desk:pl-5",
     filler: "desk:w-[55%] py-8 desk:pl-5",
     controls: "",
-    counter: "w-1/2 pt-6 desk:w-[45%] desk:pr-5 desk:border-r-[0.5px] desk:border-hairline",
-    arrows: "w-1/2 pt-6 desk:w-[55%] desk:pl-5",
+    counter: "w-1/2 pt-6 pb-8 desk:w-[45%] desk:pr-5 desk:border-r-[0.5px] desk:border-hairline",
+    arrows: "w-1/2 pt-6 pb-8 desk:w-[55%] desk:pl-5",
   },
   inset: {
     section: "",
@@ -177,6 +181,7 @@ export function ClientReviews({
   layout = "column",
   reviews = clientReviews,
   lead,
+  className = "",
 }: {
   layout?: Layout;
   /** Defaults to clientReviews (lib/testimonials.ts). */
@@ -184,6 +189,8 @@ export function ClientReviews({
   /** A testimonial slug to open the slider with: a case study passes its own
       slug, so the first quote is from the client the page is about. */
   lead?: string;
+  /** "-mb-8" in a gap-8 column, so the section meets the next hairline. */
+  className?: string;
 }) {
   const shown = [
     ...reviews.filter((review) => review.slug === lead),
@@ -200,7 +207,7 @@ export function ClientReviews({
     <section
       id={reviewsId}
       aria-labelledby="reviews-heading"
-      className={`w-full scroll-mt-16 border-t-[0.5px] border-hairline ${g.section}`}
+      className={`w-full scroll-mt-16 border-t-[0.5px] border-hairline ${g.section} ${className}`}
     >
       <div className={g.header}>
         <div className={g.headingCell}>

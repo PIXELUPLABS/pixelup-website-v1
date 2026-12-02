@@ -430,7 +430,7 @@ export function BlogPostPage({
             </>
           )}
         </div>
-        <ClientReviews />
+        <ClientReviews className="-mb-8" />
         {/* Same treatment as /blog's Footer wrapper — cancels the row's
             p-5 on this wrapper only, so Footer fills the extra space via
             its own w-full without needing any change to Footer itself. */}

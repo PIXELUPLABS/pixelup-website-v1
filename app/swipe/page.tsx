@@ -143,7 +143,7 @@ export default function SwipePage() {
       >
         <DirectoryBadges />
         {/* The explorer's <main> has no side padding: match the badges'. */}
-        <div className="px-4 pb-8 desk:px-5">
+        <div className="px-4 desk:px-5">
           <ClientReviews />
         </div>
         <Footer />

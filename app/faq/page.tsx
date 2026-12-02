@@ -83,10 +83,7 @@ export default function FaqPage() {
             </div>
           </div>
         </section>
-        {/* pb-8: the slider controls' breathing room above the Footer. */}
-        <div className="pb-8">
-          <ClientReviews />
-        </div>
+        <ClientReviews />
         {/* Cancels main's padding so the Footer spans the page, as on /case-studies. */}
         <div className="-mx-4 -mb-4 desk:-mx-5 desk:-mb-5">
           <Footer />
