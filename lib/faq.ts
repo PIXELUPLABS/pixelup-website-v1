@@ -150,7 +150,7 @@ export const faqCategories: FaqCategory[] = [
       {
         id: "where-can-we-read-reviews-of-pixelup-labs",
         q: "Where can we read reviews of PIXELUP LABS?",
-        a: "On [Contra](https://contra.com/daksh_aswal_dt5tfn27/reviews) and Clutch. Every public review of PIXELUP LABS is 5.0: eight on Contra and one on Clutch, as of October 2026.",
+        a: "On [Contra](https://contra.com/daksh_aswal_dt5tfn27/reviews) and Clutch. Clients rate PIXELUP LABS 5.0 on Contra and 4.8 across three reviews on Clutch, as of November 2026.",
       },
       {
         id: "is-a-ten-person-studio-a-risk-compared-with",
