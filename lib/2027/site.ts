@@ -44,7 +44,7 @@ const img = (name: string, alt: string, position?: string): Media => ({ kind: 'i
 export const projects: Project[] = [
   {
     client: 'Greptile',
-    summary: 'AI-native dev tool startup, Series A $25M',
+    summary: 'AI-native dev tool startup, Series B $50M',
     scope: ['Product', 'Brand'],
     href: 'https://greptile.com/',
     cover: img('greptile', 'Greptile mark rendered as a glowing green glass object'),
