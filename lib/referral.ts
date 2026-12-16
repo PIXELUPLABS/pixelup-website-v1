@@ -1,7 +1,7 @@
 import type { CaseMetric, FaqItem } from "@/lib/case-studies";
 
 /**
- * Copy for /referral, the PIXELUP LABS Partner Referral Program. Sourced from
+ * Copy for /partner, the PIXELUP LABS Partner Referral Program. Sourced from
  * the program document (PIXELUP_LABS_Partner_Referral_Program.pdf, 2026-10-27).
  * Keep this file and the signed partner agreement in sync: if a number changes
  * there, it changes here.

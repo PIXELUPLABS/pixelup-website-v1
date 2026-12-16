@@ -88,6 +88,12 @@ const nextConfig: NextConfig = {
         destination: "/blog/brand-refresh-guide",
         statusCode: 301,
       },
+      // Partner program page moved from /referral to /partner (2026-12-16).
+      {
+        source: "/referral",
+        destination: "/partner",
+        statusCode: 301,
+      },
       {
         source: "/pixeluplabs",
         destination: "/",

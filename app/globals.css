@@ -22,7 +22,7 @@
      open state read as "darker" than the default page. */
   --color-scrim: rgba(0, 0, 0, 0.72);
 
-  /* PIXELUP Brand 2026 palette — the Figma variables of the /referral
+  /* PIXELUP Brand 2026 palette — the Figma variables of the /partner
      redesign (PIXELUP-Brand-2026, node 1801:2472). */
   --color-ink: #0c0c0c; /* Figma: bg */
   --color-ink-deep: #0a0a0a;

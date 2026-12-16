@@ -16,7 +16,6 @@ export const navLinks: { label: string; href: string | null }[] = [
   // { label: "Services", href: null },
   // Blog was here until 2026-12-02; it stays in the Footer.
   { label: "Testimonials", href: reviewsHref },
-  { label: "Referral", href: "/referral" },
 ];
 
 /**
@@ -27,8 +26,12 @@ export const navLinks: { label: string; href: string | null }[] = [
  */
 export function Navbar() {
   const pathname = usePathname();
-  // /referral's hero glow starts in the header, so the bar takes its blue.
-  const background = pathname === "/referral" ? "bg-header-blue" : "bg-base";
+  // /partner's hero glow starts in the header, so the bar takes its blue,
+  // run to the screen edges past SiteFrame's 1800px cap like the glow itself.
+  const background =
+    pathname === "/partner"
+      ? "bg-header-blue before:absolute before:top-0 before:left-1/2 before:-bottom-[0.5px] before:-z-10 before:w-screen before:-translate-x-1/2 before:border-b-[0.5px] before:border-hairline before:bg-header-blue"
+      : "bg-base";
 
   return (
     <header className={`sticky top-0 z-30 h-16 border-b-[0.5px] border-hairline ${background}`}>

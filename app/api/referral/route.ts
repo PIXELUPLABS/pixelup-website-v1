@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { partnerTypeOptions, referralVolumeOptions } from "@/lib/referral";
 
-// Partner applications from /referral (components/referral/ReferralForm.tsx)
+// Partner applications from /partner (components/referral/ReferralForm.tsx)
 // are appended to a Google Sheet through a Google Apps Script web app — see
 // scripts/google-sheets/referral-apps-script.gs for the script and its setup.
 // The secret stays server-side: the browser only ever talks to this route.

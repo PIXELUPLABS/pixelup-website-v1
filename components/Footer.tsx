@@ -24,6 +24,7 @@ const quickLinks = [
   { name: "Clients", href: "/clients" },
   { name: "Blog", href: "/blog" },
   { name: "FAQ", href: "/faq" },
+  { name: "Partner", href: "/partner" },
 ] as const;
 
 // Outer <footer> has no padding of its own, ever — it always fills exactly

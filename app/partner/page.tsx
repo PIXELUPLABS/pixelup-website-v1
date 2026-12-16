@@ -12,14 +12,14 @@ const description =
 export const metadata: Metadata = {
   title: "Partner Referral Program - PIXELUP LABS",
   description,
-  alternates: { canonical: "/referral" },
+  alternates: { canonical: "/partner" },
 };
 
 const schema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "@id": "https://www.pixeluplabs.com/referral/#webpage",
-  url: "https://www.pixeluplabs.com/referral/",
+  "@id": "https://www.pixeluplabs.com/partner/#webpage",
+  url: "https://www.pixeluplabs.com/partner/",
   name: "Partner Referral Program - PIXELUP LABS",
   description,
   datePublished: siteUpdated.referral,
@@ -128,7 +128,7 @@ function LabelRow({ children, index }: { children: React.ReactNode; index?: stri
   );
 }
 
-export default function ReferralPage() {
+export default function PartnerPage() {
   return (
     <div className="flex flex-col bg-ink" style={{ fontFamily }}>
       <script
@@ -136,8 +136,11 @@ export default function ReferralPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <main aria-label="Partner referral program" className="flex flex-col">
-        {/* Hero: the header's blue fades to black behind the copy. */}
-        <section className="relative overflow-clip desk:min-h-[540px] bg-[linear-gradient(180deg,var(--color-glow-top)_0%,var(--color-glow-1)_8%,var(--color-base)_48.5%,var(--color-ink-deep)_100%)] px-4 py-12 desk:px-10">
+        {/* Hero: the header's blue fades to black behind the copy. Painted as a
+            border image so it runs the full screen width past SiteFrame's
+            1800px cap, without adding horizontal scroll. The ghost 15% is
+            clipped only until the screen has room for its overhang. */}
+        <section className="relative max-[1859px]:overflow-clip desk:min-h-[540px] [border-image:linear-gradient(180deg,var(--color-glow-top)_0%,var(--color-glow-1)_8%,var(--color-base)_48.5%,var(--color-ink-deep)_100%)_fill_0_/_0_/_0_100vw] px-4 py-12 desk:px-10">
           <div className="relative flex w-full items-end">
             <Image
               src="/media/referral/ghost-15.svg"

@@ -6,7 +6,7 @@ export const reviewsId = "reviews";
 /**
  * The nav's "Testimonials" link. There is no testimonials page: the link goes
  * to the ClientReviews section, which is on every page but /call. From a page
- * without it (/call, /explorations, /referral, /privacy), the homepage's.
+ * without it (/call, /explorations, /partner, /privacy), the homepage's.
  */
 export const reviewsHref = `/#${reviewsId}`;
 

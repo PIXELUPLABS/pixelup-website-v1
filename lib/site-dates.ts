@@ -17,7 +17,7 @@
  * and their sitemap entries use.
  */
 export const siteUpdated = {
-  /** /referral: app/referral/page.tsx and lib/referral.ts. */
+  /** /partner: app/partner/page.tsx and lib/referral.ts. */
   referral: "2026-11-07",
   home: "2026-12-02",
   call: "2026-10-07",

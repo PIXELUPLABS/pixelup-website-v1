@@ -5,7 +5,7 @@ import { useState } from "react";
 import { partnerTypeOptions, referralVolumeOptions } from "@/lib/referral";
 
 /**
- * Partner application for /referral, styled to the PIXELUP Brand 2026
+ * Partner application for /partner, styled to the PIXELUP Brand 2026
  * redesign (Figma node 1801:3979): a two-column grid of underlined fields,
  * outlined chips for the choice groups (real radio inputs), and a full-width
  * accent-blue submit button.

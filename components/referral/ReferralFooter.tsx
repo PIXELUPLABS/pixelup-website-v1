@@ -4,10 +4,12 @@ import { links } from "@/lib/projects";
 import logo from "@/public/media/pixelup-logo.svg";
 
 /**
- * /referral's footer, from the PIXELUP Brand 2026 redesign (Figma "Footer /
+ * /partner's footer, from the PIXELUP Brand 2026 redesign (Figma "Footer /
  * 12 New Business (refined)", node 1801:2563): the 2026 site's new-business
  * footer on a black-to-blue glow, with the email set at display size.
  * Contact data comes from lib/2027/site so it stays in step with /2027.
+ * The glow is a border image so it runs the full screen width past SiteFrame's
+ * 1800px cap, like the hero's, without adding horizontal scroll.
  */
 
 const imprint = [
@@ -20,7 +22,7 @@ const linkClass = "underline decoration-solid underline-offset-2";
 
 export function ReferralFooter() {
   return (
-    <footer className="flex w-full flex-col bg-[linear-gradient(180deg,var(--color-ink-deep)_0%,var(--color-base)_28%,var(--color-glow-1)_50%,var(--color-glow-2)_60%,var(--color-glow-3)_72%,var(--color-glow-4)_86%,var(--color-glow-5)_100%)] p-6">
+    <footer className="flex w-full flex-col [border-image:linear-gradient(180deg,var(--color-ink-deep)_0%,var(--color-base)_28%,var(--color-glow-1)_50%,var(--color-glow-2)_60%,var(--color-glow-3)_72%,var(--color-glow-4)_86%,var(--color-glow-5)_100%)_fill_0_/_0_/_0_100vw] p-6">
       <div className="flex w-full items-center justify-between pb-24 desk:pb-[200px]">
         <div className="flex items-center gap-2">
           <Image src={logo} alt="" aria-hidden="true" className="h-[12.65px] w-auto" />
