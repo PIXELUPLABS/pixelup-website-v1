@@ -19,7 +19,7 @@
 export const siteUpdated = {
   /** /partner: app/partner/page.tsx and lib/referral.ts. */
   referral: "2026-11-07",
-  home: "2026-12-02",
+  home: "2026-12-16",
   call: "2026-10-07",
   explorations: "2026-09-30",
   clients: "2026-12-02",
