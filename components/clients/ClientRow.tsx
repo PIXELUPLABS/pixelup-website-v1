@@ -17,6 +17,10 @@ const placeholderLogos = [
 const logoFrameClassBySlug: Record<string, string> = {
   "autumn-pricing": "h-7 w-[113.7817px]",
   bland: "h-7 w-[96.7273px]",
+  // 143x24 viewBox with no padding: the C mark fills the full height, so it
+  // is set narrower than its 166.8px natural width to sit at the others'
+  // optical size.
+  chatbase: "h-7 w-[140px]",
   ctgt: "h-7 w-[102.5682px]",
   conigma: "h-7 w-[114.3333px]",
   "conscious-engines": "h-7 w-[172.032px]",

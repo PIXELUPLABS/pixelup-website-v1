@@ -19,10 +19,10 @@
 export const siteUpdated = {
   /** /referral: app/referral/page.tsx and lib/referral.ts. */
   referral: "2026-11-07",
-  home: "2026-12-16",
-  call: "2026-10-07",
+  home: "2026-12-17",
+  call: "2026-12-17",
   explorations: "2026-09-30",
-  clients: "2026-11-26",
+  clients: "2026-12-17",
   privacy: "2026-11-05",
   /** /faq: lib/faq.ts. Its FAQPage `datePublished` stays pinned to 2026-10-27 in lib/faq.ts. */
   faq: "2026-11-20",
