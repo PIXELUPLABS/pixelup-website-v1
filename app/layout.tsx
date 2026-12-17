@@ -5,6 +5,7 @@ import Script from "next/script";
 import { DatafastVisitGoal } from "@/components/DatafastVisitGoal";
 import { DisableImageDrag } from "@/components/DisableImageDrag";
 import { SiteFrame } from "@/components/SiteFrame";
+import { jsonLd, siteIdentitySchema } from "@/lib/site-schema";
 import "./globals.css";
 
 // Inter Display — the real display face from the original Framer site,
@@ -73,6 +74,17 @@ export default function RootLayout({
       className={`${interDisplay.variable} ${instrumentSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      {/* Only the sitewide JSON-LD goes in this <head>: title, meta and
+          links come from the Metadata API, which Next merges in here. The
+          identity graph sits in <head> rather than the page body because
+          some agent-readiness audits read JSON-LD only from <head> (see
+          lib/site-schema.ts). */}
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLd(siteIdentitySchema) }}
+        />
+      </head>
       <body className="min-h-full bg-base font-display text-white">
         {/* These <Script>s live inside <body> per the next/script docs — as
             direct children of <html> they're invalid DOM nesting, which
