@@ -4,70 +4,32 @@ import { Footer } from "@/components/Footer";
 import { LeftNav } from "@/components/LeftNav";
 import { Showcase } from "@/components/Showcase";
 import { withOpenGraph } from "@/lib/open-graph";
-import { links } from "@/lib/projects";
 import { sitePublished, siteUpdated } from "@/lib/site-dates";
+import { jsonLd, organizationId, websiteId } from "@/lib/site-schema";
 
 // Title, description and canonical come from app/layout.tsx.
 export const generateMetadata = withOpenGraph({}, "/");
 
-// The canonical entity paragraph (proof-bank.md in the article workspace),
-// used verbatim everywhere PIXELUP LABS is described: the Organization
-// JSON-LD below. The visible About section that also showed it was removed
-// on 2026-12-02 (Arjun); if the copy comes back on the page, reuse this
-// string so search and answer engines never see two descriptions.
-const entityDescription =
-  "PIXELUP LABS is the enterprise-readiness design partner for funded B2B startups, most of them AI-native. We rebuild brand, website, and product design around the opinion a founder holds about their market, so enterprise buyers stop hesitating before they ever book the demo. We've run this play for Greptile, Sully, Reducto, Bland, and a dozen other AI-native teams, in weeks not quarters, and we leave behind the design system so it doesn't decay when we're gone.";
-
-// Structured data for search engines: the agency (Organization), the site
-// itself (WebSite), and this page (WebPage), cross-referenced by @id per
-// Google's guidelines.
+// Structured data for this page (WebPage). The agency (Organization) and the
+// site (WebSite) it points at by @id are served on every route from the root
+// layout's <head>; see lib/site-schema.ts.
+//
+// The WebPage's reason for existing is `dateModified`: without a date signal
+// in JSON-LD, meta tags, or sitemap <lastmod>, crawlers and AI answer engines
+// can't tell the page is current and discount it as undated. Bump
+// siteUpdated.home in lib/site-dates.ts whenever the homepage content changes.
 const schema = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://www.pixeluplabs.com/#organization",
-      name: "PIXELUP LABS",
-      url: "https://www.pixeluplabs.com/",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://www.pixeluplabs.com/media/nav-logo.svg",
-      },
-      description: entityDescription,
-      sameAs: ["https://x.com/dakshpixelup", links.telegram],
-      knowsAbout: [
-        "Brand Identity",
-        "Website Design",
-        "Product Design",
-        "Design Systems",
-        "Motion Design",
-      ],
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://www.pixeluplabs.com/#website",
-      url: "https://www.pixeluplabs.com/",
-      name: "PIXELUP LABS",
-      publisher: { "@id": "https://www.pixeluplabs.com/#organization" },
-    },
-    {
-      // The homepage itself. Its reason for existing is `dateModified`:
-      // without a date signal in JSON-LD, meta tags, or sitemap <lastmod>,
-      // crawlers and AI answer engines can't tell the page is current and
-      // discount it as undated. Bump siteUpdated.home in lib/site-dates.ts
-      // whenever the homepage content changes.
-      "@type": "WebPage",
-      "@id": "https://www.pixeluplabs.com/#webpage",
-      url: "https://www.pixeluplabs.com/",
-      name: "PIXELUP LABS - Premium Brands and Websites",
-      description:
-        "We build brands, websites and products that command enterprise trust.",
-      isPartOf: { "@id": "https://www.pixeluplabs.com/#website" },
-      about: { "@id": "https://www.pixeluplabs.com/#organization" },
-      datePublished: sitePublished,
-      dateModified: siteUpdated.home,
-    },
-  ],
+  "@type": "WebPage",
+  "@id": "https://www.pixeluplabs.com/#webpage",
+  url: "https://www.pixeluplabs.com/",
+  name: "PIXELUP LABS - Premium Brands and Websites",
+  description:
+    "We build brands, websites and products that command enterprise trust.",
+  isPartOf: { "@id": websiteId },
+  about: { "@id": organizationId },
+  datePublished: sitePublished,
+  dateModified: siteUpdated.home,
 };
 
 export default function Home() {
@@ -80,7 +42,7 @@ export default function Home() {
       <div className="relative flex flex-col gap-8 p-4 desk:flex-row desk:items-start desk:gap-0 desk:p-5">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(schema) }}
         />
         <LeftNav sticky />
         <div
