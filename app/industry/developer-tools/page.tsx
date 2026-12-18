@@ -29,7 +29,8 @@ import { Reveals } from "./_components/Reveals";
  * width on a 12-column grid that holds the Navbar's edges, no sidebar, and
  * every rule runs to the page edge.
  *
- * - Hero: eyebrow, H1, subhead, byline and dates, the developer tools logo
+ * - Hero: eyebrow, H1, subhead (no byline or dates: Arjun, 2026-12-18),
+ *   the developer tools logo
  *   strip and the two CTAs, over one full-width frame that cross-fades two
  *   case-study frames (HeroFrames; the first is the page's one eager image)
  *   above a credit row naming the client on screen.
@@ -387,15 +388,6 @@ const W = {
   half: "calc(50vw - 30px)",
   third: "calc(33.4vw - 27px)",
 };
-
-function formatDate(iso: string) {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}
 
 /** Keeps every price and numeric range in a line of copy on one line. */
 function nb(text: string): ReactNode[] {
@@ -769,8 +761,6 @@ function renderAnswer(text: string): ReactNode[] {
 const reviews: Testimonial[] = [testimonials.greptile, testimonials.autumn];
 
 export default function ForDevtoolsPage() {
-  const updated = siteUpdated.developerTools;
-
   return (
     <div className="relative flex flex-col px-4 [counter-reset:chapter_plate] desk:px-5">
       <script
@@ -782,10 +772,9 @@ export default function ForDevtoolsPage() {
       <Reveals />
 
       <main className="flex min-w-0 flex-col">
-        {/* Hero. From desk up: the H1 top left with the byline under it at
-            the foot of the row, and the meta column (subhead, logo strip,
-            CTAs) on the right, so the first screen is one tight block over
-            the frame. Below desk: H1, subhead, byline, strip, then the two
+        {/* Hero. From desk up: the H1 top left and the meta column (subhead,
+            logo strip, CTAs) on the right, so the first screen is one tight
+            block over the frame. Below desk: H1, subhead, strip, then the two
             CTAs side by side (they stack again if a label would wrap). */}
         <header
           id="top"
@@ -809,22 +798,6 @@ export default function ForDevtoolsPage() {
                 <CtaButtons />
               </div>
             </div>
-          </div>
-          <div
-            className={`fade-up order-3 flex flex-col gap-1 ${label} [animation-delay:150ms] desk:order-none desk:col-span-8 desk:row-start-2 desk:flex-row desk:gap-5 desk:self-end`}
-          >
-            <p>By Daksh Aswal, PIXELUP LABS</p>
-            <p className="flex flex-wrap gap-x-2 gap-y-1">
-              <span>
-                Published <time dateTime={PUBLISHED}>{formatDate(PUBLISHED)}</time>
-              </span>
-              <span aria-hidden="true" className="max-desk:hidden">
-                ·
-              </span>
-              <span>
-                Updated <time dateTime={updated}>{formatDate(updated)}</time>
-              </span>
-            </p>
           </div>
         </header>
 
@@ -942,8 +915,7 @@ export default function ForDevtoolsPage() {
 
         {/* 02: the heading, then the four things as four 4:5 tiles in a row,
             each frame over its name and line (no credit row: Arjun,
-            2026-12-17), one client each. The scope line sits at the heading's right from desk
-            up (after the tiles in the source, as in the deck). Below desk
+            2026-12-17), one client each. No scope line (Arjun, 2026-12-18). Below desk
             each tile is a row: the frame left, the words right. */}
         <section id="what-we-design" aria-labelledby="what-we-design-heading" className={section}>
           <div className={`${grid} gap-y-8 desk:gap-y-12`}>
@@ -975,9 +947,6 @@ export default function ForDevtoolsPage() {
                 </li>
               ))}
             </ul>
-            <p className={`${body} desk:col-span-4 desk:col-start-9 desk:row-start-1 desk:self-end`}>
-              Not included: developer marketing, technical content or DevRel.
-            </p>
           </div>
         </section>
 
