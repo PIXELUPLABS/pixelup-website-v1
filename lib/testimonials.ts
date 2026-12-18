@@ -15,7 +15,9 @@
  */
 
 /** The public review pages the quotes come from. Ratings and counts are what
-    each page showed on 2026-11-27: update both when a new review lands. */
+    each page showed on 2026-11-27, except Clutch, re-checked on 2026-12-15
+    (4.9 from 4, after a 5.0 review on 2026-12-11): update both when a new
+    review lands. */
 export const reviewSources = {
   contra: {
     name: "Contra",
@@ -26,8 +28,8 @@ export const reviewSources = {
   clutch: {
     name: "Clutch",
     href: "https://clutch.co/profile/pixelup-labs",
-    rating: "4.8",
-    count: 3,
+    rating: "4.9",
+    count: 4,
   },
 } as const;
 
@@ -84,6 +86,7 @@ export const testimonials = {
     quote:
       "Daksh has top tier design sense. Would recommend working with him on branding.",
     name: "Jerry Liu",
+    company: "Dayflow",
     source: "contra",
     date: "2025-08-26",
   },
