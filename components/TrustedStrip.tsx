@@ -55,7 +55,7 @@ export function TrustedStrip({
   /** The small label above the marquee. */
   label?: string;
   /** Separate SVG wordmarks in place of the baked strip image (an industry
-      page's own clients, /for-devtools). They scroll like the strip, and sit
+      page's own clients, /industry/developer-tools). They scroll like the strip, and sit
       still in a wrapped row under reduced motion. */
   logos?: StripLogo[];
 } = {}) {

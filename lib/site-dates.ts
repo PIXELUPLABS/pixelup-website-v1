@@ -29,9 +29,9 @@ export const siteUpdated = {
   /** The /case-studies index only. Each study carries its own published /
       updated dates on `publication` in lib/case-studies.ts. */
   caseStudies: "2026-12-02",
-  /** /for-devtools: app/for-devtools/page.tsx, the developer tools industry
+  /** /industry/developer-tools: app/industry/developer-tools/page.tsx, the developer tools industry
       page. Its FAQPage `datePublished` stays pinned to 2026-12-15. */
-  forDevtools: "2026-12-15",
+  developerTools: "2026-12-15",
   /** Swipe by PIXELUP LABS. Live but deliberately unlisted: noindex, out of
       the sitemap, and unlinked (it exists for tool directory listings). */
   swipe: "2026-12-02",
