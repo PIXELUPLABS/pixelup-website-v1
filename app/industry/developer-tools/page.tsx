@@ -18,7 +18,8 @@ import { HeroFrames, type HeroFrame } from "./_components/HeroFrames";
 import { Reveals } from "./_components/Reveals";
 
 /**
- * /for-devtools: the developer tools industry page.
+ * /industry/developer-tools: the developer tools industry page (moved from
+ * /for-devtools before it went live, 2026-12-18).
  * Copy deck: Growth/SEO-AEO/Article Writing Workspace/pipeline/drafts/
  * developer-tools-industry-page.md. Every line of copy, price and claim
  * comes from that deck through the data below; change it there first.
@@ -49,8 +50,7 @@ import { Reveals } from "./_components/Reveals";
  *   03      One block per case-study client: a row of text (name and
  *           descriptor left, lines and link right, index at the edge), then
  *           a wide frame and a 4:5 frame that share one height and swap
- *           sides. Greptile's line, the page's one outcome, is set at lede
- *           size.
+ *           sides. All three lines share one size (Arjun, 2026-12-18).
  *   04      The two quotes side by side under the heading.
  *   05      Four figures, each over a tally of unit squares.
  *   Band    Two frames between 05 and 06, outside both (a swipe rail below
@@ -71,7 +71,7 @@ import { Reveals } from "./_components/Reveals";
  * starts hidden, and under reduced motion nothing moves.
  */
 
-const PAGE_PATH = "/for-devtools";
+const PAGE_PATH = "/industry/developer-tools";
 const PAGE_URL = `https://www.pixeluplabs.com${PAGE_PATH}`;
 const PUBLISHED = "2026-12-15";
 const CONTRA_SERVICES = "https://contra.com/daksh_aswal_dt5tfn27/services";
@@ -293,7 +293,7 @@ const faqSchema = {
   name: title,
   description,
   datePublished: PUBLISHED,
-  dateModified: siteUpdated.forDevtools,
+  dateModified: siteUpdated.developerTools,
   isPartOf: { "@id": "https://www.pixeluplabs.com/#website" },
   about: { "@id": "https://www.pixeluplabs.com/#organization" },
   mainEntity: faq.map((item) => ({
@@ -689,8 +689,7 @@ const plate = "text-white/50 [counter-increment:plate] before:content-[counter(p
     edge), then two frames that share one row (a wide one and a 4:5 one,
     swapping sides with `flip`). The 4:5 frame sets the row's height and the
     wide frame fills it (about 1160/696), so posters are never cut. One client
-    fits one screen. `feature` sets the first line at lede size: it is the
-    page's one outcome. Both frames link to the case study (the second is out
+    fits one screen. Both frames link to the case study (the second is out
     of the tab order), and hovering either moves the text link's arrow. The
     DOM order is the reading order (below desk, chapter 01 shows its frames before its table). */
 function Study({
@@ -698,13 +697,11 @@ function Study({
   wide,
   tall,
   flip = false,
-  feature = false,
 }: {
   study: { name: string; descriptor: string; lines: string[]; href: string };
   wide: Shot;
   tall: Shot;
   flip?: boolean;
-  feature?: boolean;
 }) {
   return (
     <article
@@ -716,7 +713,7 @@ function Study({
       </div>
       <div className="flex flex-col gap-2 pb-3 pt-1 desk:col-span-5 desk:col-start-7 desk:pb-1">
         {study.lines.map((line, i) => (
-          <p key={line} className={i > 0 ? `${body} desk:max-w-[520px]` : feature ? lede : lead}>
+          <p key={line} className={i > 0 ? `${body} desk:max-w-[520px]` : lead}>
             {line}
           </p>
         ))}
@@ -772,7 +769,7 @@ function renderAnswer(text: string): ReactNode[] {
 const reviews: Testimonial[] = [testimonials.greptile, testimonials.autumn];
 
 export default function ForDevtoolsPage() {
-  const updated = siteUpdated.forDevtools;
+  const updated = siteUpdated.developerTools;
 
   return (
     <div className="relative flex flex-col px-4 [counter-reset:chapter_plate] desk:px-5">
@@ -990,14 +987,10 @@ export default function ForDevtoolsPage() {
             <Heading id="work" className="desk:col-span-5">
               Developer tools work
             </Heading>
-            <p className={`${lead} ${beside}`}>
-              Three of PIXELUP LABS&apos; six developer tools clients have case studies.
-            </p>
           </div>
 
           <Study
             study={caseStudies.greptile}
-            feature
             wide={{
               src: "/media/greptile/review-poster.avif",
               alt: "Greptile type poster reading 'review.', with review notes in Geist Mono down a line-numbered gutter",

@@ -167,7 +167,7 @@ export const faqCategories: FaqCategory[] = [
 ];
 
 /** Answer text for JSON-LD: links keep their label, list lines become sentences.
-    Exported for other FAQPage schemas built from FaqItem answers (/for-devtools). */
+    Exported for other FAQPage schemas built from FaqItem answers (/industry/developer-tools). */
 export function plainAnswer(a: string) {
   return a
     .replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1")
