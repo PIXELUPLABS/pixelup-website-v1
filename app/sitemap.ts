@@ -69,6 +69,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: `${BASE_URL}/for-devtools`,
+      lastModified: siteUpdated.forDevtools,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${BASE_URL}/referral`,
       lastModified: siteUpdated.referral,
       changeFrequency: "monthly",
