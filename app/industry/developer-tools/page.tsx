@@ -8,6 +8,7 @@ import { CtaButtons } from "@/components/CtaButtons";
 import { Footer } from "@/components/Footer";
 import { TrustedStrip, type StripLogo } from "@/components/TrustedStrip";
 import { CaseMediaSlot } from "@/components/case-study/CaseMedia";
+import { HtmlEmbed } from "@/components/case-study/HtmlEmbed";
 import type { FaqItem } from "@/lib/case-studies";
 import { plainAnswer } from "@/lib/faq";
 import { withOpenGraph } from "@/lib/open-graph";
@@ -26,8 +27,11 @@ import { Reveals } from "./_components/Reveals";
  *
  * Layout ("Chapters"): the 2026 case-study language (app/next,
  * components/next/case) rebuilt in Tailwind inside the site shell. Full
- * width on a 12-column grid that holds the Navbar's edges, no sidebar, and
- * every rule runs to the page edge.
+ * width on an 8-column grid that holds the Navbar's edges (Arjun,
+ * 2026-12-18), no sidebar, and every rule runs to the page edge. Every block
+ * starts on a column line. Two inner lines carry the page: column 4, where
+ * each text-and-frame pair splits (3 | 5), and column 6, where the hero's
+ * meta column, each answer line beside an H2 and the FAQ list start (5 | 3).
  *
  * - Hero: eyebrow, H1, subhead (no byline or dates: Arjun, 2026-12-18),
  *   the developer tools logo
@@ -38,7 +42,8 @@ import { Reveals } from "./_components/Reveals";
  *   strength.
  * - ChapterBar: sticks under the Navbar from chapter 01 to the end of <main>.
  *   Jump links by chapter name, the current one at full strength, over a
- *   hairline that fills with reading progress. A swipe rail below desk.
+ *   hairline that fills with reading progress. From desk up there is one
+ *   chapter per column (eight of each); a swipe rail below desk.
  * - Eight chapters, one per H2, in the order the agency pages that rank for
  *   "devtools design agency" use (structure library, 2026-12-15): why it is
  *   different, services, work, quotes, figures, process, FAQ, call. Each
@@ -48,10 +53,12 @@ import { Reveals } from "./_components/Reveals";
  *           beside a taller column of two frames.
  *   02      Four 4:5 tiles in a row, one per thing we design, each linked to
  *           its case study (a frame-left row per tile below desk).
- *   03      One block per case-study client: a row of text (name and
- *           descriptor left, lines and link right, index at the edge), then
- *           a wide frame and a 4:5 frame that share one height and swap
- *           sides. All three lines share one size (Arjun, 2026-12-18).
+ *   03      One block per case-study client, all three the same way round:
+ *           a row of text (name, descriptor and index over a 4:5 frame in
+ *           columns 1-3; lines and link over a wide frame in columns 4-8),
+ *           then the two frames at one height. Greptile's wide frame is its
+ *           logo construction animation. All three lines share one size
+ *           (Arjun, 2026-12-18).
  *   04      The two quotes side by side under the heading.
  *   05      Four figures, each over a tally of unit squares.
  *   Band    Two frames between 05 and 06, outside both (a swipe rail below
@@ -182,9 +189,9 @@ const deliverables = [
   {
     title: "Website",
     text: "One route for developers, one for buyers, built in Webflow, Framer or Next.js.",
-    src: "/media/henry-labs/frame-2147244048.avif",
-    alt: "Henry Labs mobile features section on a phone framed by a torn chain-link fence",
-    href: "/case-studies/henrylabs",
+    src: "/media/sully/img-4.png",
+    alt: "Sully.ai mobile homepage held in a hand against blue sky",
+    href: "/case-studies/sully",
     position: "",
     zoom: "",
   },
@@ -349,8 +356,8 @@ const ease = "duration-300 ease-[cubic-bezier(0.22,0.61,0.36,1)]";
 const inlineLink = `text-white underline decoration-white/40 underline-offset-2 transition-colors ${ease} hover:decoration-white ${focusRing}`;
 const arrowLink = `group inline-flex min-h-10 w-fit items-center gap-1.5 font-mono text-[12px] font-medium uppercase leading-none tracking-[0.04em] text-white transition-opacity ${ease} hover:opacity-70 ${focusRing}`;
 
-/** Twelve columns with a 20px gutter, one column below desk. */
-const grid = "grid grid-cols-1 gap-x-5 desk:grid-cols-12";
+/** Eight columns with a 20px gutter, one column below desk. */
+const grid = "grid grid-cols-1 gap-x-5 desk:grid-cols-8";
 /** Lets a block's hairlines run to the page edges while its content stays on
     the grid. */
 const edge = "-mx-4 px-4 desk:-mx-5 desk:px-5";
@@ -362,12 +369,12 @@ const numbered =
   "before:font-mono before:text-[12px] before:font-medium before:leading-[1.3] before:tracking-[0.04em] before:text-label-grey before:content-[counter(chapter,decimal-leading-zero)]";
 /** A plate's answer line sits right of its H2, level with the H2's first line
     (the chapter number above the H2 is 16px tall, with a 20px gap). */
-const beside = "desk:col-span-6 desk:col-start-7 desk:pt-9";
+const beside = "desk:col-span-3 desk:col-start-6 desk:pt-9";
 /** The sticky block of a text column. Below desk it dissolves (display:
     contents) so its blocks can be ordered around the frames: head, frames,
     rest. 128px = Navbar 64 + chapter bar 40 + 24. */
 const stickyText = "contents desk:sticky desk:top-[128px] desk:flex desk:flex-col desk:gap-8";
-const mediaCol = "order-2 flex min-w-0 flex-col gap-3 desk:col-span-8 desk:row-start-1 desk:gap-4";
+const mediaCol = "order-2 flex min-w-0 flex-col gap-3 desk:col-span-5 desk:row-start-1 desk:gap-4";
 
 /** A frame of work. Reveals.tsx sets data-rv="hide" after mount on frames
     below the fold: the curtain then covers the frame and lifts when it
@@ -382,11 +389,13 @@ const bleedPhone = "max-desk:-mx-4";
 
 /** `sizes`: the frame's width from desk up, and what the phone crop needs. */
 const sz = (desk: string, phone = "100vw") => `(min-width: 1200px) ${desk}, ${phone}`;
+/** Spans of the 8-column grid: (100vw - 40px of page margin - 140px of
+    gutters) / 8 a column, plus the gutters inside the span. */
 const W = {
   full: "calc(100vw - 40px)",
-  wide: "calc(66.7vw - 33px)",
-  half: "calc(50vw - 30px)",
-  third: "calc(33.4vw - 27px)",
+  five: "calc(62.5vw - 33px)",
+  three: "calc(37.5vw - 28px)",
+  two: "calc(25vw - 25px)",
 };
 
 /** Keeps every price and numeric range in a line of copy on one line. */
@@ -442,7 +451,9 @@ function Heading({ id, className = "", children }: { id: string; className?: str
     cropped), and `trim` hides a stray light line on the source's bottom edge.
     With `href` the frame is a link to its case study and the image zooms a
     little on hover; `skipTab` keeps a second link to the same page out of the
-    tab order. */
+    tab order. `embed` lays an HTML animation over the still (its page fills
+    the frame the way the still does, centred, with `?fit=cover`); the two
+    zoom and settle together. */
 function Frame({
   src,
   alt,
@@ -454,6 +465,7 @@ function Frame({
   bleed = true,
   href,
   skipTab = false,
+  embed,
   className = "",
 }: {
   src: string;
@@ -466,19 +478,31 @@ function Frame({
   bleed?: boolean;
   href?: string;
   skipTab?: boolean;
+  embed?: string;
   className?: string;
 }) {
   const classes = `${frame} ${ratio} ${bleed ? bleedPhone : ""} ${className}`;
+  const move = `${settle} ${href ? "motion-safe:group-hover/rv:scale-[1.03] motion-safe:group-focus-visible/rv:scale-[1.03]" : ""}`;
+  const still = (
+    <Image
+      src={src}
+      alt={alt}
+      fill
+      sizes={sizes}
+      className={`object-cover ${position} ${embed ? "" : move}`}
+    />
+  );
   const content = (
     <>
       <span className={`absolute inset-x-0 top-0 block ${trim ? "-bottom-1" : "bottom-0"} ${zoom}`}>
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          sizes={sizes}
-          className={`object-cover ${position} ${settle} ${href ? "motion-safe:group-hover/rv:scale-[1.03] motion-safe:group-focus-visible/rv:scale-[1.03]" : ""}`}
-        />
+        {embed ? (
+          <span className={`absolute inset-0 block ${move}`}>
+            {still}
+            <HtmlEmbed src={embed} title={alt} />
+          </span>
+        ) : (
+          still
+        )}
       </span>
       <span aria-hidden="true" className={curtain} />
     </>
@@ -601,7 +625,7 @@ function Bar({
 /** One row's track: the week lines, then its bars. `ticks` numbers the weeks. */
 function Track({ children, ticks = false }: { children?: ReactNode; ticks?: boolean }) {
   return (
-    <div className={`relative desk:col-span-8 ${ticks ? "h-8" : "h-9 desk:h-auto desk:min-h-16"}`}>
+    <div className={`relative desk:col-span-5 ${ticks ? "h-8" : "h-9 desk:h-auto desk:min-h-16"}`}>
       <div aria-hidden="true" className="absolute inset-0 grid grid-cols-10">
         {Array.from({ length: UNITS }, (_, i) => (
           <span
@@ -620,7 +644,7 @@ function Track({ children, ticks = false }: { children?: ReactNode; ticks?: bool
 
 const scaleRow = `${grid} border-t-[0.5px] border-hairline px-4 desk:px-5`;
 /** A total's name and length, drawn (the answer line above says both). */
-const scaleLabel = `${label} flex items-center justify-between pt-3 after:text-white desk:col-span-4 desk:pr-5 desk:pt-0`;
+const scaleLabel = `${label} flex items-center justify-between pt-3 after:text-white desk:col-span-3 desk:pt-0`;
 
 /** Where each step sits on the week scale (units are weeks; the 10 days of
     fixes follow the latest launch, week 8). */
@@ -670,40 +694,41 @@ function Tally({ total, on, className = "" }: { total: number; on: number; class
   );
 }
 
-type Shot = { src: string; alt: string; position?: string; sizes: string };
+type Shot = { src: string; alt: string; position?: string; sizes: string; embed?: string };
 
 /** A running index for the three case studies (a CSS counter, so it adds no
     words). */
 const plate = "text-white/50 [counter-increment:plate] before:content-[counter(plate,decimal-leading-zero)]";
 
-/** One case-study client inside "Developer tools work": one row of text (the
-    name and descriptor left, its lines and link right, the index at the
-    edge), then two frames that share one row (a wide one and a 4:5 one,
-    swapping sides with `flip`). The 4:5 frame sets the row's height and the
-    wide frame fills it (about 1160/696), so posters are never cut. One client
-    fits one screen. Both frames link to the case study (the second is out
-    of the tab order), and hovering either moves the text link's arrow. The
-    DOM order is the reading order (below desk, chapter 01 shows its frames before its table). */
+/** One case-study client inside "Developer tools work", the same way round
+    for every client: a row of text (the name, descriptor and index over
+    columns 1-3, the lines and link over columns 4-8), then the 4:5 frame in
+    columns 1-3 beside the wide frame in columns 4-8. The 4:5 frame sets the
+    row's height and the wide frame fills it, so posters are never cut. One
+    client fits one screen. Both frames link to the case study (the 4:5 one
+    is out of the tab order), and hovering either moves the text link's
+    arrow. Below desk: name, lines, the wide frame, then the 4:5 one. */
 function Study({
   study,
   wide,
   tall,
-  flip = false,
 }: {
   study: { name: string; descriptor: string; lines: string[]; href: string };
   wide: Shot;
   tall: Shot;
-  flip?: boolean;
 }) {
   return (
     <article
       className={`${grid} group/study -mx-4 gap-y-3 border-t-[0.5px] border-hairline px-4 pb-6 pt-6 desk:-mx-5 desk:gap-y-5 desk:px-5 desk:pb-8 desk:pt-6`}
     >
-      <div className="flex flex-col gap-2 desk:col-span-6">
-        <h3 className={displaySm}>{study.name}</h3>
-        <p className={label}>{study.descriptor}</p>
+      <div className="flex items-start justify-between gap-4 desk:col-span-3">
+        <div className="flex flex-col gap-2">
+          <h3 className={displaySm}>{study.name}</h3>
+          <p className={label}>{study.descriptor}</p>
+        </div>
+        <span aria-hidden="true" className={`${mono} ${plate} max-desk:hidden desk:pt-2`} />
       </div>
-      <div className="flex flex-col gap-2 pb-3 pt-1 desk:col-span-5 desk:col-start-7 desk:pb-1">
+      <div className="flex flex-col gap-2 pb-3 pt-1 desk:col-span-5 desk:col-start-4 desk:pb-1">
         {study.lines.map((line, i) => (
           <p key={line} className={i > 0 ? `${body} desk:max-w-[520px]` : lead}>
             {line}
@@ -714,10 +739,6 @@ function Study({
           nudge="motion-safe:group-has-[a[data-rv]:hover]/study:translate-x-[3px]"
         >{`${study.name} case study`}</ArrowLink>
       </div>
-      <span
-        aria-hidden="true"
-        className={`${mono} ${plate} max-desk:hidden desk:col-start-12 desk:row-start-1 desk:justify-self-end desk:pt-2`}
-      />
       <Frame
         src={wide.src}
         alt={wide.alt}
@@ -725,7 +746,8 @@ function Study({
         ratio="aspect-[3/2] desk:aspect-auto"
         position={wide.position}
         sizes={wide.sizes}
-        className={`desk:col-span-8 desk:row-start-2 ${flip ? "desk:col-start-5" : "desk:col-start-1"}`}
+        embed={wide.embed}
+        className="desk:col-span-5 desk:col-start-4 desk:row-start-2"
       />
       <Frame
         src={tall.src}
@@ -735,7 +757,7 @@ function Study({
         ratio="aspect-[4/5]"
         position={tall.position}
         sizes={tall.sizes}
-        className={`desk:col-span-4 desk:row-start-2 ${flip ? "desk:col-start-1" : "desk:col-start-9"}`}
+        className="desk:col-span-3 desk:col-start-1 desk:row-start-2"
       />
     </article>
   );
@@ -780,13 +802,13 @@ export default function ForDevtoolsPage() {
           id="top"
           className={`${grid} scroll-mt-28 gap-y-5 pb-6 pt-7 desk:gap-y-4 desk:pb-5 desk:pt-10`}
         >
-          <div className="order-1 flex flex-col gap-4 desk:order-none desk:col-span-8 desk:row-start-1 desk:gap-5">
+          <div className="order-1 flex flex-col gap-4 desk:order-none desk:col-span-5 desk:row-start-1 desk:gap-5">
             <p className={`fade-up ${label}`}>Developer tools</p>
             <h1 className={`fade-up ${displayXl} [animation-delay:50ms]`}>
               Design agency for developer tools companies
             </h1>
           </div>
-          <div className="contents desk:col-span-4 desk:col-start-9 desk:row-span-2 desk:row-start-1 desk:flex desk:flex-col desk:justify-between desk:gap-6">
+          <div className="contents desk:col-span-3 desk:col-start-6 desk:row-span-2 desk:row-start-1 desk:flex desk:flex-col desk:justify-between desk:gap-6">
             <p className={`fade-up order-2 ${lead} [animation-delay:100ms] desk:order-none desk:pt-8`}>
               Developers already use your tool. We make the brand the buyer who signs can trust too.
             </p>
@@ -812,7 +834,7 @@ export default function ForDevtoolsPage() {
         {/* The answer block, as the lede: one paragraph, its first and last
             sentences at full strength. */}
         <div className={`${grid} gap-y-4 pb-8 pt-8 desk:items-end desk:py-10`}>
-          <p className="text-pretty text-[17px] leading-[1.45] tracking-[-0.01em] text-white desk:col-span-7 desk:max-w-[720px] desk:text-[22px] desk:leading-[1.3] desk:tracking-[-0.02em]">
+          <p className="text-pretty text-[17px] leading-[1.45] tracking-[-0.01em] text-white desk:col-span-4 desk:text-[22px] desk:leading-[1.3] desk:tracking-[-0.02em]">
             PIXELUP LABS is a B2B branding and design agency for funded startups, seed to Series C, developer
             tools companies among them.{" "}
             <span className="text-muted-65">
@@ -821,7 +843,7 @@ export default function ForDevtoolsPage() {
             </span>{" "}
             Greptile says demo bookings doubled after the 2025 rebrand and website went live.
           </p>
-          <div className="desk:col-span-3 desk:col-start-10 desk:justify-self-end">
+          <div className="desk:col-span-3 desk:col-start-6">
             <ArrowLink href={CONTRA_SERVICES}>See the Brand Sprint on Contra</ArrowLink>
           </div>
         </div>
@@ -837,7 +859,7 @@ export default function ForDevtoolsPage() {
           className={section}
         >
           <div className={`${grid} gap-y-7`}>
-            <div className="contents desk:col-span-4 desk:col-start-1 desk:row-start-1 desk:block">
+            <div className="contents desk:col-span-3 desk:col-start-1 desk:row-start-1 desk:block">
               <div className={stickyText}>
                 <div className="order-1 flex flex-col gap-4 desk:gap-5">
                   <Heading id="why-devtools-design-is-different">Why is devtools design different?</Heading>
@@ -878,7 +900,7 @@ export default function ForDevtoolsPage() {
                 </table>
               </div>
             </div>
-            <div className={`${mediaCol} desk:col-start-5`}>
+            <div className={`${mediaCol} desk:col-start-4`}>
               <figure>
                 <Frame
                   src="/media/greptile/dashboard-tablet.avif"
@@ -886,7 +908,7 @@ export default function ForDevtoolsPage() {
                   href="/case-studies/greptile"
                   ratio="aspect-[1160/696] desk:aspect-video"
                   position="object-[56%_45%]"
-                  sizes={sz("calc(86.7vw - 43px)", "130vw")}
+                  sizes={sz("calc(81.3vw - 43px)", "130vw")}
                 />
                 <Credit>
                   <Link href="/case-studies/greptile" className={creditLink}>
@@ -901,7 +923,7 @@ export default function ForDevtoolsPage() {
                   href="/case-studies/zenact"
                   ratio="aspect-[4/5] desk:aspect-video"
                   position="object-[49%_48%]"
-                  sizes={sz(W.wide, "210vw")}
+                  sizes={sz(W.five, "210vw")}
                 />
                 <Credit>
                   <Link href="/case-studies/zenact" className={creditLink}>
@@ -919,10 +941,10 @@ export default function ForDevtoolsPage() {
             each tile is a row: the frame left, the words right. */}
         <section id="what-we-design" aria-labelledby="what-we-design-heading" className={section}>
           <div className={`${grid} gap-y-8 desk:gap-y-12`}>
-            <div className="desk:col-span-7 desk:row-start-1">
+            <div className="desk:col-span-5 desk:row-start-1">
               <Heading id="what-we-design">What we design for developer tools companies</Heading>
             </div>
-            <ul className="grid grid-cols-1 gap-y-8 desk:col-span-12 desk:row-start-2 desk:grid-cols-4 desk:gap-x-5">
+            <ul className="grid grid-cols-1 gap-y-8 desk:col-span-8 desk:row-start-2 desk:grid-cols-4 desk:gap-x-5">
               {deliverables.map((item) => (
                 <li
                   key={item.title}
@@ -936,7 +958,7 @@ export default function ForDevtoolsPage() {
                       ratio="aspect-[4/5]"
                       position={item.position}
                       zoom={item.zoom}
-                      sizes={sz("calc(25vw - 25px)", "38vw")}
+                      sizes={sz(W.two, "38vw")}
                       bleed={false}
                     />
                   </div>
@@ -958,37 +980,38 @@ export default function ForDevtoolsPage() {
             </Heading>
           </div>
 
+          {/* Every wide frame and the two 4:5 frames from Autumn and Zenact
+              are cut from 16:9 sources, so each asks for the width its height
+              needs (the wide frame is about 1.35:1 from desk up). Greptile's
+              wide frame is its logo construction animation over its still. */}
           <Study
             study={caseStudies.greptile}
             wide={{
-              src: "/media/greptile/review-poster.avif",
-              alt: "Greptile type poster reading 'review.', with review notes in Geist Mono down a line-numbered gutter",
-              position: "object-[50%_32%]",
-              sizes: sz(W.wide, "100vw"),
+              src: "/media/greptile/logo-construction-poster.jpg",
+              alt: "Greptile's mark and wordmark drawn as vector outlines, each detail cut into its final shape",
+              embed: "/media/greptile/logo-construction.html?fit=cover",
+              sizes: sz("80vw", "120vw"),
             }}
             tall={{
               src: "/media/greptile/grep-trust.avif",
               alt: "Greptile terminal poster: '$ grep -r trust .' over a file list with a race condition flagged",
               position: "object-top",
-              sizes: sz(W.third, "100vw"),
+              sizes: sz(W.three, "100vw"),
             }}
           />
-          {/* The two 4:5 frames below are cut from 16:9 sources, so each asks
-              for the width its height needs. */}
           <Study
             study={caseStudies.autumn}
-            flip
             wide={{
               src: "/media/autumn/laptop.avif",
               alt: "Autumn homepage on a laptop against a dark pegboard wall",
               position: "max-desk:object-[65%_45%]",
-              sizes: sz(W.wide, "120vw"),
+              sizes: sz("80vw", "120vw"),
             }}
             tall={{
               src: "/media/autumn/stop-rebuilding-billing.avif",
               alt: "Autumn poster reading 'Stop rebuilding billing' beside a stack of autumn.ts code windows",
               position: "object-left",
-              sizes: sz("74vw", "222vw"),
+              sizes: sz("84vw", "222vw"),
             }}
           />
           <Study
@@ -996,12 +1019,12 @@ export default function ForDevtoolsPage() {
             wide={{
               src: "/media/zenact/laptop-wordmark.avif",
               alt: "Laptop showing the orange zenact wordmark across the footer of Zenact's website",
-              sizes: sz(W.wide, "120vw"),
+              sizes: sz("80vw", "120vw"),
             }}
             tall={{
               src: "/media/zenact/hoodie.avif",
               alt: "Black hoodie with the orange zenact wordmark and stacked orange bars on the sleeves",
-              sizes: sz("74vw", "222vw"),
+              sizes: sz("84vw", "222vw"),
             }}
           />
         </section>
@@ -1072,12 +1095,12 @@ export default function ForDevtoolsPage() {
             <p className={`${lead} ${beside}`}>PIXELUP LABS is a ten-person studio. We publish our prices.</p>
           </div>
           <ul
-            className={`${edge} mt-8 grid grid-cols-2 border-hairline desk:mt-10 desk:grid-cols-12 desk:gap-x-5 desk:border-t-[0.5px]`}
+            className={`${edge} mt-8 grid grid-cols-2 border-hairline desk:mt-10 desk:grid-cols-8 desk:gap-x-5 desk:border-t-[0.5px]`}
           >
             {proofStats.map((stat, i) => (
               <li
                 key={stat.figure}
-                className={`relative flex flex-col justify-end gap-4 border-t-[0.5px] border-hairline py-5 ${tallyCell[i]} desk:col-span-3 desk:border-t-0 desk:py-8 desk:before:absolute desk:before:inset-y-0 desk:before:-left-2.5 desk:before:border-l-[0.5px] desk:before:border-hairline desk:first:before:hidden`}
+                className={`relative flex flex-col justify-end gap-4 border-t-[0.5px] border-hairline py-5 ${tallyCell[i]} desk:col-span-2 desk:border-t-0 desk:py-8 desk:before:absolute desk:before:inset-y-0 desk:before:-left-2.5 desk:before:border-l-[0.5px] desk:before:border-hairline desk:first:before:hidden`}
               >
                 <Tally {...tallies[i]} className={tallyWidth[i]} />
                 <p className="flex flex-col gap-3 desk:min-h-[152px]">
@@ -1099,8 +1122,8 @@ export default function ForDevtoolsPage() {
           aria-label="Client work"
           className={`no-scrollbar -mx-4 snap-x snap-mandatory overflow-x-auto border-t-[0.5px] border-hairline desk:contents ${focusRing}`}
         >
-          <ul className="flex w-max gap-3 px-4 py-4 desk:-mx-5 desk:grid desk:w-auto desk:grid-cols-12 desk:gap-5 desk:border-t-[0.5px] desk:border-hairline desk:px-5 desk:py-5">
-            <li className="w-[72vw] max-w-[340px] shrink-0 snap-center desk:col-span-4 desk:w-auto desk:max-w-none">
+          <ul className="flex w-max gap-3 px-4 py-4 desk:-mx-5 desk:grid desk:w-auto desk:grid-cols-8 desk:gap-5 desk:border-t-[0.5px] desk:border-hairline desk:px-5 desk:py-5">
+            <li className="w-[72vw] max-w-[340px] shrink-0 snap-center desk:col-span-3 desk:w-auto desk:max-w-none">
               <figure>
                 <Motion
                   src="/media/greptile/watches-every-line.avif"
@@ -1108,19 +1131,19 @@ export default function ForDevtoolsPage() {
                   embed="/media/greptile/watches-every-line.html"
                   width={1440}
                   height={1800}
-                  sizes={sz(W.third, "72vw")}
+                  sizes={sz(W.three, "72vw")}
                   bleed={false}
                 />
                 <Credit>Greptile</Credit>
               </figure>
             </li>
-            <li className="w-[72vw] max-w-[340px] shrink-0 snap-center desk:col-span-8 desk:w-auto desk:max-w-none">
+            <li className="w-[72vw] max-w-[340px] shrink-0 snap-center desk:col-span-5 desk:w-auto desk:max-w-none">
               <figure className="desk:flex desk:h-full desk:flex-col">
                 <Frame
                   src="/media/zenact/enterprise-section.avif"
                   alt="Zenact's 'Production-grade QA on day one' enterprise section, with the site on a phone in a tall display"
                   ratio="aspect-[4/5] desk:aspect-auto"
-                  sizes={sz("70vw", "160vw")}
+                  sizes={sz("80vw", "160vw")}
                   bleed={false}
                   className="desk:flex-1"
                 />
@@ -1147,7 +1170,7 @@ export default function ForDevtoolsPage() {
           </div>
           <div data-media="week-scale" data-draw="" className="group/draw -mx-4 mt-8 desk:-mx-5 desk:mt-10">
             <div className={`${grid} px-4 max-desk:hidden desk:px-5`}>
-              <div className="desk:col-span-4" />
+              <div className="desk:col-span-3" />
               <Track ticks />
             </div>
             <div
@@ -1187,9 +1210,9 @@ export default function ForDevtoolsPage() {
               {steps.map((step, i) => (
                 <li key={step.when} className="contents">
                   <div className={scaleRow}>
-                    <div className="flex flex-col gap-1 pt-3 desk:col-span-4 desk:grid desk:grid-cols-4 desk:items-center desk:gap-x-5 desk:py-4 desk:pr-5">
+                    <div className="flex flex-col gap-1 pt-3 desk:col-span-3 desk:grid desk:grid-cols-3 desk:items-center desk:gap-x-5 desk:py-4">
                       <span className={`${label} whitespace-nowrap`}>{step.when}</span>
-                      <p className="text-[16px] leading-[1.4] text-white desk:col-span-3">{step.text}</p>
+                      <p className="text-[16px] leading-[1.4] text-white desk:col-span-2">{step.text}</p>
                     </div>
                     <Track>
                       <Bar {...stepBars[i]} row={i + 2} />
@@ -1210,7 +1233,7 @@ export default function ForDevtoolsPage() {
             <Heading id="faq" className="desk:col-span-5">
               FAQ
             </Heading>
-            <div className="desk:col-span-6 desk:col-start-7 desk:pt-7">
+            <div className="desk:col-span-3 desk:col-start-6 desk:pt-7">
               {faq.map((item) => (
                 <details
                   key={item.q}
@@ -1239,7 +1262,7 @@ export default function ForDevtoolsPage() {
             that sticks beside one last frame of work. */}
         <section id="book-a-call" aria-labelledby="book-a-call-heading" className={section}>
           <div className={`${grid} gap-y-8`}>
-            <div className="desk:col-span-4 desk:row-start-1">
+            <div className="desk:col-span-3 desk:row-start-1">
               <div className="flex flex-col gap-6 desk:sticky desk:top-[128px]">
                 <Heading id="book-a-call">Selling to bigger companies next?</Heading>
                 <p className={lead}>
@@ -1252,14 +1275,14 @@ export default function ForDevtoolsPage() {
                 </div>
               </div>
             </div>
-            <div className="min-w-0 desk:col-span-8 desk:col-start-5 desk:row-start-1">
+            <div className="min-w-0 desk:col-span-5 desk:col-start-4 desk:row-start-1">
               <Motion
                 src="/media/greptile/vibe-check.avif"
                 alt="Greptile banner answering 'vibe coding?' with 'vibe check greptile.' over a dot-matrix lizard"
                 embed="/media/greptile/vibe-check.html"
                 width={2920}
                 height={1643}
-                sizes={sz(W.wide)}
+                sizes={sz(W.five)}
               />
             </div>
           </div>
