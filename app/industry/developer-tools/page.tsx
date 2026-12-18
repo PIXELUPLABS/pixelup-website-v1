@@ -9,6 +9,7 @@ import { Footer } from "@/components/Footer";
 import { TrustedStrip, type StripLogo } from "@/components/TrustedStrip";
 import { CaseMediaSlot } from "@/components/case-study/CaseMedia";
 import { HtmlEmbed } from "@/components/case-study/HtmlEmbed";
+import { ScrollVideo } from "@/components/case-study/ScrollVideo";
 import type { FaqItem } from "@/lib/case-studies";
 import { plainAnswer } from "@/lib/faq";
 import { withOpenGraph } from "@/lib/open-graph";
@@ -17,6 +18,7 @@ import { reviewSources, testimonials, type Testimonial } from "@/lib/testimonial
 import { ChapterBar, type Chapter } from "./_components/ChapterBar";
 import { HeroFrames, type HeroFrame } from "./_components/HeroFrames";
 import { Reveals } from "./_components/Reveals";
+import { Slider } from "./_components/Slider";
 
 /**
  * /industry/developer-tools: the developer tools industry page (moved from
@@ -51,8 +53,9 @@ import { Reveals } from "./_components/Reveals";
  *   H2 at display size, then its answer line.
  *   01      A sticky text column (the head and the developer/buyer table)
  *           beside a taller column of two frames.
- *   02      Four 4:5 tiles in a row, one per thing we design, each linked to
- *           its case study (a frame-left row per tile below desk).
+ *   02      A slider of four wide landscape slides, one per thing we design,
+ *           each linked to its case study (Slider: count and buttons beside
+ *           the heading, five columns a slide from desk up).
  *   03      One block per case-study client, all three the same way round:
  *           a row of text (name, descriptor and index over a 4:5 frame in
  *           columns 1-3; lines and link over a wide frame in columns 4-8),
@@ -173,27 +176,36 @@ const audienceRows = [
   ["The GitHub repository", "Proof it runs at scale"],
 ];
 
-/** One client per tile, none of them the page's three devtools case studies
-    (Arjun, 2026-12-17: "use different clients' showcase for the services
-    visuals"). Each frame is from that client's live case study, with its alt. */
-const deliverables = [
+/** "What we design" as four landscape slides, one client each and none of
+    them the page's three devtools case studies (Arjun, 2026-12-17: "use
+    different clients' showcase for the services visuals"; 2026-12-18: "using
+    landscape visuals, so we'll have more options for visuals"). Each frame is
+    from that client's live case study, with its alt; it is 16:9 from desk up
+    (4:3 below), so `position` keeps the subject in both crops. Replay's slide
+    is its logo loop over its still. */
+const deliverables: {
+  title: string;
+  text: string;
+  src: string;
+  alt: string;
+  href: string;
+  video?: string;
+  position?: string;
+}[] = [
   {
     title: "Brand identity",
     text: "A mark that reads at favicon size, like Replay's.",
-    src: "/media/replay/poster-04.avif",
-    alt: "Replay mark pressed into a blue wax seal",
+    src: "/media/replay/logo-loop-poster.jpg",
+    video: "/media/replay/logo-loop.mp4",
+    alt: "Replay's arch mark and serif wordmark drawn as vector outlines",
     href: "/case-studies/replay",
-    position: "",
-    zoom: "",
   },
   {
     title: "Website",
     text: "One route for developers, one for buyers, built in Webflow, Framer or Next.js.",
-    src: "/media/sully/img-4.png",
-    alt: "Sully.ai mobile homepage held in a hand against blue sky",
-    href: "/case-studies/sully",
-    position: "",
-    zoom: "",
+    src: "/media/sainapse/img-6.png",
+    alt: "Sainapse website homepage on a laptop in tall grass",
+    href: "/case-studies/sainapse",
   },
   {
     title: "Product UI and design system",
@@ -201,18 +213,15 @@ const deliverables = [
     src: "/media/fuseai/laptop-login.avif",
     alt: "FuseAI login screen on a laptop",
     href: "/case-studies/fuseai",
-    position: "",
-    /* The screen, not the hands on the keyboard. */
-    zoom: "origin-[50%_30%] scale-[1.5]",
+    /* A portrait source: the band holding the screen, not the hands. */
+    position: "object-[50%_22%]",
   },
   {
     title: "Launch kit",
     text: "Animations, a demo video and social assets.",
-    src: "/media/ctgt/kiosk.avif",
-    alt: "CTGT street kiosk showing a baseline AI answer beside a policy-corrected one, titled 'Automated enforcement & remediation'",
+    src: "/media/ctgt/billboard.avif",
+    alt: "CTGT street billboard reading 'Experience the next evolution of AI governance' over a misty mountain range",
     href: "/case-studies/ctgt",
-    position: "object-[55%_50%]",
-    zoom: "origin-[55%_50%] scale-[1.15]",
   },
 ];
 
@@ -395,7 +404,6 @@ const W = {
   full: "calc(100vw - 40px)",
   five: "calc(62.5vw - 33px)",
   three: "calc(37.5vw - 28px)",
-  two: "calc(25vw - 25px)",
 };
 
 /** Keeps every price and numeric range in a line of copy on one line. */
@@ -452,8 +460,9 @@ function Heading({ id, className = "", children }: { id: string; className?: str
     With `href` the frame is a link to its case study and the image zooms a
     little on hover; `skipTab` keeps a second link to the same page out of the
     tab order. `embed` lays an HTML animation over the still (its page fills
-    the frame the way the still does, centred, with `?fit=cover`); the two
-    zoom and settle together. */
+    the frame the way the still does, centred, with `?fit=cover`), and `video`
+    a looping video the same way (it plays while in view; under reduced
+    motion it rests on its last frame); the two zoom and settle together. */
 function Frame({
   src,
   alt,
@@ -466,6 +475,7 @@ function Frame({
   href,
   skipTab = false,
   embed,
+  video,
   className = "",
 }: {
   src: string;
@@ -479,6 +489,7 @@ function Frame({
   href?: string;
   skipTab?: boolean;
   embed?: string;
+  video?: string;
   className?: string;
 }) {
   const classes = `${frame} ${ratio} ${bleed ? bleedPhone : ""} ${className}`;
@@ -489,16 +500,25 @@ function Frame({
       alt={alt}
       fill
       sizes={sizes}
-      className={`object-cover ${position} ${embed ? "" : move}`}
+      className={`object-cover ${position} ${embed || video ? "" : move}`}
     />
   );
   const content = (
     <>
       <span className={`absolute inset-x-0 top-0 block ${trim ? "-bottom-1" : "bottom-0"} ${zoom}`}>
-        {embed ? (
+        {embed || video ? (
           <span className={`absolute inset-0 block ${move}`}>
             {still}
-            <HtmlEmbed src={embed} title={alt} />
+            {embed && <HtmlEmbed src={embed} title={alt} />}
+            {video && (
+              <span aria-hidden="true" className="absolute inset-0 block">
+                <ScrollVideo
+                  media={{ type: "video", src: video, poster: src }}
+                  className={`h-full w-full object-cover ${position}`}
+                  loop
+                />
+              </span>
+            )}
           </span>
         ) : (
           still
@@ -935,41 +955,38 @@ export default function ForDevtoolsPage() {
           </div>
         </section>
 
-        {/* 02: the heading, then the four things as four 4:5 tiles in a row,
-            each frame over its name and line (no credit row: Arjun,
-            2026-12-17), one client each. No scope line (Arjun, 2026-12-18). Below desk
-            each tile is a row: the frame left, the words right. */}
+        {/* 02: the heading with the slider's count and buttons beside it,
+            then the four things as wide slides that scroll sideways (Slider),
+            each frame over its name and line, one client each, no credit row
+            (Arjun, 2026-12-17). No scope line (Arjun, 2026-12-18). */}
         <section id="what-we-design" aria-labelledby="what-we-design-heading" className={section}>
-          <div className={`${grid} gap-y-8 desk:gap-y-12`}>
-            <div className="desk:col-span-5 desk:row-start-1">
-              <Heading id="what-we-design">What we design for developer tools companies</Heading>
-            </div>
-            <ul className="grid grid-cols-1 gap-y-8 desk:col-span-8 desk:row-start-2 desk:grid-cols-4 desk:gap-x-5">
-              {deliverables.map((item) => (
-                <li
-                  key={item.title}
-                  className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-x-4 desk:flex desk:flex-col desk:gap-0"
-                >
-                  <div className="min-w-0 desk:w-full">
-                    <Frame
-                      src={item.src}
-                      alt={item.alt}
-                      href={item.href}
-                      ratio="aspect-[4/5]"
-                      position={item.position}
-                      zoom={item.zoom}
-                      sizes={sz(W.two, "38vw")}
-                      bleed={false}
-                    />
-                  </div>
-                  <div className="flex flex-col gap-1.5 desk:pt-5">
-                    <h3 className={h3}>{item.title}</h3>
-                    <p className={body}>{item.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <Slider
+            label="What we design, four slides"
+            head={
+              <div className="desk:col-span-5">
+                <Heading id="what-we-design">What we design for developer tools companies</Heading>
+              </div>
+            }
+          >
+            {deliverables.map((item) => (
+              <li key={item.title} className="w-[86%] shrink-0 snap-start desk:w-[calc(62.5%-7.5px)]">
+                <Frame
+                  src={item.src}
+                  alt={item.alt}
+                  href={item.href}
+                  video={item.video}
+                  ratio="aspect-[4/3] desk:aspect-video"
+                  position={item.position}
+                  sizes={sz(W.five, "86vw")}
+                  bleed={false}
+                />
+                <div className="flex flex-col gap-1.5 pt-4 desk:pt-5">
+                  <h3 className={h3}>{item.title}</h3>
+                  <p className={`${body} desk:max-w-[520px]`}>{item.text}</p>
+                </div>
+              </li>
+            ))}
+          </Slider>
         </section>
 
         {/* 03: one screen per case-study client. */}
