@@ -12,9 +12,10 @@ const mono = "font-mono text-[12px] font-medium uppercase leading-none tracking-
  * over the bar's one hairline, which fills with reading progress. Rebuilt in
  * Tailwind from the 2026 case-study layout's CaseBar (components/next/case).
  *
- * From the desk breakpoint up the names sit in one row with a "03 / 10"
- * counter on the left. Below it the row is a swipe rail of "03 Who it's for"
- * links that keeps the current chapter at its left edge.
+ * From the desk breakpoint up the names sit on the page's 8-column grid, one
+ * chapter per column, each name starting on its column's line (Arjun,
+ * 2026-12-18). Below it the row is a swipe rail of "03 Work" links that
+ * keeps the current chapter at its left edge.
  *
  * The chapter comes from the sections' positions, read in one scroll
  * listener throttled with requestAnimationFrame, which also moves the rule.
@@ -68,36 +69,22 @@ export function ChapterBar({ chapters }: { chapters: Chapter[] }) {
     row.scrollTo({ left: item.offsetLeft, behavior: calm ? "auto" : "smooth" });
   }, [active]);
 
-  const total = String(chapters.length).padStart(2, "0");
-
   return (
     <nav
       aria-label="Chapters"
       className="sticky top-16 z-[5] -mx-4 box-content h-10 border-b-[0.5px] border-hairline bg-base desk:-mx-5"
     >
-      <div className="flex h-full items-center justify-between gap-6 desk:px-5">
-        {/* The links carry the same state (aria-current), so this counter is
-            for the eye only. */}
-        <p aria-hidden="true" className={`${mono} hidden shrink-0 tabular-nums desk:block`}>
-          {active >= 0 ? (
-            <span className="text-white">
-              {String(active + 1).padStart(2, "0")}
-              <span className="text-white/50"> / {total}</span>
-            </span>
-          ) : (
-            <span className="text-label-grey">Chapters</span>
-          )}
-        </p>
+      <div className="flex h-full items-center desk:px-5">
         <ol
           ref={list}
-          className="no-scrollbar relative flex h-full min-w-0 flex-1 items-stretch overflow-x-auto desk:-mr-3 desk:flex-none desk:overflow-visible"
+          className="no-scrollbar relative flex h-full min-w-0 flex-1 items-stretch overflow-x-auto desk:grid desk:grid-cols-8 desk:gap-x-5 desk:overflow-visible"
         >
           {chapters.map((c, i) => (
-            <li key={c.id} className="h-full flex-none">
+            <li key={c.id} className="h-full flex-none desk:min-w-0">
               <a
                 href={`#${c.id}`}
                 aria-current={i === active ? "location" : undefined}
-                className={`${mono} flex h-full items-center gap-2 whitespace-nowrap px-4 outline-none transition-colors duration-300 ease-[cubic-bezier(0.22,0.61,0.36,1)] focus-visible:text-white focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-white desk:px-3 ${
+                className={`${mono} flex h-full items-center gap-2 whitespace-nowrap px-4 outline-none transition-colors duration-300 ease-[cubic-bezier(0.22,0.61,0.36,1)] focus-visible:text-white focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-white desk:px-0 ${
                   i === active ? "text-white" : "text-label-grey hover:text-white/80"
                 }`}
               >

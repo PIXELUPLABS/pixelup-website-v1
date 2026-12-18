@@ -148,11 +148,22 @@ body{display:grid;place-items:center;overflow:hidden}
   };
   const run = (name) => { if (F.modules[name] != null) new Function('kit', F.modules[name])(kit); };
 
+  // ?fit=cover fills a frame of another shape, centred, as the still under it
+  // does with object-fit: cover (the /industry/developer-tools page). By
+  // default the film fits inside its frame.
+  const cover = new URLSearchParams(location.search).get('fit') === 'cover';
   function fit() {
-    const s = Math.min(innerWidth / F.w, innerHeight / F.h);
+    const s = (cover ? Math.max : Math.min)(innerWidth / F.w, innerHeight / F.h);
     frame.style.width = F.w * s + 'px';
     frame.style.height = F.h * s + 'px';
     stage.style.transform = 'scale(' + s + ')';
+    // A film larger than the window sizes the body's grid track to itself,
+    // so the grid can't centre it: place it by hand.
+    if (cover) {
+      frame.style.position = 'absolute';
+      frame.style.left = (innerWidth - F.w * s) / 2 + 'px';
+      frame.style.top = (innerHeight - F.h * s) / 2 + 'px';
+    }
   }
 
   Promise.all(F.faces.map((f) => document.fonts.load(f).catch(() => {})))
