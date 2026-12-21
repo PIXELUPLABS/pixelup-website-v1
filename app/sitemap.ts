@@ -75,6 +75,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: `${BASE_URL}/industry/saas`,
+      lastModified: siteUpdated.saas,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/industry/ai`,
+      lastModified: siteUpdated.ai,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${BASE_URL}/referral`,
       lastModified: siteUpdated.referral,
       changeFrequency: "monthly",

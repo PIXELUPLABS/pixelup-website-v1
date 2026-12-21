@@ -1,11 +1,30 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 
-export type HeroFrame = { src: string; alt: string; credit: string; position?: string };
+export type HeroFrame = { src: string; alt: string; credit: string; position?: string; video?: string };
 
 const mono = "font-mono text-[12px] font-medium uppercase leading-[1.3] tracking-[0.04em]";
+
+/** A loop laid over its still. It loads and plays only while its frame is the
+    one on screen, so it never competes with the first image. */
+function HeroVideo({ src, active, className }: { src: string; active: boolean; className: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    if (!active) {
+      video.pause();
+      return;
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    video.muted = true;
+    video.currentTime = 0;
+    video.play().catch(() => {});
+  }, [active]);
+  return <video ref={ref} src={src} aria-hidden="true" muted loop playsInline preload="none" className={className} />;
+}
 
 /**
  * The hero frame: same-size frames stacked and cross-faded every `interval`
@@ -68,21 +87,32 @@ export function HeroFrames({
   return (
     <figure>
       <div ref={box} className={`relative overflow-hidden bg-white/[0.04] ${className}`}>
-        {frames.map((frame, i) => (
-          <Image
-            key={frame.src}
-            src={frame.src}
-            alt={frame.alt}
-            aria-hidden={i === active ? undefined : true}
-            fill
-            sizes={sizes}
-            loading={i === 0 ? "eager" : "lazy"}
-            fetchPriority={i === 0 ? "high" : undefined}
-            className={`object-cover transition-opacity duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] motion-reduce:transition-none ${frame.position ?? ""} ${
-              i === active ? "opacity-100" : "opacity-0"
-            }`}
-          />
-        ))}
+        {frames.map((frame, i) => {
+          const layer = `object-cover transition-opacity duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] motion-reduce:transition-none ${frame.position ?? ""} ${
+            i === active ? "opacity-100" : "opacity-0"
+          }`;
+          return (
+            <Fragment key={frame.src}>
+              <Image
+                src={frame.src}
+                alt={frame.alt}
+                aria-hidden={i === active ? undefined : true}
+                fill
+                sizes={sizes}
+                loading={i === 0 ? "eager" : "lazy"}
+                fetchPriority={i === 0 ? "high" : undefined}
+                className={layer}
+              />
+              {frame.video && (
+                <HeroVideo
+                  src={frame.video}
+                  active={i === active}
+                  className={`absolute inset-0 h-full w-full ${layer}`}
+                />
+              )}
+            </Fragment>
+          );
+        })}
       </div>
       <figcaption className={`${mono} flex items-baseline justify-between gap-4 pt-2.5 text-label-grey`}>
         <span>{frames[active].credit}</span>

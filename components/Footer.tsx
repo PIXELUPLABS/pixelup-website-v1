@@ -22,6 +22,8 @@ const caseStudies = [
 // One line per live industry page (app/industry/<slug>). Add a page here when
 // it ships, never before: the column only links to pages that exist.
 const industries = [
+  { name: "AI", slug: "ai" },
+  { name: "SaaS", slug: "saas" },
   { name: "Developer tools", slug: "developer-tools" },
 ] as const;
 
