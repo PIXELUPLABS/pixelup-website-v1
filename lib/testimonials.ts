@@ -216,6 +216,22 @@ export const testimonials = {
     },
     date: "2026-06-12",
   },
+  // From David's LinkedIn post (July 2026), a verbatim excerpt. No photo yet:
+  // his initials show until he sends one.
+  limelight: {
+    slug: "limelight",
+    quote:
+      "over the last 12 years, I've worked with: Big-name website agencies. 'Top-rated' Upwork freelancers. Designers with huge followings. And none came close.",
+    name: "David Walsh",
+    role: "CEO",
+    company: "Limelight",
+    logo: { src: "/media/logos/clients/limelight.svg", width: 600, height: 107 },
+    sourceLink: {
+      name: "LinkedIn",
+      href: "https://www.linkedin.com/posts/david-walsh-limelight_12-weeks-ago-i-hired-these-four-lads-from-activity-7479919098047389696-UaPB",
+    },
+    date: "2026-07-06",
+  },
   // Thomas LJ's message in #varick-pixelup (23 Sep 2026), quoted on the
   // Varick Agents case study. Original: "hey folks :) thanks for the good
   // work there. love the dark navy and font, reads very pro". The opener is
