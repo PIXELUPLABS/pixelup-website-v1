@@ -77,11 +77,10 @@ export default function ClientsPage() {
           <ClientRoster clients={clients} />
           <ClientReviews className="-mb-8" />
           <BlogFaq />
-          <div className="-mx-4 -mb-4 desk:-mr-5 desk:-mb-5 desk:-ml-4">
-            <Footer />
-          </div>
         </main>
       </div>
+      {/* Full width below the row: the sticky sidebar ends where it starts. */}
+      <Footer />
     </div>
   );
 }

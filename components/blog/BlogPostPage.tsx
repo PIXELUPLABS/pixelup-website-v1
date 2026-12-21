@@ -358,86 +358,86 @@ export function BlogPostPage({
   const sources = collectSources(post.body);
 
   return (
-    <div className="relative flex flex-col gap-8 p-4 desk:flex-row desk:items-start desk:gap-0 desk:p-5">
-      {/* One graph: BlogPosting, breadcrumb, and the FAQ and agency list when the body has them. */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(blogPostGraph(post)) }}
-      />
-      <BlogPostSidebar post={post} />
-      {/* Divider between the aside and content columns, same treatment as /blog. */}
-      <div
-        aria-hidden="true"
-        className="hidden desk:mx-4 desk:-my-5 desk:block desk:self-stretch desk:border-l-[0.5px] desk:border-hairline"
-      />
-      <main className="flex min-w-0 flex-1 flex-col gap-8">
-        {/* No fixed height / object-cover here on purpose — cropping to a
-            fixed box was cutting the image off on some viewport heights.
-            Every blog image shares the same 2084x960 aspect ratio, so
-            sizing from that and letting height follow width shows the
-            whole image instead. */}
-        <div className="fade-up w-full [animation-delay:100ms]">
-          <BlogImage
-            image={post.image}
-            width={2084}
-            height={960}
-            priority
-            sizes="100vw"
-            className="h-auto w-full"
-          />
-        </div>
-        {/* Own gap-6 (24px) — tighter than main's gap-8, which is meant for
-            spacing between structural sections (banner, read next, sources),
-            not between individual paragraphs/headings here. */}
-        <article className="fade-up flex w-full flex-col gap-6 [animation-delay:200ms]">
-          <PortableText value={bodyStart} components={portableTextComponents} />
-          {/* The one inline CTA: between two sections when the article has
-              enough of them, otherwise after it. my-4 on top of the column
-              gap sets it apart from the copy. */}
-          <div className="my-4">
-            <PlaybookCta />
+    <>
+      <div className="relative flex flex-col gap-8 p-4 desk:flex-row desk:items-start desk:gap-0 desk:p-5">
+        {/* One graph: BlogPosting, breadcrumb, and the FAQ and agency list when the body has them. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(blogPostGraph(post)) }}
+        />
+        <BlogPostSidebar post={post} />
+        {/* Divider between the aside and content columns, same treatment as /blog. */}
+        <div
+          aria-hidden="true"
+          className="hidden desk:mx-4 desk:-my-5 desk:block desk:self-stretch desk:border-l-[0.5px] desk:border-hairline"
+        />
+        <main className="flex min-w-0 flex-1 flex-col gap-8">
+          {/* No fixed height / object-cover here on purpose — cropping to a
+              fixed box was cutting the image off on some viewport heights.
+              Every blog image shares the same 2084x960 aspect ratio, so
+              sizing from that and letting height follow width shows the
+              whole image instead. */}
+          <div className="fade-up w-full [animation-delay:100ms]">
+            <BlogImage
+              image={post.image}
+              width={2084}
+              height={960}
+              priority
+              sizes="100vw"
+              className="h-auto w-full"
+            />
           </div>
-          {bodyRest.length > 0 && (
-            <>
-              <PortableText value={bodyRest} components={portableTextComponents} />
-              {/* And once more to close a long article, for readers who
-                  scrolled past the first one. Short articles already end
-                  on the CTA above. */}
-              <div className="mt-4">
-                <PlaybookCta />
-              </div>
-            </>
-          )}
-        </article>
-        <div className="fade-up w-full [animation-delay:300ms]">
-          <AuthorBox author={stegaClean(post.author)} />
-        </div>
-        <div className="fade-up mb-3 flex w-full flex-col gap-8 [animation-delay:300ms]">
-          <Sources sources={sources} />
-          {relatedPosts.length > 0 && (
-            <>
-              {/* Sources closes on its own bottom rule; without a Sources
-                  list this rule separates the section from the author box. */}
-              {sources.length === 0 && (
-                <div aria-hidden="true" className="w-full border-t-[0.5px] border-hairline" />
-              )}
-              <h2 className={endHeading}>What to read next</h2>
-              <div className="flex w-full flex-col gap-8 desk:flex-row desk:gap-6">
-                {relatedPosts.map((relatedPost) => (
-                  <RelatedArticleCard key={relatedPost.slug} post={relatedPost} />
-                ))}
-              </div>
-            </>
-          )}
-        </div>
-        <ClientReviews className="-mb-8" />
-        {/* Same treatment as /blog's Footer wrapper — cancels the row's
-            p-5 on this wrapper only, so Footer fills the extra space via
-            its own w-full without needing any change to Footer itself. */}
-        <div className="-mx-4 -mb-4 desk:-mr-5 desk:-mb-5 desk:-ml-4">
-          <Footer />
-        </div>
-      </main>
-    </div>
+          {/* Own gap-6 (24px) — tighter than main's gap-8, which is meant for
+              spacing between structural sections (banner, read next, sources),
+              not between individual paragraphs/headings here. */}
+          <article className="fade-up flex w-full flex-col gap-6 [animation-delay:200ms]">
+            <PortableText value={bodyStart} components={portableTextComponents} />
+            {/* The one inline CTA: between two sections when the article has
+                enough of them, otherwise after it. my-4 on top of the column
+                gap sets it apart from the copy. */}
+            <div className="my-4">
+              <PlaybookCta />
+            </div>
+            {bodyRest.length > 0 && (
+              <>
+                <PortableText value={bodyRest} components={portableTextComponents} />
+                {/* And once more to close a long article, for readers who
+                    scrolled past the first one. Short articles already end
+                    on the CTA above. */}
+                <div className="mt-4">
+                  <PlaybookCta />
+                </div>
+              </>
+            )}
+          </article>
+          <div className="fade-up w-full [animation-delay:300ms]">
+            <AuthorBox author={stegaClean(post.author)} />
+          </div>
+          <div className="fade-up mb-3 flex w-full flex-col gap-8 [animation-delay:300ms]">
+            <Sources sources={sources} />
+            {relatedPosts.length > 0 && (
+              <>
+                {/* Sources closes on its own bottom rule; without a Sources
+                    list this rule separates the section from the author box. */}
+                {sources.length === 0 && (
+                  <div aria-hidden="true" className="w-full border-t-[0.5px] border-hairline" />
+                )}
+                <h2 className={endHeading}>What to read next</h2>
+                <div className="flex w-full flex-col gap-8 desk:flex-row desk:gap-6">
+                  {relatedPosts.map((relatedPost) => (
+                    <RelatedArticleCard key={relatedPost.slug} post={relatedPost} />
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+          {/* Last in the row: -mb cancels the row's p-4/p-5 so the section's
+              bottom edge meets the full-width Footer's top hairline. */}
+          <ClientReviews className="-mb-4 desk:-mb-5" />
+        </main>
+      </div>
+      {/* Full width below the row: the sticky sidebar ends where it starts. */}
+      <Footer />
+    </>
   );
 }

@@ -146,8 +146,10 @@ export default function SwipePage() {
         <div className="px-4 desk:px-5">
           <ClientReviews layout="page" />
         </div>
-        <Footer />
       </SwipeExplorer>
+      {/* Full width below the row: the sticky sidebar ends where it starts. */}
+      <Footer />
+
     </div>
   );
 }

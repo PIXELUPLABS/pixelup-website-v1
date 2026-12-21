@@ -53,14 +53,10 @@ export default function Home() {
           <Showcase scroll="page" />
           <ClientReviews className="-mb-8" />
           <BlogFaq />
-          {/* Same treatment as /blog's Footer wrapper — cancels the row's
-              p-5 on this wrapper only, so Footer fills the extra space via
-              its own w-full without needing any change to Footer itself. */}
-          <div className="-mx-4 -mb-4 desk:-mr-5 desk:-mb-5 desk:-ml-4">
-            <Footer />
-          </div>
         </div>
       </div>
+      {/* Full width below the row: the sticky sidebar ends where it starts. */}
+      <Footer />
     </div>
   );
 }

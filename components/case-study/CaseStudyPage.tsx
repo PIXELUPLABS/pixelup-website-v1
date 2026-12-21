@@ -116,9 +116,10 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           ) : (
             <LegacyCaseStudy study={study} />
           )}
-          <Footer />
         </main>
       </div>
+      {/* Full width below the row: the sticky sidebar ends where it starts. */}
+      <Footer />
     </div>
   );
 }
