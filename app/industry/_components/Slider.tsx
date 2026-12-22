@@ -12,8 +12,9 @@ const button =
  * 2026-12-18: "lets turn this into a slider ... using landscape visuals").
  *
  * `head` is the chapter's heading block, placed in columns 1-5 of the page's
- * 8-column grid; the counter and the two buttons sit in columns 6-8 of the
- * same row. The row runs to both page edges. From desk up each slide is five
+ * 8-column grid; the slides' names (`tabs`), each a button that moves to its
+ * slide, and the two buttons sit in columns 6-8 of the same row. Below desk
+ * the names have the row to themselves. The row runs to both page edges. From desk up each slide is five
  * columns wide and starts on column 1, so the next one starts on column 6;
  * at the end of the row the last slide sits in columns 4-8. Below desk a
  * slide is 86% of the screen, so the next one shows at the edge.
@@ -24,10 +25,20 @@ const button =
  * <li>s, so every slide and link is in the HTML; without script the row
  * still scrolls.
  */
-export function Slider({ head, label, children }: { head: ReactNode; label: string; children: ReactNode }) {
+export function Slider({
+  head,
+  label,
+  tabs,
+  children,
+}: {
+  head: ReactNode;
+  label: string;
+  /** One short name per slide, in order. */
+  tabs: string[];
+  children: ReactNode;
+}) {
   const id = useId();
   const track = useRef<HTMLUListElement>(null);
-  const [count, setCount] = useState(0);
   const [index, setIndex] = useState(0);
   const [atEnd, setAtEnd] = useState(false);
 
@@ -38,7 +49,6 @@ export function Slider({ head, label, children }: { head: ReactNode; label: stri
     const update = () => {
       frame = 0;
       const slides = row.children;
-      setCount(slides.length);
       if (slides.length < 2) return;
       const step = (slides[1] as HTMLElement).offsetLeft - (slides[0] as HTMLElement).offsetLeft;
       const end = row.scrollLeft >= row.scrollWidth - row.clientWidth - 2;
@@ -58,13 +68,12 @@ export function Slider({ head, label, children }: { head: ReactNode; label: stri
     };
   }, []);
 
-  // Moves to the slide before or after the current one by its position, so
-  // stepping back from the end lands on the slide before the last.
-  const go = (dir: 1 | -1) => {
+  // Moves to a slide by its position; past either end it stays put.
+  const go = (to: number) => {
     const row = track.current;
     if (!row) return;
     const slides = row.children;
-    const target = slides[Math.min(Math.max(index + dir, 0), slides.length - 1)] as HTMLElement | undefined;
+    const target = slides[Math.min(Math.max(to, 0), slides.length - 1)] as HTMLElement | undefined;
     if (!target) return;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     row.scrollTo({
@@ -73,25 +82,33 @@ export function Slider({ head, label, children }: { head: ReactNode; label: stri
     });
   };
 
-  const pad = (n: number) => String(n).padStart(2, "0");
-
   return (
     <>
       <div className="grid grid-cols-1 gap-x-5 gap-y-6 desk:grid-cols-8 desk:items-end">
         {head}
         <div className="flex items-center justify-between desk:col-span-3 desk:col-start-6">
-          {/* The slides themselves are the content; this count is for the eye. */}
-          <p aria-hidden="true" className={`${mono} tabular-nums text-white`}>
-            {pad(index + 1)}
-            <span className="text-white/50"> / {pad(count || 1)}</span>
-          </p>
-          <div className="flex gap-2">
+          <ul aria-label="Go to a slide" className="-mx-2 flex max-desk:grow max-desk:justify-between desk:gap-1">
+            {tabs.map((tab, i) => (
+              <li key={tab}>
+                <button
+                  type="button"
+                  aria-controls={id}
+                  aria-current={i === index ? "true" : undefined}
+                  onClick={() => go(i)}
+                  className={`${mono} flex min-h-10 cursor-pointer items-center whitespace-nowrap px-2 text-white/50 transition-colors duration-300 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:text-white aria-[current=true]:text-white outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-white`}
+                >
+                  {tab}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div className="flex gap-2 max-desk:hidden">
             <button
               type="button"
               aria-controls={id}
               aria-label="Previous slide"
               disabled={index === 0}
-              onClick={() => go(-1)}
+              onClick={() => go(index - 1)}
               className={button}
             >
               <span className="rotate-180">
@@ -103,7 +120,7 @@ export function Slider({ head, label, children }: { head: ReactNode; label: stri
               aria-controls={id}
               aria-label="Next slide"
               disabled={atEnd}
-              onClick={() => go(1)}
+              onClick={() => go(index + 1)}
               className={button}
             >
               <ArrowIcon size={14} />

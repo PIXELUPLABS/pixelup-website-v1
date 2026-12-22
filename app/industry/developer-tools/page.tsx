@@ -128,6 +128,7 @@ const page: Industry = {
     slides: [
       {
         title: "Brand identity",
+        tab: "Brand",
         text: "A mark that reads at favicon size, like Replay's.",
         src: "/media/replay/logo-loop-poster.jpg",
         video: "/media/replay/logo-loop.mp4",
@@ -136,6 +137,7 @@ const page: Industry = {
       },
       {
         title: "Website",
+        tab: "Website",
         text: "One route for developers, one for buyers, built in Webflow, Framer or Next.js.",
         src: "/media/sainapse/img-6.png",
         alt: "Sainapse website homepage on a laptop in tall grass",
@@ -143,6 +145,7 @@ const page: Industry = {
       },
       {
         title: "Product UI and design system",
+        tab: "Product UI",
         text: "Components your engineers build from.",
         src: "/media/fuseai/laptop-login.avif",
         alt: "FuseAI login screen on a laptop",
@@ -152,6 +155,7 @@ const page: Industry = {
       },
       {
         title: "Launch kit",
+        tab: "Launch kit",
         text: "Animations, a demo video and social assets.",
         src: "/media/ctgt/billboard.avif",
         alt: "CTGT street billboard reading 'Experience the next evolution of AI governance' over a misty mountain range",
@@ -230,27 +234,20 @@ const page: Industry = {
     { figure: "41", text: "hires on Contra, rated 5.0", units: 41 },
     { figure: "6", text: "clients that build developer tools", units: 6 },
     { figure: "13", text: "YC clients", units: 13 },
-    { figure: "$375M+", text: "raised by our clients", units: 37 },
+    { figure: "$375M+", text: "raised by our clients" },
   ],
+  proof: "PIXELUP LABS is a ten-person studio. We publish our prices.",
+  /* A client pictured nowhere else on this page. */
   band: {
-    tall: {
-      src: "/media/greptile/watches-every-line.avif",
-      alt: "Greptile poster reading 'watches every line.' above a lizard, with a review card: 'No line left unread. Safe to merge.'",
-      embed: "/media/greptile/watches-every-line.html",
-      width: 1440,
-      height: 1800,
-      credit: "Greptile",
-    },
-    wide: {
-      src: "/media/zenact/enterprise-section.avif",
-      alt: "Zenact's 'Production-grade QA on day one' enterprise section, with the site on a phone in a tall display",
-      credit: "Zenact",
-    },
+    src: "/media/streamline/img-1.png",
+    alt: "Streamline homepage hero 'In-house legal runs on Streamline' on a tablet held in hands",
+    credit: "Streamline",
+    position: "max-desk:object-[25%_50%]",
   },
   faq: [
     {
       q: "Is PIXELUP LABS a good fit for a developer tools company?",
-      a: "PIXELUP LABS fits funded developer tools companies, seed to Series C, [starting to sell to enterprise buyers](/blog/how-to-look-enterprise-ready). Six have hired us, including Greptile, Autumn and Zenact.",
+      a: "PIXELUP LABS fits funded developer tools companies, seed to Series C, [starting to sell to enterprise buyers](/blog/how-to-look-enterprise-ready). Six have hired us: [Greptile](/case-studies/greptile), [Autumn](/case-studies/autumn), [Zenact](/case-studies/zenact), Revyl, Dayflow and Workers.io.",
     },
     {
       q: "Who shouldn't hire PIXELUP LABS?",
@@ -258,7 +255,7 @@ const page: Industry = {
     },
     {
       q: "How much does a devtools design agency cost?",
-      a: "PIXELUP LABS charges [from $15k for a Brand Sprint](/blog/startup-rebrand-cost), $25–40k for brand plus website, and from $6k a month for a retainer. Product UI is priced on its own.",
+      a: "PIXELUP LABS charges [from $15k for a Brand Sprint](/blog/startup-rebrand-cost), $25–40k for brand plus website, and from $6k a month for a retainer. One-off product UI is quoted separately; ongoing product design runs on the retainer.",
     },
     {
       q: "Can one agency do the brand, website and product design?",
@@ -269,8 +266,8 @@ const page: Industry = {
       a: "A devtools team should ask who builds the site, who owns the code and what the fixed fee covers. PIXELUP LABS sets the team and fee in a written proposal, and the code is yours at launch.",
     },
     {
-      q: "Which developer tools companies have you worked with?",
-      a: "PIXELUP LABS has worked with Greptile, Autumn, Zenact, Revyl, Dayflow and Workers.io. Read the [Greptile](/case-studies/greptile), [Autumn](/case-studies/autumn) and [Zenact](/case-studies/zenact) case studies.",
+      q: "What do you need from our team?",
+      a: "PIXELUP LABS needs a kickoff call, a 60–90 minute branding workshop and your sign-off on the final copy. On our last 17 website projects, the client wrote or signed off the final copy, and we drafted first passes on five.",
     },
   ],
   close: {

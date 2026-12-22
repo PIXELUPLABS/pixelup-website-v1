@@ -51,17 +51,17 @@ import { Slider } from "./Slider";
  *   01      A sticky text column (the head and the two-column table)
  *           beside a taller column of two frames.
  *   02      A slider of four wide landscape slides, one per thing we design,
- *           each linked to its case study (Slider: count and buttons beside
- *           the heading, five columns a slide from desk up).
+ *           each linked to its case study (Slider: the four names and the
+ *           buttons beside the heading, five columns a slide from desk up).
  *   03      One block per case-study client, all three the same way round:
  *           a row of text (name, descriptor and index over a 4:5 frame in
  *           columns 1-3; lines and link over a wide frame in columns 4-8),
  *           then the two frames at one height. All three lines share one size
  *           (Arjun, 2026-12-18).
  *   04      The two quotes side by side under the heading.
- *   05      Four figures, each over a tally of unit squares.
- *   Band    Two frames between 05 and 06, outside both (a swipe rail below
- *           desk).
+ *   05      Four figures: three counts, each over a tally of unit squares,
+ *           and the money figure under three client logos.
+ *   Band    One full-width frame between 05 and 06, outside both.
  *   06      A plate with no client image: one drawn week scale.
  *   07      A native <details> list: every answer is in the page, opens with
  *           no script, and a closed answer's links are out of the tab order.
@@ -88,6 +88,7 @@ export type Shot = {
   src: string;
   alt: string;
   position?: string;
+  zoom?: string;
   sizes?: string;
   embed?: string;
   video?: string;
@@ -124,21 +125,19 @@ export type Industry = {
     rows: [string, string][];
     frames: (Shot & { href: string; credit: string; ratio?: string })[];
   };
-  what: { heading: string; slides: (Shot & { title: string; text: string; href: string })[] };
+  what: { heading: string; slides: (Shot & { title: string; tab: string; text: string; href: string })[] };
   work: { heading: string; studies: IndustryStudy[] };
   reviews: Testimonial[];
-  /** Four figures; `units` is how many squares each tally draws. */
-  stats: { figure: string; text: string; units: number }[];
-  band: {
-    /** With width and height it runs at its native aspect (HTML animations);
-        otherwise it is cropped to 4:5. */
-    tall: Shot & { credit: string; width?: number; height?: number };
-    wide: Shot & { credit: string };
-  };
+  /** Four figures. `units` is how many squares a count's tally draws; the
+      money figure has none and names clients instead (fundedClients). */
+  stats: { figure: string; text: string; units?: number }[];
+  /** The answer line beside "How we know". */
+  proof: string;
+  band: Shot & { credit: string };
   faq: FaqItem[];
   close: {
     heading: string;
-    frame: { src: string; alt: string; embed?: string; width: number; height: number };
+    frame: { src: string; alt: string; embed?: string; width: number; height: number; zoom?: string };
   };
 };
 
@@ -398,7 +397,7 @@ function Motion({
   width,
   height,
   sizes,
-  bleed = true,
+  zoom = "",
 }: {
   src: string;
   alt: string;
@@ -406,15 +405,18 @@ function Motion({
   width: number;
   height: number;
   sizes: string;
-  bleed?: boolean;
+  /** Enlarges the image to crop stray marks off its source's edges. */
+  zoom?: string;
 }) {
   return (
-    <div data-rv="" className={`${frame} ${bleed ? bleedPhone : ""}`}>
-      <CaseMediaSlot
-        slot={{ media: { type: "image", src }, alt, intrinsicSize: { width, height }, embed }}
-        aspect=""
-        sizes={sizes}
-      />
+    <div data-rv="" className={`${frame} ${bleedPhone}`}>
+      <div className={zoom}>
+        <CaseMediaSlot
+          slot={{ media: { type: "image", src }, alt, intrinsicSize: { width, height }, embed }}
+          aspect=""
+          sizes={sizes}
+        />
+      </div>
       <span aria-hidden="true" className={curtain} />
     </div>
   );
@@ -527,19 +529,27 @@ const stepBars = [
   { from: 8, to: 9.43, kind: "after" },
 ] as const;
 
-/** "How we know" as unit squares: one per hire, client, or $10M raised (each
-    stat's `units`). From desk up a row holds 13 (so the 13 YC clients are one
+/** "How we know" as unit squares: one per hire or client (each stat's
+    `units`). From desk up a row holds 13 (so the 13 YC clients are one
     row), or 12 where the column is narrower than that. Below desk: the first
     two figures share a row; the third (13) has a row with its tally on one
-    line beside the figure; the last ($375M+) has a row with its tally across
-    the screen. */
+    line beside the figure; the last ($375M+) has a row under three client logos. */
 const tallyCell = [
   "max-desk:-ml-4 max-desk:pl-4 max-desk:pr-2.5",
   "max-desk:-mr-4 max-desk:pl-2.5 max-desk:pr-4",
   "max-desk:col-span-2 max-desk:-mx-4 max-desk:flex-row-reverse max-desk:items-start max-desk:justify-between max-desk:px-4",
   "max-desk:col-span-2 max-desk:-mx-4 max-desk:px-4",
 ];
-const tallyWidth = ["w-[156px]", "w-[156px]", "w-[204px] max-desk:mt-7", "w-[332px]"];
+const tallyWidth = ["w-[156px]", "w-[156px]", "w-[204px] max-desk:mt-7"];
+
+/** Three clients whose announced rounds are the largest part of the $375M+
+    (proof-bank patch 2026-12-17). They stand where the counts have squares:
+    a square per $10M read as a count. */
+const fundedClients = [
+  { src: "/media/logos/clients/reducto.svg", alt: "Reducto", width: 103, height: 18, heightClass: "h-[14px]" },
+  { src: "/media/logos/bland.svg", alt: "Bland", width: 76, height: 22, heightClass: "h-[18px]" },
+  { src: "/media/logos/clients/greptile.svg", alt: "Greptile", width: 256, height: 62, heightClass: "h-[18px]" },
+];
 
 function Tally({ total, className = "" }: { total: number; className?: string }) {
   return (
@@ -604,6 +614,7 @@ function Study({
         href={study.href}
         ratio="aspect-[3/2] desk:aspect-auto"
         position={wide.position}
+        zoom={wide.zoom}
         sizes={wide.sizes ?? sz("80vw", "120vw")}
         embed={wide.embed}
         video={wide.video}
@@ -801,13 +812,14 @@ export function IndustryPage({ page }: { page: Industry }) {
           </div>
         </section>
 
-        {/* 02: the heading with the slider's count and buttons beside it,
+        {/* 02: the heading with the slider's four names and buttons beside it,
             then the four things as wide slides that scroll sideways (Slider),
             each frame over its name and line, one client each, no credit row
             (Arjun, 2026-12-17). No scope line (Arjun, 2026-12-18). */}
         <section id="what-we-design" aria-labelledby="what-we-design-heading" className={section}>
           <Slider
             label="What we design, four slides"
+            tabs={page.what.slides.map((item) => item.tab)}
             head={
               <div className="desk:col-span-5">
                 <Heading id="what-we-design">{page.what.heading}</Heading>
@@ -846,10 +858,14 @@ export function IndustryPage({ page }: { page: Industry }) {
           {page.work.studies.map((item) => (
             <Study key={item.study.href} {...item} />
           ))}
+          <div className={`${edge} flex flex-wrap gap-x-8 border-t-[0.5px] border-hairline py-3`}>
+            <ArrowLink href="/case-studies">All case studies</ArrowLink>
+            <ArrowLink href="/clients">All clients</ArrowLink>
+          </div>
         </section>
 
-        {/* 04: the two quotes directly under the heading, each over a frame of
-            the reviewer's project. */}
+        {/* 04: the two quotes directly under the heading, each under
+            the reviewer's logo. */}
         <section id="reviews" aria-labelledby="reviews-heading" className={section}>
           <Heading id="reviews">What our clients say</Heading>
           <ul className="mt-8 grid grid-cols-1 gap-x-5 gap-y-10 desk:mt-10 desk:grid-cols-2">
@@ -911,7 +927,7 @@ export function IndustryPage({ page }: { page: Industry }) {
             <Heading id="how-we-know" className="desk:col-span-5">
               How we know
             </Heading>
-            <p className={`${lead} ${beside}`}>PIXELUP LABS is a ten-person studio. We publish our prices.</p>
+            <p className={`${lead} ${beside}`}>{page.proof}</p>
           </div>
           <ul
             className={`${edge} mt-8 grid grid-cols-2 border-hairline desk:mt-10 desk:grid-cols-8 desk:gap-x-5 desk:border-t-[0.5px]`}
@@ -921,8 +937,23 @@ export function IndustryPage({ page }: { page: Industry }) {
                 key={stat.figure}
                 className={`relative flex flex-col justify-end gap-4 border-t-[0.5px] border-hairline py-5 ${tallyCell[i]} desk:col-span-2 desk:border-t-0 desk:py-8 desk:before:absolute desk:before:inset-y-0 desk:before:-left-2.5 desk:before:border-l-[0.5px] desk:before:border-hairline desk:first:before:hidden`}
               >
-                <Tally total={stat.units} className={tallyWidth[i]} />
-                <p className="flex flex-col gap-3 desk:min-h-[152px]">
+                {stat.units ? (
+                  <Tally total={stat.units} className={tallyWidth[i]} />
+                ) : (
+                  <p className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                    {fundedClients.map((logo) => (
+                      <Image
+                        key={logo.alt}
+                        src={logo.src}
+                        alt={logo.alt}
+                        width={logo.width}
+                        height={logo.height}
+                        className={`${logo.heightClass} w-auto brightness-0 invert`}
+                      />
+                    ))}
+                  </p>
+                )}
+                <p className="flex flex-col gap-3 desk:min-h-[136px]">
                   <span className={`${numeral} max-desk:text-[44px]`}>{stat.figure}</span>{" "}
                   <span className={`${body} max-w-[36ch] ${i < 2 ? "max-desk:min-h-12" : ""}`}>{stat.text}</span>
                 </p>
@@ -932,57 +963,18 @@ export function IndustryPage({ page }: { page: Industry }) {
         </section>
 
         {/* A band of work between two plates, outside both sections, between
-            two hairlines: two frames. From desk up a 4:5 frame sets the row's
-            height and a wide still fills the rest. A swipe rail below desk, reachable
-            from the keyboard. */}
-        <div
-          tabIndex={0}
-          role="group"
-          aria-label="Client work"
-          className={`no-scrollbar -mx-4 snap-x snap-mandatory overflow-x-auto border-t-[0.5px] border-hairline desk:contents ${focusRing}`}
-        >
-          <ul className="flex w-max gap-3 px-4 py-4 desk:-mx-5 desk:grid desk:w-auto desk:grid-cols-8 desk:gap-5 desk:border-t-[0.5px] desk:border-hairline desk:px-5 desk:py-5">
-            <li className="w-[72vw] max-w-[340px] shrink-0 snap-center desk:col-span-3 desk:w-auto desk:max-w-none">
-              <figure>
-                {page.band.tall.width && page.band.tall.height ? (
-                  <Motion
-                    src={page.band.tall.src}
-                    alt={page.band.tall.alt}
-                    embed={page.band.tall.embed}
-                    width={page.band.tall.width}
-                    height={page.band.tall.height}
-                    sizes={sz(W.three, "72vw")}
-                    bleed={false}
-                  />
-                ) : (
-                  <Frame
-                    src={page.band.tall.src}
-                    alt={page.band.tall.alt}
-                    ratio="aspect-[4/5]"
-                    position={page.band.tall.position}
-                    sizes={page.band.tall.sizes ?? sz(W.three, "72vw")}
-                    bleed={false}
-                  />
-                )}
-                <Credit>{page.band.tall.credit}</Credit>
-              </figure>
-            </li>
-            <li className="w-[72vw] max-w-[340px] shrink-0 snap-center desk:col-span-5 desk:w-auto desk:max-w-none">
-              <figure className="desk:flex desk:h-full desk:flex-col">
-                <Frame
-                  src={page.band.wide.src}
-                  alt={page.band.wide.alt}
-                  ratio="aspect-[4/5] desk:aspect-auto"
-                  position={page.band.wide.position}
-                  sizes={page.band.wide.sizes ?? sz("80vw", "160vw")}
-                  bleed={false}
-                  className="desk:flex-1"
-                />
-                <Credit>{page.band.wide.credit}</Credit>
-              </figure>
-            </li>
-          </ul>
-        </div>
+            two hairlines: one frame across all eight columns, from a client
+            pictured nowhere else on the page. */}
+        <figure className={`${edge} border-t-[0.5px] border-hairline pb-4 desk:py-5`}>
+          <Frame
+            src={page.band.src}
+            alt={page.band.alt}
+            ratio="aspect-square desk:aspect-[2/1]"
+            position={page.band.position}
+            sizes={page.band.sizes ?? sz(W.full, "170vw")}
+          />
+          <Credit>{page.band.credit}</Credit>
+        </figure>
 
         {/* 06: a plate. Its visual is drawn: one week scale, from the deck's
             own numbers (2–4 weeks, 6–8 weeks, the 7.6-week median, 10 days).
@@ -1000,8 +992,8 @@ export function IndustryPage({ page }: { page: Industry }) {
             </p>
           </div>
           <div data-media="week-scale" data-draw="" className="group/draw -mx-4 mt-8 desk:-mx-5 desk:mt-10">
-            <div className={`${grid} px-4 max-desk:hidden desk:px-5`}>
-              <div className="desk:col-span-3" />
+            <div className={`${grid} px-4 desk:px-5`}>
+              <div className="max-desk:hidden desk:col-span-3" />
               <Track ticks />
             </div>
             <div
@@ -1029,11 +1021,12 @@ export function IndustryPage({ page }: { page: Industry }) {
                     aria-hidden="true"
                     className={`absolute inset-y-0 border-l border-white [transition:opacity_400ms_cubic-bezier(.165,.84,.44,1)_800ms] group-data-[draw=hide]/draw:opacity-0 group-data-[draw=hide]/draw:[transition:none] motion-reduce:[transition:none]`}
                     style={{ left: unit(7.6) }}
-                  >
-                    <span
-                      className={`${mono} absolute left-1.5 top-1/2 -translate-y-1/2 bg-base px-1 text-white before:content-['7.6']`}
-                    />
-                  </span>
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={`${mono} absolute top-1/2 -translate-y-1/2 whitespace-nowrap pl-2 text-white before:content-['7.6_median'] max-desk:text-[11px] max-desk:tracking-normal [transition:opacity_400ms_cubic-bezier(.165,.84,.44,1)_800ms] group-data-[draw=hide]/draw:opacity-0 group-data-[draw=hide]/draw:[transition:none] motion-reduce:[transition:none]`}
+                    style={{ left: unit(8) }}
+                  />
                 </Track>
               </div>
             </div>

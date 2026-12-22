@@ -82,6 +82,7 @@ const page: Industry = {
     slides: [
       {
         title: "Brand identity",
+        tab: "Brand",
         text: "A mark that holds in a browser tab and on a billboard, like Zenact's.",
         src: "/media/zenact/logo.avif",
         alt: "The Zenact mark: stacked orange bars of different lengths on black",
@@ -89,6 +90,7 @@ const page: Industry = {
       },
       {
         title: "Website",
+        tab: "Website",
         text: "Your product, explained in the order a buyer needs it, built in Webflow, Framer or Next.js.",
         src: "/media/streamline/img-9.png",
         alt: "Streamline resources page on a laptop resting on a stone slab",
@@ -96,6 +98,7 @@ const page: Industry = {
       },
       {
         title: "Product UI and design system",
+        tab: "Product UI",
         text: "Onboarding, empty states and dashboards your engineers build from.",
         src: "/media/greptile/dashboard-tablet.avif",
         alt: "Greptile dashboard on a tablet held in two hands: highlight of the week, comments per day, credit summary and monthly usage",
@@ -104,6 +107,7 @@ const page: Industry = {
       },
       {
         title: "Launch kit",
+        tab: "Launch kit",
         text: "Animations, a sales deck and social assets.",
         src: "/media/autumn/leaf-socials.avif",
         alt: "Autumn's leaf mark on a social post, between posts reading 'Webhooks Handled' and 'Credits, limits and usage billing.'",
@@ -145,6 +149,8 @@ const page: Industry = {
         wide: {
           src: "/media/henry-labs/frame-2147244047.avif",
           alt: "Henry Labs website use cases displayed on a laptop against an orange landscape",
+          /* The source ends in a black strip; the zoom crops it. */
+          zoom: "origin-top scale-[1.25]",
         },
         tall: {
           src: "/media/henry-labs/frame-2147244048.avif",
@@ -178,24 +184,20 @@ const page: Industry = {
     { figure: "41", text: "hires on Contra, rated 5.0", units: 41 },
     { figure: "22", text: "B2B clients", units: 22 },
     { figure: "13", text: "YC clients", units: 13 },
-    { figure: "$375M+", text: "raised by our clients", units: 37 },
+    { figure: "$375M+", text: "raised by our clients" },
   ],
+  proof: "PIXELUP LABS is a ten-person studio. We publish our prices.",
+  /* A client pictured nowhere else on this page. */
   band: {
-    tall: {
-      src: "/media/fuseai/tote.avif",
-      alt: "FuseAI tote bag reading 'Agentic AI for modern sales teams'",
-      credit: "FuseAI",
-    },
-    wide: {
-      src: "/media/henry-labs/70.avif",
-      alt: "Henry Labs website feature section for building, monetizing and optimizing agentic commerce",
-      credit: "Henry Labs",
-    },
+    src: "/media/sainapse/img-3.png",
+    alt: "Sainapse Rethink Enterprise Intelligence brand film on a cinema screen",
+    credit: "Sainapse",
+    position: "max-desk:object-[77%_50%]",
   },
   faq: [
     {
       q: "Is PIXELUP LABS a good fit for a SaaS company?",
-      a: "PIXELUP LABS fits funded B2B SaaS companies, seed to Series C, [starting to sell to bigger buyers](/blog/how-to-look-enterprise-ready). FuseAI, Henry Labs and Valley have hired us.",
+      a: "PIXELUP LABS fits funded B2B SaaS companies, seed to Series C, [starting to sell to bigger buyers](/blog/how-to-look-enterprise-ready). [FuseAI](/case-studies/fuseai), [Henry Labs](/case-studies/henrylabs), [Valley](/case-studies/valley), Limelight, Sainapse and Streamline have hired us.",
     },
     {
       q: "Who shouldn't hire PIXELUP LABS?",
@@ -203,7 +205,7 @@ const page: Industry = {
     },
     {
       q: "How much does a SaaS design agency cost?",
-      a: "PIXELUP LABS charges [from $15k for a Brand Sprint](/blog/startup-rebrand-cost), $25–40k for brand plus website, and from $6k a month for a retainer. Product UI is priced on its own.",
+      a: "PIXELUP LABS charges [from $15k for a Brand Sprint](/blog/startup-rebrand-cost), $25–40k for brand plus website, and from $6k a month for a retainer. One-off product UI is quoted separately; ongoing product design runs on the retainer.",
     },
     {
       q: "Can one agency do the brand, website and product UI?",
@@ -214,8 +216,8 @@ const page: Industry = {
       a: "PIXELUP LABS builds websites in Webflow, Framer or Next.js. We design product UI and your engineers build it, as Henry Labs' team did with its checkout and dashboard.",
     },
     {
-      q: "Which SaaS companies have you worked with?",
-      a: "PIXELUP LABS has worked with FuseAI, Henry Labs, Valley, Limelight, Sainapse and Streamline. Read the [FuseAI](/case-studies/fuseai), [Henry Labs](/case-studies/henrylabs) and [Valley](/case-studies/valley) case studies.",
+      q: "What do you need from our team?",
+      a: "PIXELUP LABS needs a kickoff call, a 60–90 minute branding workshop and your sign-off on the final copy. On our last 17 website projects, the client wrote or signed off the final copy, and we drafted first passes on five.",
     },
   ],
   close: {
@@ -225,6 +227,8 @@ const page: Industry = {
       alt: "Henry Labs identity and positioning presented on a large conference screen",
       width: 3840,
       height: 2160,
+      /* Crops the presentation file's labels off the top corners. */
+      zoom: "scale-[1.08]",
     },
   },
 };

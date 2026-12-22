@@ -812,7 +812,7 @@
     {
       "gap": "Full-width editorial landing page on /industry/*",
       "status": "Open: shared by the industry pages in app/industry/_components/ (IndustryPage); each app/industry/<slug>/page.tsx passes its copy, clients and frames",
-      "detail": "The industry pages run full width without LeftNav, like /referral and /process. Page-local: a sticky chapter bar under the Navbar with reading progress (ChapterBar), a hero crossfade that takes per-image object-position and one LCP image (HeroFrames), a curtain reveal for frames (Reveals), a frame with a mono credit row (Frame, Credit), a slider of four landscape service slides (Slider), numbered chapter heads, a hairline proof plate, a drawn week scale, case-study blocks (Study), and a native details FAQ. Three pages use them; promote one to components/ when a page outside /industry needs it.",
+      "detail": "The industry pages run full width without LeftNav, like /referral and /process. Page-local: a sticky chapter bar under the Navbar with reading progress (ChapterBar), a hero crossfade that takes per-image object-position and one LCP image (HeroFrames), a curtain reveal for frames (Reveals), a frame with a mono credit row (Frame, Credit), a slider of four landscape service slides with their names as jump buttons (Slider), numbered chapter heads, a hairline proof plate, a drawn week scale, case-study blocks (Study), and a native details FAQ. Three pages use them; promote one to components/ when a page outside /industry needs it.",
       "closest_existing": "components/next/case (the 2026 case-study layout), CaseMediaSlot, CaseFaq, ClientReviews, CrossfadeImages"
     }
   ]

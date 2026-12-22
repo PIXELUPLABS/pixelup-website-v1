@@ -40,6 +40,8 @@ const page: Industry = {
       src: "/media/ctgt/monitor.avif",
       alt: "CTGT homepage on a desktop monitor, set in a dark mountain landscape",
       credit: "CTGT",
+      /* Below desk: the monitor whole, the caption beside it out of frame. */
+      position: "max-desk:object-[68%_50%]",
     },
     {
       src: "/media/replay/laptop-hero-poster.jpg",
@@ -78,7 +80,7 @@ const page: Industry = {
         alt: "CTGT audit-trail diagram: a model answer checked against an organisation policy and five sub-policies, each one passed",
         href: "/case-studies/ctgt",
         credit: "CTGT · for the reviewer",
-        position: "object-[50%_57%]",
+        position: "object-[50%_64%] desk:object-[50%_57%]",
         sizes: sz(W.five, "100vw"),
       },
     ],
@@ -89,6 +91,7 @@ const page: Industry = {
     slides: [
       {
         title: "Brand identity",
+        tab: "Brand",
         text: "A look that doesn't read as one more AI startup, like Henry Labs' sunset landscapes.",
         src: "/media/henry-labs/66.avif",
         alt: "Henry Labs execution layer positioning beside an illuminated shopping cart",
@@ -97,6 +100,7 @@ const page: Industry = {
       },
       {
         title: "Website",
+        tab: "Website",
         text: "One route for the champion, one for the reviewer, built in Webflow, Framer or Next.js.",
         src: "/media/sainapse/img-10.png",
         alt: "Sainapse dark product page on a tablet held in hands",
@@ -104,7 +108,8 @@ const page: Industry = {
       },
       {
         title: "Product UI and design system",
-        text: "Screens that show what the model did, in components your engineers build from.",
+        tab: "Product UI",
+        text: "Dashboards your customers can read at a glance, in components your engineers build from.",
         src: "/media/greptile/dashboard-detail.avif",
         alt: "Close-up of the Greptile dashboard: repositories with week-on-week change",
         href: "/case-studies/greptile",
@@ -112,6 +117,7 @@ const page: Industry = {
       },
       {
         title: "Launch kit",
+        tab: "Launch kit",
         text: "Product animations, a sales deck and social assets.",
         src: "/media/zenact/subway-poster.avif",
         alt: "Zenact poster in a subway station reading 'Your entire product, tested for you.'",
@@ -127,7 +133,7 @@ const page: Industry = {
           name: "CTGT",
           descriptor: "AI governance · YC F24",
           lines: [
-            "Regulated customers rarely let a vendor show their logo. So we built trust from named endorsements, press logos and sourced benchmarks.",
+            "After the intro, a second person checks the website. CTGT told us deals were decided there. So we built trust from named endorsements and sourced benchmarks.",
           ],
           href: "/case-studies/ctgt",
         },
@@ -136,8 +142,8 @@ const page: Industry = {
           alt: "CTGT street kiosk showing a baseline AI answer beside a policy-corrected one, titled 'Automated enforcement & remediation'",
         },
         tall: {
-          src: "/media/ctgt/phone-home.avif",
-          alt: "CTGT homepage on a phone: 'The deterministic layer for frontier intelligence' with View the Research and Deploy the Platform buttons",
+          src: "/media/ctgt/insurance-case-study.avif",
+          alt: "CTGT case study card over a lake: 'How a Lloyd's-backed, Inc. 5000 InsurTech scaled AI powered underwriting with CTGT'",
           sizes: sz(W.three, "100vw"),
         },
       },
@@ -151,8 +157,8 @@ const page: Industry = {
           href: "/case-studies/sully",
         },
         wide: {
-          src: "/media/sully/img-10.png",
-          alt: "Sully.ai EPIC and EHR integrations explainer page on a laptop",
+          src: "/media/sully/img-2.png",
+          alt: "Sully.ai AI Receptionist features page on a laptop",
         },
         tall: {
           src: "/media/sully/img-4.png",
@@ -189,24 +195,20 @@ const page: Industry = {
     { figure: "41", text: "hires on Contra, rated 5.0", units: 41 },
     { figure: "20", text: "AI companies on our client list", units: 20 },
     { figure: "13", text: "YC clients", units: 13 },
-    { figure: "$375M+", text: "raised by our clients", units: 37 },
+    { figure: "$375M+", text: "raised by our clients" },
   ],
+  proof: "Greptile says demo bookings doubled after the 2025 rebrand and website went live.",
+  /* A client pictured nowhere else on this page. */
   band: {
-    tall: {
-      src: "/media/replay/poster-08.avif",
-      alt: "Replay data license agreement in a black envelope behind an embossed leather folder",
-      credit: "Replay",
-    },
-    wide: {
-      src: "/media/sully/img-3.png",
-      alt: "Sully.ai homepage hero projected on stage before an audience",
-      credit: "Sully",
-    },
+    src: "/media/streamline/img-7.png",
+    alt: "Streamline 'Built for how modern legal teams work' team page on a tablet held in hands",
+    credit: "Streamline",
+    position: "object-top",
   },
   faq: [
     {
       q: "Is PIXELUP LABS a good fit for an AI startup?",
-      a: "PIXELUP LABS fits funded B2B AI startups, seed to Series C, [starting to sell to enterprise buyers](/blog/how-to-look-enterprise-ready). CTGT, Sully and Replay have hired us.",
+      a: "PIXELUP LABS fits funded B2B AI startups, seed to Series C, [starting to sell to enterprise buyers](/blog/how-to-look-enterprise-ready). [CTGT](/case-studies/ctgt), [Sully](/case-studies/sully), [Replay](/case-studies/replay), Reducto, Bland and Synthio Labs have hired us.",
     },
     {
       q: "Who shouldn't hire PIXELUP LABS?",
@@ -214,7 +216,7 @@ const page: Industry = {
     },
     {
       q: "How much does an AI design agency cost?",
-      a: "PIXELUP LABS charges [from $15k for a Brand Sprint](/blog/startup-rebrand-cost), $25–40k for brand plus website, and from $6k a month for a retainer. Product UI is priced on its own.",
+      a: "PIXELUP LABS charges [from $15k for a Brand Sprint](/blog/startup-rebrand-cost), $25–40k for brand plus website, and from $6k a month for a retainer. One-off product UI is quoted separately; ongoing product design runs on the retainer.",
     },
     {
       q: "What is an AI design agency?",
@@ -225,8 +227,8 @@ const page: Industry = {
       a: "PIXELUP LABS starts with who has to trust you, not with what AI brands look like. CTGT sells to banks, so it looks closer to a research institute. Replay got a serif logo, the kind banks and archives use.",
     },
     {
-      q: "Which AI companies have you worked with?",
-      a: "PIXELUP LABS has worked with CTGT, Sully, Replay, Reducto, Bland and Synthio Labs, among others. Read the [CTGT](/case-studies/ctgt), [Sully](/case-studies/sully) and [Replay](/case-studies/replay) case studies.",
+      q: "What do you need from our team?",
+      a: "PIXELUP LABS needs a kickoff call, a 60–90 minute branding workshop and your sign-off on the final copy. On our last 17 website projects, the client wrote or signed off the final copy, and we drafted first passes on five.",
     },
   ],
   close: {
