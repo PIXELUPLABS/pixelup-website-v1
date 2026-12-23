@@ -22,13 +22,20 @@ export const siteUpdated = {
   home: "2026-12-17",
   call: "2026-12-17",
   explorations: "2026-09-30",
-  clients: "2026-12-17",
+  clients: "2026-12-23",
   privacy: "2026-11-05",
   /** /faq: lib/faq.ts. Its FAQPage `datePublished` stays pinned to 2026-10-27 in lib/faq.ts. */
-  faq: "2026-12-02",
+  faq: "2026-12-23",
   /** The /case-studies index only. Each study carries its own published /
       updated dates on `publication` in lib/case-studies.ts. */
   caseStudies: "2026-12-02",
+  /** /industry/developer-tools: app/industry/developer-tools/page.tsx, the developer tools industry
+      page. Its FAQPage `datePublished` stays pinned to 2026-12-15. */
+  developerTools: "2026-12-23",
+  /** /industry/saas and /industry/ai: their page.tsx files. Each FAQPage
+      `datePublished` stays pinned to 2026-12-22. */
+  saas: "2026-12-23",
+  ai: "2026-12-23",
   /** Swipe by PIXELUP LABS. Live but deliberately unlisted: noindex, out of
       the sitemap, and unlinked (it exists for tool directory listings). */
   swipe: "2026-12-02",

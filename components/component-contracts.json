@@ -191,11 +191,15 @@
   "TrustedStrip": {
     "file": "components/TrustedStrip.tsx",
     "category": "content",
-    "description": "\"Trusted by top YC companies\" label + an infinite horizontal marquee of logos (baked strip image + a few extra SVG logos), duplicated once for a seamless loop.",
-    "variants": ["none"],
-    "states": ["continuous CSS marquee animation, no interactive states"],
+    "description": "Small label (default \"Trusted by market leaders\") + an infinite horizontal marquee of logos (the baked strip image + a few extra SVG logos by default, or a page's own logos), duplicated once for a seamless loop.",
+    "variants": {
+      "default": "No props: the shared label and the baked strip image.",
+      "label": "string prop. Replaces the label text; /industry/developer-tools uses \"Developer tools clients\" in its hero.",
+      "logos": "StripLogo[] prop ({src, alt, width, height, heightClass}: width/height are the SVG viewBox, heightClass a Tailwind height tuned per mark). Replaces the baked strip with these wordmarks. Under prefers-reduced-motion they sit still in a wrapped row instead of scrolling."
+    },
+    "states": ["continuous CSS marquee animation, no interactive states", "logos variant under prefers-reduced-motion: static wrapped row"],
     "tokens_used": ["color.neutral.label-grey", "--animate-marquee (app/globals.css)"],
-    "when_to_use": "Inside LeftNav and CaseSidebar, immediately above CtaButtons — or, on /call (no CTAs), immediately above TestimonialSlider.",
+    "when_to_use": "Inside LeftNav and CaseSidebar, immediately above CtaButtons — or, on /call (no CTAs), immediately above TestimonialSlider. A full-width vertical page (/industry/developer-tools) renders it in its hero's meta column with its own clients' logos.",
     "do_not": [
       "Don't add a logo to only one of the two duplicated blocks — both copies must stay identical or the loop will visibly jump.",
       "Both copies carry the same real alt text (Bing's site scan reports alt=\"\" as missing); the duplicate's wrapper is aria-hidden so screen readers read the logos once — keep that when adding logos."
@@ -804,6 +808,12 @@
       "status": "Open: deviation on /swipe",
       "detail": "The /swipe grids use arbitrary min-[560px] / min-[700px] / min-[1500px] steps besides desk, because 189 cards in one column at tablet width, or two columns at 1800px, read badly. SiteFrame's min-[1800px] is the only precedent. Decide whether to formalize a second breakpoint.",
       "closest_existing": "SiteFrame (min-[1800px])"
+    },
+    {
+      "gap": "Full-width editorial landing page on /industry/*",
+      "status": "Open: shared by the industry pages in app/industry/_components/ (IndustryPage); each app/industry/<slug>/page.tsx passes its copy, clients and frames",
+      "detail": "The industry pages run full width without LeftNav, like /referral and /process. Page-local: a sticky chapter bar under the Navbar with reading progress (ChapterBar), a hero crossfade that takes per-image object-position and one LCP image (HeroFrames), a curtain reveal for frames (Reveals), a frame with a mono credit row (Frame, Credit), a slider of four landscape service slides with their names as jump buttons (Slider), numbered chapter heads, a hairline proof plate, a drawn week scale, case-study blocks (Study), and a native details FAQ. Three pages use them; promote one to components/ when a page outside /industry needs it.",
+      "closest_existing": "components/next/case (the 2026 case-study layout), CaseMediaSlot, CaseFaq, ClientReviews, CrossfadeImages"
     }
   ]
 }

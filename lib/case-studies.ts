@@ -386,7 +386,7 @@ export const pixelupFaq: FaqItem[] = [
   },
   {
     q: "What results have you delivered for clients?",
-    a: "Greptile doubled demo requests in week one and raised a $25M Series A within six months of launch. Sully scaled 26x in 11 months after its redesign. Sainapse relaunched ahead of general availability and is now deployed by Fortune 500 companies including Ford and Freshworks.",
+    a: "Greptile says demo bookings doubled after the 2025 rebrand and website went live. FuseAI says free-to-paid trial conversion is 20% higher since we redesigned its brand, website and product. Sainapse relaunched ahead of general availability and is now deployed by companies including Ford and Freshworks.",
   },
   {
     q: "How long does a typical engagement take?",
@@ -2278,7 +2278,7 @@ const fuseai: CaseStudy = {
           "**The 20% trial-conversion lift is FuseAI's own figure**, shared in October 2026.",
           "One thing we changed after FuseAI: when a client's team builds, **we agree build QA and export formats for each platform at kickoff**. Framer, the browser and the product each want animation in a different format, and that's cheaper to settle at kickoff than after the first export.",
           "If you need brand, website and product in four weeks with nothing traded off, nobody does that well, us included. We'll tell you on day one what ships for launch and what follows it. If your brand is already locked and you only need throughput, **a design subscription is cheaper**.",
-          "PIXELUP LABS has shipped 35 projects for funded B2B and AI-native startups. Every public review is 5.0: eight on Contra and one on Clutch.",
+          "PIXELUP LABS has shipped 35 projects for funded B2B and AI-native startups. Clients rate us 5.0 on Contra and 4.9 across four reviews on Clutch.",
           "Brand, website and product design by PIXELUP LABS, 2026.",
         ],
         cta: {
@@ -3584,7 +3584,7 @@ const valley: CaseStudy = {
           kind: "full",
           slot: {
             media: { type: "image", src: "/media/valley/comparison.avif" },
-            alt: "Valley's reply-rate comparison against competitors and its 'Who Valley Is Built For' section, beside the Valley mark in a dot grid",
+            alt: "'Powered by the Valley Warm Outbound Engine' section on a dark panel over Valley's oil-paint imagery",
             intrinsicSize: { width: 2880, height: 1620 },
           },
         },
@@ -3596,7 +3596,7 @@ const valley: CaseStudy = {
           kind: "full",
           slot: {
             media: { type: "image", src: "/media/valley/engine.avif" },
-            alt: "'Powered by the Valley Warm Outbound Engine' section on a dark panel over Valley's oil-paint imagery",
+            alt: "Valley's reply-rate comparison against competitors and its 'Who Valley Is Built For' section, beside the Valley mark in a dot grid",
             intrinsicSize: { width: 2880, height: 1620 },
           },
         },
