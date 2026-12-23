@@ -12,9 +12,9 @@ import { sz, W } from "../_components/sizes";
  */
 const page: Industry = {
   slug: "saas",
-  title: "SaaS Design Agency: Brand, Site, Product | PIXELUP LABS",
+  title: "SaaS Design Agency: Website, Product, Brand | PIXELUP LABS",
   description:
-    "PIXELUP LABS is a B2B branding and design agency for funded startups, seed to Series C, SaaS teams like FuseAI among them. Brand Sprints start at $15k.",
+    "PIXELUP LABS designs the brand, website and product UX of funded B2B startups, SaaS teams like FuseAI among them. Brand Sprints from $15k.",
   published: "2026-12-22",
   updated: siteUpdated.saas,
   eyebrow: "SaaS",
@@ -89,7 +89,7 @@ const page: Industry = {
         href: "/case-studies/zenact",
       },
       {
-        title: "Website",
+        title: "SaaS website design",
         tab: "Website",
         text: "Your product, explained in the order a buyer needs it, built in Webflow, Framer or Next.js.",
         src: "/media/streamline/img-9.png",
@@ -97,9 +97,9 @@ const page: Industry = {
         href: "/case-studies/streamline",
       },
       {
-        title: "Product UI and design system",
+        title: "SaaS product design and UX",
         tab: "Product UI",
-        text: "Onboarding, empty states and dashboards your engineers build from.",
+        text: "UX and UI for onboarding, empty states and dashboards, in components your engineers build from.",
         src: "/media/greptile/dashboard-tablet.avif",
         alt: "Greptile dashboard on a tablet held in two hands: highlight of the week, comments per day, credit summary and monthly usage",
         href: "/case-studies/greptile",
@@ -196,7 +196,7 @@ const page: Industry = {
   },
   faq: [
     {
-      q: "Is PIXELUP LABS a good fit for a SaaS company?",
+      q: "Is PIXELUP LABS a good branding and design agency for a SaaS company?",
       a: "PIXELUP LABS fits funded B2B SaaS companies, seed to Series C, [starting to sell to bigger buyers](/blog/how-to-look-enterprise-ready). [FuseAI](/case-studies/fuseai), [Henry Labs](/case-studies/henrylabs), [Valley](/case-studies/valley), Limelight, Sainapse and Streamline have hired us.",
     },
     {
