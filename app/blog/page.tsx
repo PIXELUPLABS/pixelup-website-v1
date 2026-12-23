@@ -39,16 +39,10 @@ export default async function BlogPage() {
           <BlogList posts={posts} />
           <ClientReviews className="-mb-8" />
           <BlogFaq />
-          {/* This row's own p-5 insets main's right edge from the true
-              viewport edge — BlogList/BlogFaq are fine keeping that inset,
-              but Footer shouldn't have it. desk:-mr-5 (the row's p-5)
-              cancels just that, on this wrapper only, so Footer fills it via
-              its own w-full — no change needed to Footer itself. */}
-          <div className="-mx-4 -mb-4 desk:-mr-5 desk:-mb-5 desk:-ml-4">
-            <Footer />
-          </div>
         </main>
       </div>
+      {/* Full width below the row: the sticky sidebar ends where it starts. */}
+      <Footer />
     </BlogFilterProvider>
   );
 }

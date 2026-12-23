@@ -59,6 +59,20 @@ export const clients: Client[] = [
       "Website redesign, brand assets, icon library, and product UI with motion specs, dev-ready",
     fundingNote: "$75M Series B",
   },
+  // Placed before Streamline.ai, as asked on 2026-12-17.
+  {
+    slug: "chatbase",
+    name: "Chatbase",
+    // 143x24 header wordmark from chatbase.co, 2026-12-17.
+    logo: "/media/logos/clients/chatbase.svg",
+    niche: "Customer Support AI",
+    // Scope from #chatbase-branding-v2 (Nov-Dec 2026, with Crispy Studio).
+    engagement:
+      "2026 brand refresh covering a new color system, textures and patterns, agent icons, storyboards, and website art direction",
+    // Never raised outside funding; $10M ARR per Stripe's customer story
+    // (March 2026) and Chatbase's own June 2026 press release.
+    fundingNote: "Bootstrapped · $10M ARR",
+  },
   {
     slug: "streamline",
     name: "Streamline.ai",

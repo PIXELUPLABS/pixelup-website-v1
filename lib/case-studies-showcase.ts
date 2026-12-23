@@ -58,7 +58,9 @@ const entries: CaseStudyShowcaseEntry[] = [
     slug: "greptile",
     niche: "DevTools",
     whatWeDid: "Brand Identity, Product Design, Website, Sales Decks",
-    fundingBadge: "Series A",
+    // $50M Series B, 2026-10-19, led by Menlo Ventures. The stat below stays
+    // the Series A: that raise followed our rebrand.
+    fundingBadge: "Series B",
     stat: "$25M raised at a $180M valuation, led by Benchmark",
   },
   {

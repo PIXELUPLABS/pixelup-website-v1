@@ -6,6 +6,9 @@ import strip from "@/public/media/trusted-strip.png";
 // Individual logos appended after the baked strip image. Heights are tuned
 // per mark so they sit optically level with the strip's wordmarks (~16px).
 const extraLogos = [
+  // 143x24 header wordmark from chatbase.co (2026-12-17). The mark fills the
+  // full box, so 14px puts its letters level with the strip's wordmarks.
+  { src: "/media/logos/clients/chatbase.svg", alt: "Chatbase", height: "h-[14px]" },
   // { src: "/media/logos/pogo.svg", alt: "Pogo", height: "h-[18px]" },
   // { src: "/media/logos/streamline.svg", alt: "Streamline", height: "h-4" },
   // { src: "/media/logos/bland.svg", alt: "Bland", height: "h-[15px]" },
@@ -122,14 +125,18 @@ export function TrustedStrip({
                 className="h-6 w-auto opacity-70"
                 priority
               />
-              {/* {extraLogos.map((logo) => (
+              {/* Source files are dark wordmarks, so they are flattened to
+                  white to match the strip. Same alt on both copies, as
+                  above. */}
+              {extraLogos.map((logo) => (
+                // eslint-disable-next-line @next/next/no-img-element
                 <img
                   key={logo.src}
                   src={logo.src}
-                  alt={i === 0 ? logo.alt : ""}
-                  className={`${logo.height} w-auto opacity-70`}
+                  alt={logo.alt}
+                  className={`${logo.height} w-auto opacity-70 brightness-0 invert`}
                 />
-              ))} */}
+              ))}
             </div>
           ))}
         </div>

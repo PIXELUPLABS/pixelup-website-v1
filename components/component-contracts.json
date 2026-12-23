@@ -257,7 +257,7 @@
       "radius.sm (arrow buttons)",
       "radius.full (photos)"
     ],
-    "when_to_use": "Every page except /call (its sidebar has TestimonialSlider) and pages with their own shell or no reviews context (/explorations, /referral, /privacy, /process, /next): homepage, /clients and /blog above BlogFaq; blog posts, /case-studies, /faq and /swipe above the Footer; case studies before EndCta. Reviews live in lib/testimonials.ts (clientReviews, reviewSources).",
+    "when_to_use": "Every page except /call (its sidebar has TestimonialSlider) and pages with their own shell or no reviews context (/explorations, /partner, /privacy, /process, /next): homepage, /clients and /blog above BlogFaq; blog posts, /case-studies, /faq and /swipe above the Footer; case studies before EndCta. Reviews live in lib/testimonials.ts (clientReviews, reviewSources).",
     "do_not": [
       "Use only a real photo of the reviewer, saved locally in public/media: never hotlinked, no stock or generated faces. A photo framed wider than a headshot gets an entry in photoFrameBySlug.",
       "Only public reviews (Contra, Clutch, a client's own X post), quotes the client approved in writing, or quotes a case study already carries. Note any edit to a quote in a comment beside it, with the original.",

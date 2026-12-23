@@ -17,15 +17,15 @@
  * and their sitemap entries use.
  */
 export const siteUpdated = {
-  /** /referral: app/referral/page.tsx and lib/referral.ts. */
+  /** /partner: app/partner/page.tsx and lib/referral.ts. */
   referral: "2026-11-07",
-  home: "2026-12-02",
-  call: "2026-10-07",
+  home: "2026-12-17",
+  call: "2026-12-17",
   explorations: "2026-09-30",
-  clients: "2026-12-02",
+  clients: "2026-12-23",
   privacy: "2026-11-05",
   /** /faq: lib/faq.ts. Its FAQPage `datePublished` stays pinned to 2026-10-27 in lib/faq.ts. */
-  faq: "2026-12-02",
+  faq: "2026-12-23",
   /** The /case-studies index only. Each study carries its own published /
       updated dates on `publication` in lib/case-studies.ts. */
   caseStudies: "2026-12-02",

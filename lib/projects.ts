@@ -30,7 +30,7 @@ export interface Project {
   overlayLogo?: string;
   /**
    * One-line client descriptor under the card title in the homepage info block
-   * ("AI Native dev tool startup, Series A 25M"). Keep it to a single line —
+   * ("AI Native dev tool startup, Series B 50M"). Keep it to a single line —
    * it truncates rather than wraps on desktop to protect the row rhythm.
    */
   tagline?: string;
@@ -59,7 +59,7 @@ export const projects: Project[] = [
     media: { type: "image", src: "/media/greptile.png" },
     alt: "Glowing green Greptile logo mark on a dark background, brand and product design by PIXELUP LABS",
     cardImage: "/media/greptile/card.png",
-    tagline: "AI Native dev tool startup, Series A 25M",
+    tagline: "AI Native dev tool startup, Series B 50M",
     services: ["Product Design", "Branding"],
     year: "2025",
   },
