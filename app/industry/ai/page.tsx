@@ -20,7 +20,7 @@ const page: Industry = {
   slug: "ai",
   title: "AI Design Agency for Funded Startups | PIXELUP LABS",
   description:
-    "PIXELUP LABS is a design agency for funded B2B startups, most of them AI companies: CTGT, Sully and Replay among them. Brand Sprints start at $15k.",
+    "PIXELUP LABS is a branding and design agency for funded B2B startups, most of them AI companies like CTGT, Sully and Replay. Brand Sprints from $15k.",
   published: "2026-12-22",
   updated: siteUpdated.ai,
   eyebrow: "AI",
@@ -99,7 +99,7 @@ const page: Industry = {
         position: "max-desk:object-left",
       },
       {
-        title: "Website",
+        title: "Website design",
         tab: "Website",
         text: "One route for the champion, one for the reviewer, built in Webflow, Framer or Next.js.",
         src: "/media/sainapse/img-10.png",
@@ -107,9 +107,9 @@ const page: Industry = {
         href: "/case-studies/sainapse",
       },
       {
-        title: "Product UI and design system",
+        title: "AI product design and UX",
         tab: "Product UI",
-        text: "Dashboards your customers can read at a glance, in components your engineers build from.",
+        text: "Interfaces that make a complex model legible to a non-technical buyer, in components your engineers build from.",
         src: "/media/greptile/dashboard-detail.avif",
         alt: "Close-up of the Greptile dashboard: repositories with week-on-week change",
         href: "/case-studies/greptile",
@@ -207,8 +207,8 @@ const page: Industry = {
   },
   faq: [
     {
-      q: "Is PIXELUP LABS a good fit for an AI startup?",
-      a: "PIXELUP LABS fits funded B2B AI startups, seed to Series C, [starting to sell to enterprise buyers](/blog/how-to-look-enterprise-ready). [CTGT](/case-studies/ctgt), [Sully](/case-studies/sully), [Replay](/case-studies/replay), Reducto, Bland and Synthio Labs have hired us.",
+      q: "Is PIXELUP LABS a good branding and design agency for an AI startup?",
+      a: "PIXELUP LABS fits funded B2B AI startups, seed to Series C, [starting to sell to enterprise buyers](/blog/how-to-look-enterprise-ready). [CTGT](/case-studies/ctgt), [Sully](/case-studies/sully), [Replay](/case-studies/replay), Reducto (document AI), Bland (voice AI) and Synthio Labs (pharma voice AI) have hired us.",
     },
     {
       q: "Who shouldn't hire PIXELUP LABS?",
@@ -220,7 +220,7 @@ const page: Industry = {
     },
     {
       q: "What is an AI design agency?",
-      a: "The name covers two things: an agency that designs for AI companies, and one that sells design made with AI tools. PIXELUP LABS is the first kind, with clients like CTGT, Sully and Replay.",
+      a: "The name covers two things: agencies that design for AI companies, and agencies that sell design made with AI tools. PIXELUP LABS designs AI companies' brands, websites and product UX. A designer creates every base design; AI helps extend it.",
     },
     {
       q: "How do you make an AI company look different from the others?",

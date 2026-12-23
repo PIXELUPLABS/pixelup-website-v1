@@ -31,11 +31,11 @@ export const siteUpdated = {
   caseStudies: "2026-11-23",
   /** /industry/developer-tools: app/industry/developer-tools/page.tsx, the developer tools industry
       page. Its FAQPage `datePublished` stays pinned to 2026-12-15. */
-  developerTools: "2026-12-15",
+  developerTools: "2026-12-23",
   /** /industry/saas and /industry/ai: their page.tsx files. Each FAQPage
       `datePublished` stays pinned to 2026-12-22. */
-  saas: "2026-12-22",
-  ai: "2026-12-22",
+  saas: "2026-12-23",
+  ai: "2026-12-23",
   /** Swipe by PIXELUP LABS. Live but deliberately unlisted: noindex, out of
       the sitemap, and unlinked (it exists for tool directory listings). */
   swipe: "2026-10-22",

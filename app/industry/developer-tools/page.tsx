@@ -136,7 +136,7 @@ const page: Industry = {
         href: "/case-studies/replay",
       },
       {
-        title: "Website",
+        title: "Website design",
         tab: "Website",
         text: "One route for developers, one for buyers, built in Webflow, Framer or Next.js.",
         src: "/media/sainapse/img-6.png",
@@ -144,9 +144,9 @@ const page: Industry = {
         href: "/case-studies/sainapse",
       },
       {
-        title: "Product UI and design system",
+        title: "Product design and UX",
         tab: "Product UI",
-        text: "Components your engineers build from.",
+        text: "Dashboards and product screens, in components your engineers build from.",
         src: "/media/fuseai/laptop-login.avif",
         alt: "FuseAI login screen on a laptop",
         href: "/case-studies/fuseai",
@@ -170,7 +170,7 @@ const page: Industry = {
         study: {
           name: "Greptile",
           descriptor: "AI code review · YC W24",
-          lines: ["Greptile says demo bookings doubled after the 2025 rebrand and website went live."],
+          lines: ["Our 2025 rebrand and design system gave Greptile 200+ components, with developer-first docs."],
           href: "/case-studies/greptile",
         },
         /* Its logo construction animation over its still. */
@@ -246,8 +246,8 @@ const page: Industry = {
   },
   faq: [
     {
-      q: "Is PIXELUP LABS a good fit for a developer tools company?",
-      a: "PIXELUP LABS fits funded developer tools companies, seed to Series C, [starting to sell to enterprise buyers](/blog/how-to-look-enterprise-ready). Six have hired us: [Greptile](/case-studies/greptile), [Autumn](/case-studies/autumn), [Zenact](/case-studies/zenact), Revyl, Dayflow and Workers.io.",
+      q: "Is PIXELUP LABS a good branding and design agency for a developer tools company?",
+      a: "PIXELUP LABS fits funded developer tools companies, seed to Series C, [starting to sell to enterprise buyers](/blog/how-to-look-enterprise-ready). Six have hired us: [Greptile](/case-studies/greptile), [Autumn](/case-studies/autumn), [Zenact](/case-studies/zenact), Revyl (AI testing), Dayflow (developer productivity) and Workers.io (AI coding agents).",
     },
     {
       q: "Who shouldn't hire PIXELUP LABS?",
