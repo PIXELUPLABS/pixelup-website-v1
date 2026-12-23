@@ -5,7 +5,7 @@ import { ArrowIcon } from "@/components/ArrowIcon";
 
 const mono = "font-mono text-[12px] font-medium uppercase leading-none tracking-[0.04em]";
 const button =
-  "flex h-10 w-10 items-center justify-center border-[0.5px] border-hairline text-white transition-[background-color,opacity] duration-300 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:bg-white/10 disabled:pointer-events-none disabled:opacity-30 outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-white";
+  "flex h-10 w-10 items-center justify-center border-[0.5px] border-hairline text-white transition-[background-color,opacity] duration-300 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:bg-white/10 aria-disabled:pointer-events-none aria-disabled:opacity-30 outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 /**
  * "What we design" as a row of wide slides that scrolls sideways (Arjun,
@@ -107,7 +107,7 @@ export function Slider({
               type="button"
               aria-controls={id}
               aria-label="Previous slide"
-              disabled={index === 0}
+              aria-disabled={index === 0}
               onClick={() => go(index - 1)}
               className={button}
             >
@@ -119,7 +119,7 @@ export function Slider({
               type="button"
               aria-controls={id}
               aria-label="Next slide"
-              disabled={atEnd}
+              aria-disabled={atEnd}
               onClick={() => go(index + 1)}
               className={button}
             >

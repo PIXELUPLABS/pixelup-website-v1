@@ -556,7 +556,7 @@ function Tally({ total, className = "" }: { total: number; className?: string })
     <div
       data-media="tally"
       aria-hidden="true"
-      className={`flex flex-wrap-reverse gap-1 ${className} desk:w-[282px] desk:max-w-full`}
+      className={`flex flex-wrap-reverse gap-1 ${className} max-w-full desk:w-[282px]`}
     >
       {Array.from({ length: total }, (_, i) => (
         <span key={i} className="h-3 w-3 bg-white desk:h-[18px] desk:w-[18px]" />

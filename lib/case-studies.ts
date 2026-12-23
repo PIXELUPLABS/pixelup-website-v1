@@ -386,7 +386,7 @@ export const pixelupFaq: FaqItem[] = [
   },
   {
     q: "What results have you delivered for clients?",
-    a: "Greptile says demo bookings doubled after the 2025 rebrand and website went live. FuseAI says free-to-paid trial conversion is 20% higher since we redesigned its brand, website and product. Sainapse relaunched ahead of general availability and is now deployed by Fortune 500 companies including Ford and Freshworks.",
+    a: "Greptile says demo bookings doubled after the 2025 rebrand and website went live. FuseAI says free-to-paid trial conversion is 20% higher since we redesigned its brand, website and product. Sainapse relaunched ahead of general availability and is now deployed by companies including Ford and Freshworks.",
   },
   {
     q: "How long does a typical engagement take?",
