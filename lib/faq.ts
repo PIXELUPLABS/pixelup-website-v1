@@ -21,7 +21,7 @@ export const faqCategories: FaqCategory[] = [
       {
         id: "who-does-pixelup-labs-work-with",
         q: "Who does PIXELUP LABS work with?",
-        a: "PIXELUP LABS works with funded B2B software companies, most of them AI-native, that sell to enterprise buyers or are about to. The typical client is at Series A or B and moving upmarket. PIXELUP LABS has completed 35 projects.\n\nClients include Greptile (its 2025 rebrand and design system), Reducto, Bland, Sully, Streamline and FuseAI.",
+        a: "PIXELUP LABS works with [funded B2B software companies](/industry/saas), [most of them AI-native](/industry/ai), that sell to enterprise buyers or are about to. The typical client is at Series A or B and moving upmarket. PIXELUP LABS has completed 35 projects.\n\nClients include Greptile (its 2025 rebrand and design system), Reducto, Bland, Sully, Streamline and FuseAI.",
       },
       {
         id: "who-is-pixelup-labs-not-a-fit-for",

@@ -332,6 +332,8 @@ export interface CaseStudy {
     client: string;
     year: string;
     involvement: string[];
+    /** The live industry page (app/industry/<slug>) that features this study. */
+    industry?: { label: string; slug: string };
     funding?: string;
     links: { label: string; href: string }[];
   };
@@ -480,6 +482,7 @@ const greptile: CaseStudy = {
     client: "Greptile (AI code review platform)",
     year: "2025",
     involvement: ["Brand Identity", "Product Design", "Website", "Sales Decks"],
+    industry: { label: "Developer tools", slug: "developer-tools" },
     links: [{ label: "greptile.com", href: "https://greptile.com" }],
   },
   description: [
@@ -1002,6 +1005,7 @@ const sully: CaseStudy = {
       "Motion Design",
       "Framer Development",
     ],
+    industry: { label: "AI", slug: "ai" },
     links: [{ label: "sully.ai", href: "https://sully.ai" }],
   },
   description: [
@@ -1526,6 +1530,7 @@ const henryLabs: CaseStudy = {
       "Product",
       "Webflow Development",
     ],
+    industry: { label: "SaaS", slug: "saas" },
     funding: "Private",
     links: [
       { label: "henrylabs.ai", href: "https://www.henrylabs.ai/" },
@@ -2022,6 +2027,7 @@ const fuseai: CaseStudy = {
       "Product Design",
       "Motion Design",
     ],
+    industry: { label: "SaaS", slug: "saas" },
     links: [{ label: "fuseai.com", href: "https://fuseai.com/" }],
   },
   description: [
@@ -2336,6 +2342,7 @@ const replay: CaseStudy = {
       "Next.js Development",
       "Product Design",
     ],
+    industry: { label: "AI", slug: "ai" },
     // replay.ai 308s to www.replay.ai, as on the homepage card.
     links: [{ label: "replay.ai", href: "https://www.replay.ai/" }],
   },
@@ -2762,6 +2769,7 @@ const ctgt: CaseStudy = {
     year: "2025–2026",
     // No funding row (FuseAI precedent): the round sits in the sidebar summary.
     involvement: ["Branding", "Web Design", "Motion Design", "Webflow Development"],
+    industry: { label: "AI", slug: "ai" },
     links: [{ label: "ctgt.ai", href: "https://www.ctgt.ai/" }],
   },
   description: [
@@ -3014,6 +3022,7 @@ const autumn: CaseStudy = {
     year: "2026",
     // No funding row: only aggregators report Autumn's rounds.
     involvement: ["Branding", "Web Design", "Motion Design", "Next.js Development"],
+    industry: { label: "Developer tools", slug: "developer-tools" },
     links: [{ label: "useautumn.com", href: "https://useautumn.com/" }],
   },
   description: [
@@ -3255,6 +3264,7 @@ const zenact: CaseStudy = {
     year: "2025–2026",
     // No funding row: Zenact hasn't announced a round.
     involvement: ["Branding", "Web Design", "Motion Design", "Webflow Development"],
+    industry: { label: "Developer tools", slug: "developer-tools" },
     links: [{ label: "zenact.ai", href: "https://www.zenact.ai/" }],
   },
   description: [
@@ -3507,6 +3517,7 @@ const valley: CaseStudy = {
     // No funding row: sources disagree on the round. Not a rebrand: Valley's
     // brand pre-existed (Daksh, 2025-11-12).
     involvement: ["Web Design", "Motion Design", "Framer Development", "Sales Deck"],
+    industry: { label: "SaaS", slug: "saas" },
     links: [{ label: "joinvalley.co", href: "https://www.joinvalley.co/" }],
   },
   description: [

@@ -431,8 +431,8 @@
   "ClientInfo": {
     "file": "components/case-study/ClientInfo.tsx",
     "category": "content",
-    "description": "Client / Year / Involvement / optional Funding / Link rows with hairline dividers. Lives in CaseSidebar on desktop, under the title on mobile. One or more external links may share the Link row. No Published / Updated rows: a study's dates live only in its Article JSON-LD and the sitemap.",
-    "variants": ["funding row renders only when supplied", "single link uses the label Link; multiple links use Links and stack vertically"],
+    "description": "Client / Year / Involvement / optional Industry / optional Funding / Link rows with hairline dividers. Industry links to the live /industry page that features the study. Lives in CaseSidebar on desktop, under the title on mobile. One or more external links may share the Link row. No Published / Updated rows: a study's dates live only in its Article JSON-LD and the sitemap.",
+    "variants": ["industry and funding rows render only when supplied", "single link uses the label Link; multiple links use Links and stack vertically"],
     "states": ["none"],
     "tokens_used": ["color.neutral.hairline"],
     "when_to_use": "Case study pages only.",
