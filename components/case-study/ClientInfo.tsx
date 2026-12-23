@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { CaseStudy } from "@/lib/case-studies";
 
 function ArrowOutwardIcon() {
@@ -30,7 +31,7 @@ function InfoRow({
 }
 
 /**
- * Client / Year / Involvement / Links rows with hairline dividers.
+ * Client / Year / Involvement / Industry / Links rows with hairline dividers.
  * Lives in the sidebar on desktop and under the title on mobile.
  */
 export function ClientInfo({
@@ -56,6 +57,16 @@ export function ClientInfo({
           ))}
         </div>
       </InfoRow>
+      {info.industry && (
+        <InfoRow label="Industry">
+          <Link
+            href={`/industry/${info.industry.slug}`}
+            className="underline decoration-white/30 underline-offset-2 hover:decoration-white"
+          >
+            {info.industry.label}
+          </Link>
+        </InfoRow>
+      )}
       {info.funding && <InfoRow label="Funding">{info.funding}</InfoRow>}
       {info.links.length > 0 && (
         <InfoRow label={info.links.length === 1 ? "Link" : "Links"}>
