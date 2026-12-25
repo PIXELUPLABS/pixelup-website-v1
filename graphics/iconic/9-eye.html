@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>A Masterclass on the Psychology Behind Iconic Brands</title><style>@font-face{font-family:"Inter Display";src:url(../assets/InterDisplay-Medium.ttf);font-weight:500}*{margin:0;box-sizing:border-box}body{width:1500px;height:600px;overflow:hidden;position:relative;background:#fff;color:#0c0c0c;font-family:"Inter Display";-webkit-font-smoothing:antialiased}h1{position:absolute;left:60px;top:50%;transform:translateY(-52%);font-size:106px;line-height:1.04;font-weight:500;letter-spacing:-.05em;white-space:nowrap}canvas{position:absolute;inset:0;width:1500px;height:600px}</style><body><canvas width="3000" height="1200"></canvas><h1>A Masterclass on the<br>Psychology Behind<br>Iconic Brands</h1><script>const c=document.querySelector('canvas').getContext('2d');c.scale(2,2);
+const RP=[[243,243,255],[154,161,255],[47,66,255],[36,54,255],[27,43,217]];
+const mix=t=>{t=Math.max(0,Math.min(.999,t))*4;const i=t|0,f=t-i;return 'rgb('+RP[i].map((v,k)=>Math.round(v+(RP[i+1][k]-v)*f))+')'};
+const probe=document.createElement('canvas').getContext('2d');
+// sample vector layers onto a pixel grid; the last layer covering a cell wins
+function pixels(layers,x0,y0,w,h,scale,s){for(let y=0;y<h;y+=s)for(let x=0;x<w;x+=s){let f=null;for(const[p,col]of layers)if(probe.isPointInPath(p,(x+s/2)/scale,(y+s/2)/scale))f=typeof col=='function'?col(x/w,y/h):col;if(f){c.fillStyle=f;c.fillRect(x0+x,y0+y,s-1,s-1)}}}
+const P=d=>new Path2D(d),rect=(x,y,w,h)=>P(`M${x} ${y}h${w}v${h}h${-w}Z`);
+
+const lid=P('M0 50C18 18 36 8 50 8C64 8 82 18 100 50C82 82 64 92 50 92C36 92 18 82 0 50Z'),circ=r=>{const p=new Path2D();p.arc(50,50,r,0,7);return p};
+pixels([[lid,'#c6caff'],[circ(33),(x,y)=>mix(.3+.65*y)],[circ(16),'#0c0c0c'],[rect(54,34,9,9),'#fff']],970,55,500,500,5,10);</script></body></html>

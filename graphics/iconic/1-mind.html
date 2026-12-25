@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>A Masterclass on the Psychology Behind Iconic Brands</title><style>@font-face{font-family:"Inter Display";src:url(../assets/InterDisplay-Medium.ttf);font-weight:500}*{margin:0;box-sizing:border-box}body{width:1500px;height:600px;overflow:hidden;position:relative;background:#fff;color:#0c0c0c;font-family:"Inter Display";-webkit-font-smoothing:antialiased}h1{position:absolute;left:60px;top:50%;transform:translateY(-52%);font-size:106px;line-height:1.04;font-weight:500;letter-spacing:-.05em;white-space:nowrap}canvas{position:absolute;inset:0;width:1500px;height:600px}</style><body><canvas width="3000" height="1200"></canvas><h1>A Masterclass on the<br>Psychology Behind<br>Iconic Brands</h1><script>const c=document.querySelector('canvas').getContext('2d');c.scale(2,2);
+const RP=[[243,243,255],[154,161,255],[47,66,255],[36,54,255],[27,43,217]];
+const mix=t=>{t=Math.max(0,Math.min(.999,t))*4;const i=t|0,f=t-i;return 'rgb('+RP[i].map((v,k)=>Math.round(v+(RP[i+1][k]-v)*f))+')'};
+const probe=document.createElement('canvas').getContext('2d');
+// sample vector layers onto a pixel grid; the last layer covering a cell wins
+function pixels(layers,x0,y0,w,h,scale,s){for(let y=0;y<h;y+=s)for(let x=0;x<w;x+=s){let f=null;for(const[p,col]of layers)if(probe.isPointInPath(p,(x+s/2)/scale,(y+s/2)/scale))f=typeof col=='function'?col(x/w,y/h):col;if(f){c.fillStyle=f;c.fillRect(x0+x,y0+y,s-1,s-1)}}}
+const P=d=>new Path2D(d),rect=(x,y,w,h)=>P(`M${x} ${y}h${w}v${h}h${-w}Z`);
+
+const head=P('M86 120L84 98C96 84 100 64 98 46C95 18 75 3 52 3C30 3 17 15 16 34C16 40 15 44 13 48L2 64C1 67 3 69 10 70L11 74L6 78L12 81.5L7 86L13 90C10 98 15 105 26 104L42 100L44 120Z');
+pixels([[head,(x,y)=>mix(.95-.62*y)]],990,0,500,600,5,10);
+// the five levers, inside the head
+[9,15,7,20,12].forEach((n,i)=>{for(let r=0;r<n;r++)for(let k=0;k<4;k++){c.fillStyle=r>=n-2?'#fff':mix(.12);c.fillRect(990+(16+i*6+k)*10,(33-r)*10,9,9)}});</script></body></html>

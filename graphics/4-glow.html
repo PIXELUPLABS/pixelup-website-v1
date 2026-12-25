@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>A Masterclass on Brand Storytelling</title><link rel="stylesheet" href="base.css"><style>h1{left:0;right:0;text-align:center;font-size:156px;top:50%;transform:translateY(-52%)}</style>
+<body><canvas width="3000" height="1200" style="width:1500px;height:600px"></canvas><h1>A Masterclass on<br>Brand Storytelling</h1>
+<script>
+const c=document.querySelector('canvas').getContext('2d');c.scale(2,2);const N=30,W=50;
+for(let i=0;i<N;i++){const u=Math.abs((i+.5)/N*2-1),k=Math.pow(u,2.2),top=600-(20+k*820);
+ const g=c.createLinearGradient(0,top,0,600+(1-k)*260);
+ [[0,'#ffffff'],[.22,'#f3f3ff'],[.5,'#9aa1ff'],[.78,'#2f42ff'],[1,'#1b2bd9']].forEach(s=>g.addColorStop(...s));
+ c.fillStyle=g;c.fillRect(i*W,0,W,600);
+ const s=c.createLinearGradient(i*W,0,i*W+W,0);s.addColorStop(0,'rgba(255,255,255,'+.38*k+')');s.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=s;c.fillRect(i*W,0,W,600)}
+</script></body></html>

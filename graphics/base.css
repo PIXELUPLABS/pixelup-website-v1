@@ -1,0 +1,7 @@
+/* Values mirror app/globals.css (PIXELUP LABS Brand 2026 palette). */
+@font-face{font-family:"Inter Display";src:url(assets/InterDisplay-Medium.ttf);font-weight:500}
+:root{--white:#fff;--ink:#0c0c0c;--glow-1:#1b2bd9;--glow-2:#2436ff;--glow-3:#2f42ff;--glow-4:#9aa1ff;--glow-5:#f3f3ff}
+*{box-sizing:border-box;margin:0}
+body{width:1500px;height:600px;overflow:hidden;position:relative;background:var(--white);color:var(--ink);font-family:"Inter Display";font-weight:500;-webkit-font-smoothing:antialiased}
+h1{position:absolute;left:60px;top:48px;font-size:132px;line-height:1;font-weight:500;letter-spacing:-.05em;white-space:nowrap}
+canvas,svg.art{position:absolute;inset:0}

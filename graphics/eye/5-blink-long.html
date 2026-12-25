@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Blink</title><style>@font-face{font-family:"Inter Display";src:url(../assets/InterDisplay-Medium.ttf);font-weight:500}*{margin:0;box-sizing:border-box}body{width:1500px;height:600px;overflow:hidden;position:relative;background:#fff;color:#0c0c0c;font-family:"Inter Display";-webkit-font-smoothing:antialiased}h1{position:absolute;left:60px;top:50%;transform:translateY(-52%);font-size:106px;line-height:1.04;font-weight:500;letter-spacing:-.05em;white-space:nowrap}canvas{position:absolute;inset:0;width:1500px;height:600px}h1{font-size:122px}</style><body><canvas width="3000" height="1200"></canvas><h1>Psychology<br>Behind Iconic<br>Brands</h1><script>const c=document.querySelector('canvas').getContext('2d');c.scale(2,2);
+const RP=[[243,243,255],[154,161,255],[47,66,255],[36,54,255],[27,43,217]];
+const mix=t=>{t=Math.max(0,Math.min(.999,t))*4;const i=t|0,f=t-i;return 'rgb('+RP[i].map((v,k)=>Math.round(v+(RP[i+1][k]-v)*f))+')'};
+const probe=document.createElement('canvas').getContext('2d');
+// sample vector layers onto a pixel grid; the last layer covering a cell wins
+function pixels(layers,x0,y0,w,h,scale,s){for(let y=0;y<h;y+=s)for(let x=0;x<w;x+=s){let f=null;for(const[p,col]of layers)if(probe.isPointInPath(p,(x+s/2)/scale,(y+s/2)/scale))f=typeof col=='function'?col(x/w,y/h):col;if(f){c.fillStyle=f;c.fillRect(x0+x,y0+y,s-1,s-1)}}}
+const P=d=>new Path2D(d),rect=(x,y,w,h)=>P(`M${x} ${y}h${w}v${h}h${-w}Z`);
+
+const hash=n=>{const v=Math.sin(n*127.1)*43758.5;return v-Math.floor(v)};
+function eye(g,cx,cy,hw,hh,s,o={}){const{ri=hh*.8,rp=ri*.45,open=1,look=[0,0],sq=0,scl='#dcdeff',round=0,glint=1,n=48,solid=0}=o;
+ const N=Math.ceil(hw/s),M=Math.ceil(hh/s);
+ for(let j=-M;j<=M;j++)for(let i=-N;i<=N;i++){const x=i*s,y=j*s,e=round?Math.sqrt(Math.max(0,hh*hh-x*x)):hh*open*(1-(x/hw)**2)-s*.3;
+  if(Math.abs(y)>Math.max(e,Math.abs(x)<hw*.96&&!round?s*.6:0))continue;
+  const dx=x-look[0],dy=y-look[1],d=sq?Math.max(Math.abs(dx),Math.abs(dy)):Math.hypot(dx,dy);let f=scl;
+  if(open<.2)f='#1b2bd9';
+  else if(d<rp)f='#0c0c0c';
+  else if(d<ri){if(sq)f=Math.floor((d-rp)/(s*2))%2?'#dcdeff':'#2436ff';
+   else{const a=Math.floor((Math.atan2(dy,dx)/Math.PI+1)/2*n),t=(d-rp)/(ri-rp);f=t>.86?'#1b2bd9':mix(.34+.42*t+(hash(a)-.5)*.34)}}
+  if(glint&&open>.2){const q=rp*.42,gx=dx-rp*.42,gy=dy+rp*.42;if(Math.abs(gx)<q*.62&&Math.abs(gy)<q*.62)f='#fff'}
+  g.fillStyle=f;const z=solid&&d<rp?s:s-1;g.fillRect(cx+x-s/2,cy+y-s/2,z,z)}}
+for(let i=-24;i<=24;i++){const y=60+Math.round(4*(1-(i/24)**2))*10;c.fillStyle='#1b2bd9';c.fillRect(1160+i*10,y,9,9);c.fillRect(1160+i*10,y+10,9,9);if(i%6==0)for(let k=2;k<5;k++)c.fillRect(1160+i*10+Math.sign(i)*(k-1)*(Math.abs(i)>8?5:0),y+k*10,9,9)}eye(c,1165,232,245,130,10,{open:.5,ri:100,rp:45});eye(c,1165,435,245,130,10,{ri:105,rp:46});</script></body></html>
