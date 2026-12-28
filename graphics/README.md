@@ -7,6 +7,7 @@ Covers and in-article graphics for X articles. Not part of the website: nothing 
 | `png/` | Brand Storytelling covers | 1500 × 600 |
 | `explainers/` | Brand Storytelling explainers, first draft of the article | 1600 × 720 |
 | `frameworks/` | Brand Storytelling graphics, updated article | 1600 × 720 |
+| `storytelling-carousel/` | Brand Storytelling carousel for X, 7 slides; run its `export.sh` to regenerate | 1080 × 1350 |
 | `iconic/` | Iconic Brands covers | 1500 × 600 |
 | `eye/` | Iconic Brands covers, eye direction | 1500 × 600 |
 | `pillars/` | Iconic Brands pillar graphics, in each example brand's colours | 1600 × 720 |

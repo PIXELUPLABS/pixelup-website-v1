@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Storytelling carousel</title>
+<!-- 7 slides, 1080 x 1350. Open index.html for all, index.html?s=1..7 for one. Colours match graphics/base.css. -->
+<style>
+@font-face{font-family:"Inter Display";src:url(InterDisplay-Medium.ttf);font-weight:500}
+:root{--ink:#0c0c0c;--blue:#2436ff;--grey:#767676;--line:#cfcfcf;--pale:#f3f3ff;--soft:#9aa1ff}
+*{box-sizing:border-box;margin:0}
+body{background:#fff;color:var(--ink);font:500 40px/1.3 "Inter Display";letter-spacing:-.02em;-webkit-font-smoothing:antialiased;display:flex;gap:16px}
+body.one{gap:0;width:1080px;height:1350px;overflow:hidden}
+section{position:relative;flex:none;width:1080px;height:1350px;overflow:hidden;background:#fff}
+canvas{position:absolute;inset:0;width:1080px;height:1350px}
+.top{position:absolute;left:72px;right:72px;top:60px;display:flex;justify-content:space-between;align-items:center;font-size:30px;letter-spacing:-.01em}
+.top b{font-weight:500;display:flex;align-items:center;gap:10px}
+h1{position:absolute;left:66px;top:170px;font-size:148px;line-height:1;letter-spacing:-.05em;font-weight:500}
+.k{position:absolute;left:72px;top:158px;font-size:44px;color:var(--blue)}
+h2{text-wrap:balance;position:absolute;left:69px;top:218px;width:960px;font-size:88px;line-height:1.02;letter-spacing:-.045em;font-weight:500}
+svg.a{position:absolute;left:72px;top:440px}
+svg text{font-family:"Inter Display";font-weight:500;letter-spacing:-.03em}
+.b{position:absolute;left:72px;width:936px;top:880px}
+.b p{text-wrap:pretty}
+.b p+p{color:var(--blue);margin-top:18px;padding-top:18px;border-top:3px solid var(--line)}
+dl{position:absolute;left:72px;width:936px;top:420px}
+dl div{display:flex;padding:22px 0;border-top:3px solid var(--line);align-items:baseline}
+dt{width:240px;font-size:52px;letter-spacing:-.04em;color:var(--blue)}dd{margin:0;font-size:42px;letter-spacing:-.03em}
+</style><body><script>
+const B='#2436ff',I='#0c0c0c',Y='#767676',L='#cfcfcf',P='#f3f3ff',F='#9aa1ff';
+const T=(x,y,s,z,c=I,a='start')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}">${s}</text>`;
+const Q=(x,y,w,h,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`;
+const A=(x1,x2,y,c)=>`<path d="M${x1} ${y}H${x2-3}M${x2-22} ${y-18}L${x2-3} ${y}L${x2-22} ${y+18}" fill="none" stroke="${c}" stroke-width="5"/>`;
+const facade=(x,y,w,h)=>{let s=`<path d="M${x} ${y+h*.3}L${x+w/2} ${y}L${x+w} ${y+h*.3}Z" fill="${B}"/><path d="M${x+w*.17} ${y+h*.255}L${x+w/2} ${y+h*.07}L${x+w*.83} ${y+h*.255}Z" fill="${F}"/>`+Q(x+w*.03,y+h*.32,w*.94,h*.06,'#1b2bd9');const cw=w*.1;for(let i=0;i<5;i++){const c=x+w*.07+i*(w*.86-cw)/4;s+=Q(c-cw*.15,y+h*.4,cw*1.3,h*.035,B)+Q(c,y+h*.435,cw,h*.4,B)+Q(c-cw*.15,y+h*.835,cw*1.3,h*.035,B)}return s+Q(x+w*.03,y+h*.885,w*.94,h*.05,'#2f42ff')+Q(x,y+h*.945,w,h*.055,'#1b2bd9')};
+const zz=(y,up,c,w)=>`<polyline points="${[...Array(9)].map((_,i)=>`${i*117},${y+((i%2==0)!=up?-30:30)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+const box=(x,y,w,h,a,b,f,c)=>Q(x,y,w,h,f)+T(x+w/2,y+h/2+(b?-4:15),a,46,c,'middle')+(b?T(x+w/2,y+h/2+44,b,36,c,'middle'):'');
+const shapes=[x=>`<circle cx="${x+80}" cy="80" r="50" fill="${L}"/>`,x=>`<path d="M${x+80} 28L${x+136} 128H${x+24}Z" fill="${L}"/>`,x=>Q(x+34,34,92,92,L),x=>`<path d="M${x+80} 24L${x+136} 80L${x+80} 136L${x+24} 80Z" fill="${L}"/>`,x=>Q(x+20,58,120,44,L)];
+const S=[
+ {h1:'5 beats<br>behind<br>brands<br>buyers<br>remember'},
+ {k:'1. Shift',h:'Name the shift before you name yourself',a:
+  T(0,50,'Most startups open with',38,Y)+T(0,122,'We’re an AI-powered platform for…',58,Y)+Q(-6,98,850,7,B)
+  +Q(0,190,936,190,B)+T(36,252,'Open with the shift',38,'#fff')+T(36,332,'AI agents now shortlist vendors',58,'#fff'),
+  p:'If buyers agree the world changed, they’re halfway to agreeing they need to change too.',d:'Write your first line without your product in it.'},
+ {k:'2. Enemy',h:'Pick what you’re against, not who',a:
+  [0,1,2,3].map(i=>zz(35+i*82,i==2,i==2?B:L,i==2?18:9)).join('')+T(0,385,'Everyone zigs',44,Y)+T(936,385,'You zag',44,B,'end'),
+  p:'If a competitor can finish your sentence the same way, it’s a category, not a brand.',d:'Finish this: “we’re the only ___ that ___”'},
+ {k:'3. Hero',h:'Your champion is the hero, not you',a:
+  Q(0,110,200,200,I)+T(100,205,'You',46,'#fff','middle')+T(100,253,'the guide',34,'#fff','middle')+A(200,290,210,I)
+  +Q(290,90,260,240,B)+T(420,203,'Champion',50,'#fff','middle')+T(420,255,'the hero',36,'#fff','middle')+A(550,640,210,B)
+  +Q(643,33,290,344,P,`stroke="${F}" stroke-width="4" stroke-dasharray="16 12"`)+['CFO','Security','Procurement'].map((n,i)=>Q(663,53+i*104,250,92,'#fff')+T(788,113+i*104,n,38,I,'middle')).join('')+T(933,14,'The next room',34,Y,'end'),
+  p:'They have to sell you in a room you’ll never be in.',d:'Give them one sentence to repeat to someone who never saw your demo.'},
+ {k:'4. Idea',h:'If you can’t draw it,<br>it isn’t a concept',a:
+  ['Innovative','Trusted','Bold'].map((s,i)=>T(0,75+i*92,s,76,Y)).join('')+Q(434,0,3,390,L)+facade(490,0,446,300)+T(0,380,'Zero pictures',44,Y)+T(490,380,'One concept',44,B),
+  p:'Monumint sells AI to banks, so we borrowed the look banks have used for centuries.',d:'Sketch your brand idea. If you can’t, keep looking.'},
+ {k:'5. Repeat',h:'Same assets, every channel, every time',a:
+  [0,1,2,3,4].map(i=>shapes[i](i*194)+`<g transform="translate(0 215)">${Q(i*194,0,160,160,B)}<path d="M${i*194+80} 34L${i*194+130} 122H${i*194+30}Z" fill="#fff"/></g>`).join('')
+  ,
+  p:'Buyers pick the brand that comes to mind first. Change your look each time and you start from zero.',d:'Pick one colour and one shape. Use them on everything.'},
+ {k:'Your turn',h:'Write your brand story in 5 lines',l:[['Shift','The change buyers already feel'],['Enemy','We’re the only ___ that ___'],['Hero','The line your champion repeats'],['Idea','One concept you can draw'],['Repeat','Same assets, everywhere']]}
+];
+const logo='<svg width="40" height="40" viewBox="0 0 28 28" fill="#0c0c0c"><path d="M5.66406 4.60809L9.33259 10.9634H18.6627L13.9994 19.0481L21.3342 19.0451L25.9988 10.9634L22.3303 4.60809H5.66406Z"/><path d="M1.99609 10.9635H9.33316L14 19.0482L10.3296 25.4005L1.99609 10.9635Z"/></svg>';
+const one=+new URLSearchParams(location.search).get('s');if(one)document.body.className='one';
+S.forEach((s,i)=>{if(one&&one!=i+1)return;const e=document.createElement('section');
+ e.innerHTML=`<canvas width="2160" height="2700"></canvas><div class="top"><b>${logo}PIXELUP LABS</b><span>${i+1}/7</span></div>`+(s.h1?`<h1>${s.h1}</h1>`:`<div class="k">${s.k}</div><h2>${s.h}</h2>`)
+ +(s.a?`<svg class="a" width="936" height="400" overflow="visible">${s.a}</svg><div class="b"><p>${s.p}</p><p>${s.d}</p></div>`:'')
+ +(s.l?`<dl>${s.l.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl>`:'');
+ document.body.append(e);arc(e.querySelector('canvas').getContext('2d'),i)});
+// one story arc runs through all 7 slides; heights are in 40px rows, x is in slides
+function arc(c,i){c.scale(2,2);const N=40,ramp=[[243,243,255],[154,161,255],[47,66,255],[36,54,255],[27,43,217]];
+ const mix=t=>{t=Math.max(0,Math.min(.999,t))*4;const k=t|0,f=t-k;return 'rgb('+ramp[k].map((v,j)=>Math.round(v+(ramp[k+1][j]-v)*f))+')'};
+ const pts=[[0,1],[.3,2],[.62,7],[.8,13],[.9,13],[1,3],[1.5,1.6],[2,2.4],[2.5,3.4],[3,2.4],[3.5,1.6],[4,2.6],[4.6,3.4],[5,2.2],[5.5,2],[6,3],[6.4,4.4],[6.7,7],[7,7]];
+ const h=x=>{for(let j=1;j<pts.length;j++)if(x<=pts[j][0]){const[a,b]=pts[j-1],[d,e]=pts[j];let t=(x-a)/(d-a);t=t*t*(3-2*t);return b+(e-b)*t}return pts.at(-1)[1]};
+ for(let q=0;q<27;q++){const n=Math.round(h(i+(q+.5)/27));for(let r=0;r<n;r++){c.fillStyle=mix(.12+.7*Math.pow((r+1)/n,1.4));c.fillRect(q*N,1350-(r+1)*N,N-1,N-1)}}}
+</script></body></html>
