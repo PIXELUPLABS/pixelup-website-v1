@@ -244,7 +244,7 @@ const page: Industry = {
     },
     {
       q: "How much does a fintech design agency cost?",
-      a: "PIXELUP LABS charges [from $40k for a brand + website sprint](/blog/startup-rebrand-cost), and from $6k a month for a retainer. One-off product UI is quoted separately; ongoing product design runs on the retainer.",
+      a: "PIXELUP LABS charges [from $40k for a brand + website sprint](/blog/startup-rebrand-cost), and from $8k a month for a retainer. One-off product UI is quoted separately; ongoing product design runs on the retainer.",
     },
     {
       q: "Do you design fintech products, or only the brand and website?",
