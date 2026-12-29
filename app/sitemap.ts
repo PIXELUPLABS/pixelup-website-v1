@@ -87,6 +87,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: `${BASE_URL}/industry/fintech`,
+      lastModified: siteUpdated.fintech,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${BASE_URL}/partner`,
       lastModified: siteUpdated.referral,
       changeFrequency: "monthly",

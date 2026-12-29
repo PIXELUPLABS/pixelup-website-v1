@@ -26,6 +26,7 @@ const industries = [
   { name: "AI", slug: "ai" },
   { name: "SaaS", slug: "saas" },
   { name: "Developer tools", slug: "developer-tools" },
+  { name: "Fintech", slug: "fintech" },
 ] as const;
 
 const quickLinks = [

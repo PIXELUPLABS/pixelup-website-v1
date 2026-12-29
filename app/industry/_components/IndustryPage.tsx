@@ -20,9 +20,10 @@ import { Slider } from "./Slider";
 
 /**
  * The layout every industry page shares (/industry/developer-tools, /industry/
- * saas, /industry/ai). Each page.tsx passes its copy, clients and frames as
- * one Industry object; its copy comes from its own deck in Growth/SEO-AEO/
- * Article Writing Workspace/pipeline/drafts/, so change it there first.
+ * saas, /industry/ai, /industry/fintech). Each page.tsx passes its copy,
+ * clients and frames as one Industry object; its copy comes from its own deck
+ * in Growth/SEO-AEO/Article Writing Workspace/pipeline/drafts/, so change it
+ * there first.
  *
  * Layout ("Chapters"): the 2026 case-study language (app/next,
  * components/next/case) rebuilt in Tailwind inside the site shell. Full
@@ -95,7 +96,9 @@ export type Shot = {
 };
 
 export type IndustryStudy = {
-  study: { name: string; descriptor: string; lines: string[]; href: string };
+  /** No `href` when the client has no live case study: the block then carries
+      no link. */
+  study: { name: string; descriptor: string; lines: string[]; href?: string };
   wide: Shot;
   tall: Shot;
 };
@@ -123,6 +126,8 @@ export type Industry = {
     answer: string;
     columns: [string, string];
     rows: [string, string][];
+    /** One sourced line under the table: linked words, then the rest. */
+    note?: { link: string; href: string; text: string };
     frames: (Shot & { href: string; credit: string; ratio?: string })[];
   };
   what: { heading: string; slides: (Shot & { title: string; tab: string; text: string; href: string })[] };
@@ -565,8 +570,8 @@ function Tally({ total, className = "" }: { total: number; className?: string })
   );
 }
 
-/** A running index for the three case studies (a CSS counter, so it adds no
-    words). */
+/** A running index for the clients in the work chapter (a CSS counter, so it
+    adds no words). */
 const plate = "text-white/50 [counter-increment:plate] before:content-[counter(plate,decimal-leading-zero)]";
 
 /** One case-study client inside the work chapter, the same way round
@@ -574,9 +579,9 @@ const plate = "text-white/50 [counter-increment:plate] before:content-[counter(p
     columns 1-3, the lines and link over columns 4-8), then the 4:5 frame in
     columns 1-3 beside the wide frame in columns 4-8. The 4:5 frame sets the
     row's height and the wide frame fills it, so posters are never cut. One
-    client fits one screen. Both frames link to the case study (the 4:5 one
-    is out of the tab order), and hovering either moves the text link's
-    arrow. Below desk: name, lines, the wide frame, then the 4:5 one. */
+    client fits one screen. Both frames link to the case study when there is
+    one (the 4:5 one is out of the tab order), and hovering either moves the
+    text link's arrow. Below desk: name, lines, the wide frame, then the 4:5 one. */
 function Study({
   study,
   wide,
@@ -603,10 +608,12 @@ function Study({
             {line}
           </p>
         ))}
-        <ArrowLink
-          href={study.href}
-          nudge="motion-safe:group-has-[a[data-rv]:hover]/study:translate-x-[3px]"
-        >{`${study.name} case study`}</ArrowLink>
+        {study.href && (
+          <ArrowLink
+            href={study.href}
+            nudge="motion-safe:group-has-[a[data-rv]:hover]/study:translate-x-[3px]"
+          >{`${study.name} case study`}</ArrowLink>
+        )}
       </div>
       <Frame
         src={wide.src}
@@ -627,6 +634,7 @@ function Study({
         skipTab
         ratio="aspect-[4/5]"
         position={tall.position}
+        zoom={tall.zoom}
         sizes={tall.sizes ?? sz("84vw", "222vw")}
         className="desk:col-span-3 desk:col-start-1 desk:row-start-2"
       />
@@ -788,6 +796,14 @@ export function IndustryPage({ page }: { page: Industry }) {
                     ))}
                   </tbody>
                 </table>
+                {page.why.note && (
+                  <p className={`${body} order-4`}>
+                    <a href={page.why.note.href} {...external} className={inlineLink}>
+                      {page.why.note.link}
+                    </a>{" "}
+                    {page.why.note.text}
+                  </p>
+                )}
               </div>
             </div>
             <div className={`${mediaCol} desk:col-start-4`}>
@@ -856,7 +872,7 @@ export function IndustryPage({ page }: { page: Industry }) {
           </div>
 
           {page.work.studies.map((item) => (
-            <Study key={item.study.href} {...item} />
+            <Study key={item.study.name} {...item} />
           ))}
           <div className={`${edge} flex flex-wrap gap-x-8 border-t-[0.5px] border-hairline py-3`}>
             <ArrowLink href="/case-studies">All case studies</ArrowLink>
