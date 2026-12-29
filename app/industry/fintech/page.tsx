@@ -33,7 +33,7 @@ const page: Industry = {
       alt: "Monumint's website on a laptop: 'Conversational AI for finance institutions' over an engraving of a columned building",
       credit: "Monumint",
       /* Below desk: the laptop whole. */
-      position: "max-desk:object-[62%_50%]",
+      position: "max-desk:object-[49%_50%]",
     },
     {
       /* Its own still: the case study's poster is the film's first, almost
