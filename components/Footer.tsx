@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { SocialLinks } from "@/components/SocialLinks";
+import { copyrightYear } from "@/lib/copyright-year";
 import navLogo from "@/public/media/pixelup-logo.svg";
 import unionMark from "@/public/media/Vector.svg";
 
@@ -57,7 +58,7 @@ export function Footer() {
                 </p>
               </div>
               <p className="text-[12px] font-normal text-white">
-                ©2026 PIXELUP LABS
+                ©{copyrightYear} PIXELUP LABS
               </p>
             </div>
             <div className="flex flex-col gap-8 p-6 desk:h-full desk:justify-between desk:border-l-[0.5px] desk:border-hairline">

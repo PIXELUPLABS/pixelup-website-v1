@@ -1,3 +1,4 @@
+import { copyrightYear } from '@/lib/copyright-year';
 import { site } from '@/lib/2027/site';
 import CopyEmail from './CopyEmail';
 import FooterGradient from './FooterGradient';
@@ -17,7 +18,7 @@ export default function Footer({ eyebrow = 'New business', email = site.email, n
   const echo = [
     'Brand, websites and motion for AI companies',
     `${email}, @dakshpixelup, pixeluplabs.com`,
-    `PIXELUP LABS © ${new Date().getFullYear()}, all rights reserved`,
+    `PIXELUP LABS © ${copyrightYear}, all rights reserved`,
   ];
 
   return (

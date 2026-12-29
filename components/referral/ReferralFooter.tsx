@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { site } from "@/lib/2027/site";
+import { copyrightYear } from "@/lib/copyright-year";
 import { links } from "@/lib/projects";
 import logo from "@/public/media/pixelup-logo.svg";
 
@@ -15,7 +16,7 @@ import logo from "@/public/media/pixelup-logo.svg";
 const imprint = [
   "Brand, websites and motion for AI companies",
   `${site.email}, @dakshpixelup, pixeluplabs.com`,
-  "PIXELUP LABS © 2026, all rights reserved",
+  `PIXELUP LABS © ${copyrightYear}, all rights reserved`,
 ];
 
 const linkClass = "underline decoration-solid underline-offset-2";
