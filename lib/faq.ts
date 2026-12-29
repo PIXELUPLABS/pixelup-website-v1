@@ -57,7 +57,7 @@ export const faqCategories: FaqCategory[] = [
       {
         id: "what-is-the-smallest-budget-pixelup-labs-works-with",
         q: "What is the smallest budget PIXELUP LABS works with?",
-        a: "$40,000. The brand + website sprint starts there, and it is the smallest fixed project PIXELUP LABS takes on. For ongoing work, retainers start at $6,000 a month.",
+        a: "$40,000. The brand + website sprint starts there, and it is the smallest fixed project PIXELUP LABS takes on. For ongoing work, retainers start at $8,000 a month.",
       },
       {
         id: "do-we-need-a-full-rebrand-or-a-refresh",
@@ -72,7 +72,7 @@ export const faqCategories: FaqCategory[] = [
       {
         id: "does-pixelup-labs-offer-retainers",
         q: "Does PIXELUP LABS offer retainers?",
-        a: "Yes. PIXELUP LABS retainers start at $6,000 a month, with no minimum term. They cover ongoing design work: long-term product design, monthly marketing creative such as posts and ads, or both. The same team that runs PIXELUP LABS sprints does the work. Pricing above $6,000 depends on the scope, agreed in writing before you sign.",
+        a: "Yes. PIXELUP LABS retainers start at $8,000 a month, with no minimum term. They cover ongoing design work: long-term product design, monthly marketing creative such as posts and ads, or both. The same team that runs PIXELUP LABS sprints does the work. Pricing above $8,000 depends on the scope, agreed in writing before you sign.",
       },
     ],
   },
