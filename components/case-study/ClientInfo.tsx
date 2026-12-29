@@ -57,14 +57,21 @@ export function ClientInfo({
           ))}
         </div>
       </InfoRow>
-      {info.industry && (
+      {info.industries && (
         <InfoRow label="Industry">
-          <Link
-            href={`/industry/${info.industry.slug}`}
-            className="underline decoration-white/30 underline-offset-2 hover:decoration-white"
-          >
-            {info.industry.label}
-          </Link>
+          <div className="flex flex-wrap gap-x-1 gap-y-1">
+            {info.industries.map((industry, index, all) => (
+              <p key={industry.slug}>
+                <Link
+                  href={`/industry/${industry.slug}`}
+                  className="underline decoration-white/30 underline-offset-2 hover:decoration-white"
+                >
+                  {industry.label}
+                </Link>
+                {index < all.length - 1 ? "," : ""}
+              </p>
+            ))}
+          </div>
         </InfoRow>
       )}
       {info.funding && <InfoRow label="Funding">{info.funding}</InfoRow>}
