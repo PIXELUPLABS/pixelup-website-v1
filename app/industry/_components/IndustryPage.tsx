@@ -59,7 +59,8 @@ import { Slider } from "./Slider";
  *           columns 1-3; lines and link over a wide frame in columns 4-8),
  *           then the two frames at one height. All three lines share one size
  *           (Arjun, 2026-12-18).
- *   04      The two quotes side by side under the heading.
+ *   04      Two quotes side by side under the heading; three or more as a
+ *           Slider, one to a view.
  *   05      Four figures: three counts, each over a tally of unit squares,
  *           and the money figure under three client logos.
  *   Band    One full-width frame between 05 and 06, outside both.
@@ -656,15 +657,17 @@ function renderAnswer(text: string): ReactNode[] {
 }
 
 /** Where a quote was published, or nothing: quotes our case studies carry from
-    private channels have no public page to link. */
-function ReviewSourceLink({ review }: { review: Testimonial }) {
+    private channels have no public page to link. Its padding hangs past the
+    column on the right; `inset` keeps it inside, for a slide, where the
+    overhang would stay clickable at the row's edge after the slide has gone. */
+function ReviewSourceLink({ review, inset = false }: { review: Testimonial; inset?: boolean }) {
   const source = review.sourceLink ?? (review.source ? reviewSources[review.source] : null);
   if (!source) return null;
   return (
     <a
       href={source.href}
       {...external}
-      className={`${mono} -mr-3 flex min-h-10 min-w-10 items-center justify-end gap-1.5 px-3 text-white/60 transition-colors ${ease} hover:text-white ${focusRing}`}
+      className={`${mono} ${inset ? "pl-3" : "-mr-3 px-3"} flex min-h-10 min-w-10 items-center justify-end gap-1.5 text-white/60 transition-colors ${ease} hover:text-white ${focusRing}`}
     >
       {source.name}
       <ArrowIcon size={10} />
@@ -679,6 +682,77 @@ const initials = (name: string) =>
     .map((part) => part[0])
     .join("")
     .slice(0, 2);
+
+function ReviewLogo({ review }: { review: Testimonial }) {
+  if (!review.logo) return null;
+  return (
+    <Image
+      src={review.logo.src}
+      alt={`${review.company} logo`}
+      width={review.logo.width}
+      height={review.logo.height}
+      className="h-5 w-auto brightness-0 invert"
+    />
+  );
+}
+
+/** Photo (or initials), name and role. */
+function Reviewer({ review }: { review: Testimonial }) {
+  return (
+    <>
+      {review.photo ? (
+        <Image
+          src={review.photo}
+          alt={`${review.name}, ${review.role} of ${review.company}`}
+          width={48}
+          height={48}
+          sizes="48px"
+          className="h-12 w-12 rounded-full object-cover"
+        />
+      ) : (
+        <span
+          aria-hidden="true"
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-[0.5px] border-hairline bg-white/[0.04] font-mono text-[14px] uppercase text-white/60"
+        >
+          {initials(review.name)}
+        </span>
+      )}
+      <span className="flex flex-col text-[16px] leading-[1.3]">
+        <span className="text-white">{review.name}</span>
+        <span className="text-white/60">
+          {review.role}, {review.company}
+        </span>
+      </span>
+    </>
+  );
+}
+
+/** One review filling the Slider's view. From desk up the quote takes the
+    page grid's columns 1-5 and the logo, source and reviewer columns 6-8,
+    under the slider's names and buttons. Below desk they stack, and a 4px
+    margin joins the slider's 12px gap to fill its 16px edge, or the next quote
+    would show at the side. A margin, not a wider slide: a slide wider than the
+    row can come to rest anywhere in the difference. */
+function ReviewSlide({ review }: { review: Testimonial }) {
+  return (
+    <li className="w-full shrink-0 snap-start max-desk:not-last:mr-1">
+      <figure className="flex h-full flex-col gap-5 desk:grid desk:grid-cols-8 desk:gap-x-5">
+        <blockquote className="text-pretty text-[24px] leading-[1.25] tracking-[-0.03em] text-white max-desk:order-2 desk:col-span-5 desk:pr-10 desk:text-[clamp(28px,2.8vw,44px)] desk:leading-[1.16]">
+          &ldquo;{review.quote}&rdquo;
+        </blockquote>
+        <figcaption className="contents desk:col-span-3 desk:flex desk:flex-col desk:justify-between desk:gap-10">
+          <div className="flex min-h-10 items-center justify-between gap-4 max-desk:order-1">
+            <ReviewLogo review={review} />
+            <ReviewSourceLink review={review} inset />
+          </div>
+          <div className="flex items-center gap-3 max-desk:order-3">
+            <Reviewer review={review} />
+          </div>
+        </figcaption>
+      </figure>
+    </li>
+  );
+}
 
 // ---------------------------------------------------------------------------
 // Page
@@ -880,60 +954,46 @@ export function IndustryPage({ page }: { page: Industry }) {
           </div>
         </section>
 
-        {/* 04: the quotes directly under the heading, each under the
-            reviewer's logo. With three, the second stands beside the other
-            two, so give it the longest quote. */}
+        {/* 04: the quotes directly under the heading. Two stand side by side,
+            each under the reviewer's logo; three or more become the same
+            slider as "What we design", one review to a view (Arjun,
+            2026-12-29). */}
         <section id="reviews" aria-labelledby="reviews-heading" className={section}>
-          <Heading id="reviews">What our clients say</Heading>
-          <ul className="mt-8 grid grid-cols-1 gap-x-5 gap-y-10 desk:mt-10 desk:grid-cols-2">
-            {page.reviews.map((review, i) => (
-              <li
-                key={review.slug}
-                className={`flex flex-col gap-4 desk:gap-5 ${page.reviews.length === 3 && i === 1 ? "desk:row-span-2" : ""}`}
-              >
-                <div className="flex min-h-10 items-center justify-between gap-4">
-                  {review.logo && (
-                    <Image
-                      src={review.logo.src}
-                      alt={`${review.company} logo`}
-                      width={review.logo.width}
-                      height={review.logo.height}
-                      className="h-5 w-auto brightness-0 invert"
-                    />
-                  )}
-                  <ReviewSourceLink review={review} />
+          {page.reviews.length > 2 ? (
+            <Slider
+              label="Client reviews"
+              tabs={page.reviews.map((review) => review.company ?? review.name)}
+              head={
+                <div className="desk:col-span-5">
+                  <Heading id="reviews">What our clients say</Heading>
                 </div>
-                <figure className="flex flex-1 flex-col gap-4 desk:gap-5">
-                  <blockquote className={`${lede} desk:pr-10`}>&ldquo;{review.quote}&rdquo;</blockquote>
-                  <figcaption className="flex items-center gap-3">
-                    {review.photo ? (
-                      <Image
-                        src={review.photo}
-                        alt={`${review.name}, ${review.role} of ${review.company}`}
-                        width={48}
-                        height={48}
-                        sizes="48px"
-                        className="h-12 w-12 rounded-full object-cover"
-                      />
-                    ) : (
-                      <span
-                        aria-hidden="true"
-                        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-[0.5px] border-hairline bg-white/[0.04] font-mono text-[14px] uppercase text-white/60"
-                      >
-                        {initials(review.name)}
-                      </span>
-                    )}
-                    <span className="flex flex-col text-[16px] leading-[1.3]">
-                      <span className="text-white">{review.name}</span>
-                      <span className="text-white/60">
-                        {review.role}, {review.company}
-                      </span>
-                    </span>
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
+              }
+            >
+              {page.reviews.map((review) => (
+                <ReviewSlide key={review.slug} review={review} />
+              ))}
+            </Slider>
+          ) : (
+            <>
+              <Heading id="reviews">What our clients say</Heading>
+              <ul className="mt-8 grid grid-cols-1 gap-x-5 gap-y-10 desk:mt-10 desk:grid-cols-2">
+                {page.reviews.map((review) => (
+                  <li key={review.slug} className="flex flex-col gap-4 desk:gap-5">
+                    <div className="flex min-h-10 items-center justify-between gap-4">
+                      <ReviewLogo review={review} />
+                      <ReviewSourceLink review={review} />
+                    </div>
+                    <figure className="flex flex-1 flex-col gap-4 desk:gap-5">
+                      <blockquote className={`${lede} desk:pr-10`}>&ldquo;{review.quote}&rdquo;</blockquote>
+                      <figcaption className="flex items-center gap-3">
+                        <Reviewer review={review} />
+                      </figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </section>
 
         {/* 05: a plate of figures, each over its own tally of unit squares.

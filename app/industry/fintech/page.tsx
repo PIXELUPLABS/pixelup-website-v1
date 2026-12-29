@@ -217,7 +217,6 @@ const page: Industry = {
       },
     ],
   },
-  /* Henry Labs' long quote is second, so it stands beside the two short ones. */
   reviews: [testimonials.monumint, testimonials.henrylabs, testimonials.autumn],
   /* 41 and 5.0: Contra, read 2026-12-23. 4: Monumint, Autumn, Henry Labs and
      CTGT, all on /clients. The $375M+ is sourced on the developer tools page. */

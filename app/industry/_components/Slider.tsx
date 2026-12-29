@@ -19,6 +19,8 @@ const button =
  * at the end of the row the last slide sits in columns 4-8. Below desk a
  * slide is 86% of the screen, so the next one shows at the edge.
  *
+ * The reviews use it too when a page has three or more, one to a view.
+ *
  * It is ordinary horizontal scrolling with snap points: swipe, trackpad,
  * the arrow keys once the row has focus, or the buttons, which move one
  * slide (instantly under reduced motion). The slides are server-rendered
