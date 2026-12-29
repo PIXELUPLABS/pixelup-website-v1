@@ -142,7 +142,7 @@ export type Industry = {
 };
 
 const pageUrl = (page: Industry) => `https://www.pixeluplabs.com/industry/${page.slug}`;
-const CONTRA_SERVICES = "https://contra.com/daksh_aswal_dt5tfn27/services";
+const PRICES = "/faq#pricing-scope";
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -734,7 +734,7 @@ export function IndustryPage({ page }: { page: Industry }) {
             {page.lede.close && ` ${page.lede.close}`}
           </p>
           <div className="desk:col-span-3 desk:col-start-6">
-            <ArrowLink href={CONTRA_SERVICES}>See the Brand Sprint on Contra</ArrowLink>
+            <ArrowLink href={PRICES}>See our prices</ArrowLink>
           </div>
         </div>
 
@@ -1095,7 +1095,7 @@ export function IndustryPage({ page }: { page: Industry }) {
                 </p>
                 <div className="flex flex-col gap-2">
                   <CallButton />
-                  <ArrowLink href={CONTRA_SERVICES}>See the Brand Sprint on Contra</ArrowLink>
+                  <ArrowLink href={PRICES}>See our prices</ArrowLink>
                 </div>
               </div>
             </div>

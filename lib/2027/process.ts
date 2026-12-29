@@ -19,7 +19,7 @@
 //   consolidated list, sent within 2 business days, is one round.
 // - Care: 15 days of fixes after launch. Ownership of all files and platforms transfers at launch.
 // - Payment: contract and a 50% deposit (bank transfer or Contra) reserve the start; 50% at handoff.
-//   Brand from $15,000, brand + website from $25,000, Website Sprint priced per proposal, retainer from $6,000 / month.
+//   Brand + website sprint from $40,000, retainer from $6,000 / month.
 import type { ProposalContent } from './proposal-types';
 
 export const howWeWork: ProposalContent = {
