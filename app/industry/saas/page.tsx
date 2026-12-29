@@ -14,7 +14,7 @@ const page: Industry = {
   slug: "saas",
   title: "SaaS Design Agency: Website, Product, Brand | PIXELUP LABS",
   description:
-    "PIXELUP LABS designs the brand, website and product UX of funded B2B startups, SaaS teams like FuseAI among them. Brand Sprints from $15k.",
+    "PIXELUP LABS designs the brand, website and product UX of funded B2B startups, SaaS teams like FuseAI among them. Brand + website from $40k.",
   published: "2026-12-22",
   updated: siteUpdated.saas,
   eyebrow: "SaaS",
@@ -205,7 +205,7 @@ const page: Industry = {
     },
     {
       q: "How much does a SaaS design agency cost?",
-      a: "PIXELUP LABS charges [from $15k for a Brand Sprint](/blog/startup-rebrand-cost), $25–40k for brand plus website, and from $6k a month for a retainer. One-off product UI is quoted separately; ongoing product design runs on the retainer.",
+      a: "PIXELUP LABS charges [from $40k for a brand + website sprint](/blog/startup-rebrand-cost), and from $6k a month for a retainer. One-off product UI is quoted separately; ongoing product design runs on the retainer.",
     },
     {
       q: "Can one agency do the brand, website and product UI?",

@@ -16,7 +16,7 @@ const page: Industry = {
   slug: "developer-tools",
   title: "Devtools Design Agency: Brand, Site, Product | PIXELUP LABS",
   description:
-    "PIXELUP LABS designs brand, site and product UI for funded B2B startups, seed to Series C, devtools teams like Greptile included. Brand Sprints from $15k.",
+    "PIXELUP LABS designs brand, site and product UI for funded B2B startups, seed to Series C, devtools teams like Greptile included. Brand + website from $40k.",
   published: "2026-12-15",
   updated: siteUpdated.developerTools,
   eyebrow: "Developer tools",
@@ -255,7 +255,7 @@ const page: Industry = {
     },
     {
       q: "How much does a devtools design agency cost?",
-      a: "PIXELUP LABS charges [from $15k for a Brand Sprint](/blog/startup-rebrand-cost), $25–40k for brand plus website, and from $6k a month for a retainer. One-off product UI is quoted separately; ongoing product design runs on the retainer.",
+      a: "PIXELUP LABS charges [from $40k for a brand + website sprint](/blog/startup-rebrand-cost), and from $6k a month for a retainer. One-off product UI is quoted separately; ongoing product design runs on the retainer.",
     },
     {
       q: "Can one agency do the brand, website and product design?",

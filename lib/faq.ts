@@ -26,7 +26,7 @@ export const faqCategories: FaqCategory[] = [
       {
         id: "who-is-pixelup-labs-not-a-fit-for",
         q: "Who is PIXELUP LABS not a fit for?",
-        a: "PIXELUP LABS is not the right fit for:\n- Teams that are pre-product or still finding product-market fit.\n- Budgets under $15,000 for a brand, or under $25,000 for brand and website.\n- Teams whose strategy and designs are final and only need execution.",
+        a: "PIXELUP LABS is not the right fit for:\n- Teams that are pre-product or still finding product-market fit.\n- Budgets under $40,000 for a brand and website.\n- Teams whose strategy and designs are final and only need execution.",
       },
       {
         id: "can-pixelup-labs-design-for-a-technical-product",
@@ -57,7 +57,7 @@ export const faqCategories: FaqCategory[] = [
       {
         id: "what-is-the-smallest-budget-pixelup-labs-works-with",
         q: "What is the smallest budget PIXELUP LABS works with?",
-        a: "$15,000. The brand sprint is the smallest fixed project PIXELUP LABS takes on. For ongoing work, retainers start at $6,000 a month.",
+        a: "$40,000. The brand + website sprint starts there, and it is the smallest fixed project PIXELUP LABS takes on. For ongoing work, retainers start at $6,000 a month.",
       },
       {
         id: "do-we-need-a-full-rebrand-or-a-refresh",

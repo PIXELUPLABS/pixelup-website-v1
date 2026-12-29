@@ -20,7 +20,7 @@ const page: Industry = {
   slug: "ai",
   title: "AI Design Agency for Funded Startups | PIXELUP LABS",
   description:
-    "PIXELUP LABS is a branding and design agency for funded B2B startups, most of them AI companies like CTGT, Sully and Replay. Brand Sprints from $15k.",
+    "PIXELUP LABS is a branding and design agency for funded B2B startups, most of them AI companies like CTGT, Sully and Replay. Brand + website from $40k.",
   published: "2026-12-22",
   updated: siteUpdated.ai,
   eyebrow: "AI",
@@ -216,7 +216,7 @@ const page: Industry = {
     },
     {
       q: "How much does an AI design agency cost?",
-      a: "PIXELUP LABS charges [from $15k for a Brand Sprint](/blog/startup-rebrand-cost), $25–40k for brand plus website, and from $6k a month for a retainer. One-off product UI is quoted separately; ongoing product design runs on the retainer.",
+      a: "PIXELUP LABS charges [from $40k for a brand + website sprint](/blog/startup-rebrand-cost), and from $6k a month for a retainer. One-off product UI is quoted separately; ongoing product design runs on the retainer.",
     },
     {
       q: "What is an AI design agency?",
