@@ -36,6 +36,9 @@ export const siteUpdated = {
       `datePublished` stays pinned to 2026-12-22. */
   saas: "2026-12-29",
   ai: "2026-12-29",
+  /** /industry/fintech: its page.tsx. Its FAQPage `datePublished` stays pinned
+      to the publish day in that file. */
+  fintech: "2026-12-29",
   /** Swipe by PIXELUP LABS. Live but deliberately unlisted: noindex, out of
       the sitemap, and unlinked (it exists for tool directory listings). */
   swipe: "2026-12-02",
