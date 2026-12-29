@@ -880,13 +880,17 @@ export function IndustryPage({ page }: { page: Industry }) {
           </div>
         </section>
 
-        {/* 04: the two quotes directly under the heading, each under
-            the reviewer's logo. */}
+        {/* 04: the quotes directly under the heading, each under the
+            reviewer's logo. With three, the second stands beside the other
+            two, so give it the longest quote. */}
         <section id="reviews" aria-labelledby="reviews-heading" className={section}>
           <Heading id="reviews">What our clients say</Heading>
           <ul className="mt-8 grid grid-cols-1 gap-x-5 gap-y-10 desk:mt-10 desk:grid-cols-2">
-            {page.reviews.map((review) => (
-              <li key={review.slug} className="flex flex-col gap-4 desk:gap-5">
+            {page.reviews.map((review, i) => (
+              <li
+                key={review.slug}
+                className={`flex flex-col gap-4 desk:gap-5 ${page.reviews.length === 3 && i === 1 ? "desk:row-span-2" : ""}`}
+              >
                 <div className="flex min-h-10 items-center justify-between gap-4">
                   {review.logo && (
                     <Image

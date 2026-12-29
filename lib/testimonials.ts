@@ -197,6 +197,23 @@ export const testimonials = {
     },
     date: "2026-10-14",
   },
+  // Anna's public comment on our LinkedIn post about Monumint's brand (29 Sep
+  // 2026), added at Arjun's request (2026-12-29). Verbatim, except that a
+  // closing blue heart is left out and a full stop added. Title from
+  // Anna's LinkedIn headline. No photo yet: initials show until we have one.
+  monumint: {
+    slug: "monumint",
+    quote: "Loved working with you guys + love the new brand! Definitely monumental.",
+    name: "Anna Pojawis",
+    role: "CTO & Co-founder",
+    company: "Monumint",
+    logo: { src: "/media/logos/clients/monumint.svg", width: 817, height: 109 },
+    sourceLink: {
+      name: "LinkedIn",
+      href: "https://www.linkedin.com/feed/update/urn:li:ugcPost:7510707850734727168?commentUrn=urn%3Ali%3Acomment%3A%28ugcPost%3A7510707850734727168%2C7510753349357649921%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287510753349357649921%2Curn%3Ali%3AugcPost%3A7510707850734727168%29",
+    },
+    date: "2026-09-29",
+  },
   // Shubh's X post (12 Jun 2026), quoting Daksh's post of the Valley site.
   // Verbatim except "[PIXELUP LABS]" for "@dakshpixelup and his team" and a
   // trailing "btw" dropped. Title from his X profile ("Head of Growth at
