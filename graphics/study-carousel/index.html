@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Brands to study carousel</title>
+<!-- 9 slides, 1080 x 1350, in the style of ../x-banner. Open index.html for all, index.html?s=1..9 for one. Pictures sit on a 15px pixel grid, blocks on a 30px grid. -->
+<style>
+@font-face{font-family:"Inter Display";src:url(InterDisplay-Medium.ttf);font-weight:500}
+:root{--ink:#0c0c0c;--blue:#2436ff;--soft:#9aa1ff}
+*{box-sizing:border-box;margin:0}
+body{background:#fff;font:500 92px/1 "Inter Display";letter-spacing:-.045em;-webkit-font-smoothing:antialiased;display:flex;gap:16px}
+body.one{gap:0;width:1080px;height:1350px;overflow:hidden}
+section{position:relative;flex:none;width:1080px;height:1350px;overflow:hidden;background:#fff;color:#fff}
+canvas{position:absolute;inset:0;width:1080px;height:1350px}
+.top{position:absolute;left:60px;right:60px;top:52px;display:flex;justify-content:space-between;align-items:center;font-size:30px;letter-spacing:-.01em;color:var(--ink)}
+.top b{font-weight:500;display:flex;align-items:center;gap:10px}
+.b,.t{position:absolute;background:var(--blue);white-space:nowrap}
+.b{height:120px;line-height:108px;padding:0 22px}
+.t{height:60px;line-height:58px;padding:0 22px;font-size:38px;letter-spacing:-.02em}
+.cover .b{height:150px;line-height:136px;font-size:124px;padding:0 26px}
+.b.s{height:105px;line-height:94px;font-size:84px}
+ul{position:absolute;left:60px;top:1056px;padding:0;list-style:none;color:var(--ink);font-size:40px;line-height:57px;letter-spacing:-.02em;white-space:nowrap}
+li{display:flex;align-items:center;gap:18px}li:before{content:"";width:15px;height:15px;background:var(--blue)}
+</style><body><script>
+const W=1080,H=1350,N=15;
+// tab, headline lines, tail, step between lines in px (negative steps left), start x
+const S=[
+ {tab:'pixelup.fig',b:['If you’re building','a startup,','I’m begging','you to study'],tail:'these 8 brands',step:[0,90,210,300],art:'mark'},
+ {tab:'Nike',b:['“Just do it” took it','from under $1B','to over $9B'],tail:'in sales',step:[0,120,390],art:'nike',
+  li:['Inspired by a death row inmate’s last words','Dan Wieden turned “Let’s do it” into “Just do it”','North American shoe share: 18% to 43% in ten years']},
+ {tab:'Duolingo',b:['6% more','daily users from','one red dot'],tail:'on its app icon',step:[0,150,420],art:'duo',
+  li:['Six lines of code','Took about 20 minutes to make','Version two added another 1.6%']},
+ {tab:'Google',b:['An extra $200M','a year from','a new blue'],tail:'on its ad links',step:[0,240,480],art:'google',
+  li:['Started when Gmail and Search ad blues didn’t match','Each blue was shown to 1% of users','Purpler blues got more clicks than greener ones']},
+ {tab:'Dollar Shave Club',b:['12,000 orders','in 2 days from','a $4,500 video'],tail:'',step:[0,180,330],art:'dsc',
+  li:['The founder starred in it himself','No other marketing except some Google ads','4.75M views in the first three months']},
+ {tab:'Liquid Death',b:['Sold water','like it was beer','and hit $1.4B'],tail:'valuation',step:[0,180,390],art:'can',
+  li:['Tallboy cans and the tagline “Murder your thirst”','Its ad hit 3M views before the water was on sale','Valuation doubled from $700M in under two years']},
+ {tab:'Apple',b:['Made white','earbuds famous','4.5M iPods'],tail:'sold in 3 months',step:[0,150,330],art:'ipod',
+  li:['Black silhouettes made the white stand out','Steve Jobs disliked the ads at first','iPod units up 525% on the year before']},
+ {tab:'Spotify Wrapped',b:['People shared','their own data','Downloads up 21%'],tail:'in a week',step:[0,120,210],art:'spotify',
+  li:['90M+ people engaged with it in 2020','Made to look like social media stories','Every slide has a share button']},
+ {tab:'HubSpot',b:['Came up with','“inbound marketing”','and built $3B a year'],tail:'business around it',step:[0,60,120],art:'magnet',
+  li:['The founders wrote the book on it, literally','Free tools like Marketing Grader drew people in','$3.13B revenue in 2025, up 19%']}
+];
+const ramp=[[243,243,255],[154,161,255],[47,66,255],[36,54,255],[27,43,217]];
+const mix=t=>{t=Math.max(0,Math.min(.999,t))*4;const k=t|0,f=t-k;return 'rgb('+ramp[k].map((v,j)=>Math.round(v+(ramp[k+1][j]-v)*f))+')'};
+const rnd=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
+const P=s=>new Path2D(s);
+const SVG={
+ mark:P('M20.5938 22.9268L13.2363 35.6689L0 12.7432H14.7148ZM41.1885 12.7441L35.3086 22.9287L20.5947 22.9268L26.4736 12.7441H14.7158L7.3584 0H33.8301Z'),
+ nike:P('M24 7.8L6.442 15.276c-1.456.616-2.679.925-3.668.925-1.12 0-1.933-.392-2.437-1.177-.317-.504-.41-1.143-.28-1.918.13-.775.476-1.6 1.036-2.478.467-.71 1.232-1.643 2.297-2.8a6.122 6.122 0 00-.784 1.848c-.28 1.195-.028 2.072.756 2.632.373.261.886.392 1.54.392.522 0 1.11-.084 1.764-.252L24 7.8z'),
+ spotify:P('M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z')};
+// A layer is a shape drawn at full size, then sampled onto the grid. tone: 0..1 on the ramp, or a colour.
+function pixels(c,layers){const o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d',{willReadFrequently:true}),m={};
+ for(const[draw,tone,min=.5]of layers){g.clearRect(0,0,W,H);g.save();draw(g);g.restore();const d=g.getImageData(0,0,W,H).data;
+  for(let x=0;x<W/N;x++)for(let y=0;y<H/N;y++){let n=0;for(let i=1;i<N;i+=3)for(let j=1;j<N;j+=3)n+=d[((y*N+j)*W+x*N+i)*4+3]>127;if(n/25>=min)m[x+','+y]=typeof tone=='function'?tone(x,y):tone}}
+ for(const k in m){const[x,y]=k.split(',').map(Number),t=m[k];c.fillStyle=typeof t=='number'?mix(t):t;const z=t==WHITE?N:N-1.25;c.fillRect(x*N,y*N,z,z)}return m}
+const body=(x,y)=>.62+.006*(y-8)+rnd(x,y)*.13, deep=(x,y)=>.9+rnd(x,y)*.09, light=(x,y)=>.3+rnd(x,y)*.06, WHITE='#fff';
+const svg=(k,x,y,s)=>g=>{g.translate(x,y);g.scale(s,s);g.fill(SVG[k])};
+const rect=(x,y,w,h,r=0)=>g=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
+const dot=(...a)=>g=>{for(const[x,y,r,ry]of a){g.beginPath();g.ellipse(x,y,r,ry||r,0,0,7);g.fill()}};
+const poly=(...p)=>g=>{g.beginPath();p.forEach(q=>g.lineTo(...q));g.fill()};
+// loose pixels: f(x,y) gives the chance (0..1) of one at a grid cell
+const loose=(c,x0,y0,x1,y1,f,m={})=>{for(let x=x0;x<x1;x++)for(let y=y0;y<y1;y++){const p=f(x,y);if(m[x+','+y]===undefined&&rnd(x+9,y+4)<p){const s=5+Math.round(9*Math.min(1,p*4));c.fillStyle=mix(.3+.3*rnd(x,y));c.fillRect(x*N+(N-s)/2,y*N+(N-s)/2,s,s)}}};
+const ART={
+ mark(c){const m=pixels(c,[[svg('mark',285,120,12.4),body]]);loose(c,48,7,62,26,(x,y)=>.16*(1-(x-48)/15)*(y<24-(x-48)),m)},
+ nike(c){const m=pixels(c,[[svg('nike',45,45,41),body,.45]]);loose(c,44,9,70,31,(x,y)=>{const d=(41-.42*(x-10))-y;return d>0&&d<9?.12:0},m)},
+ duo(c){pixels(c,[[rect(300,180,480,480,110),body],[g=>{g.beginPath();g.moveTo(375,300);g.quadraticCurveTo(540,370,705,300);g.lineTo(705,480);g.quadraticCurveTo(690,600,540,600);g.quadraticCurveTo(390,600,375,480);g.fill()},light],
+  [dot([458,420,76],[622,420,76]),WHITE],[dot([472,424,38],[608,424,38]),deep],[poly([495,480],[585,480],[540,552]),deep],[dot([765,195,98]),WHITE],[dot([765,195,76]),'#ff3b30']])},
+ // 41 blues tested, one picked
+ google(c){const q=90;for(let i=0;i<41;i++){const k=i/40,big=i==33,x=i>33?i-1:i;c.fillStyle=`hsl(${190+52*k} ${78+20*k}% ${62-6*k}%)`;
+   big?c.fillRect(840,390,165,165):c.fillRect(60+(x%8)*q,195+(x/8|0)*q,q-2,q-2)}
+  c.strokeStyle='#2436ff';c.lineWidth=5;for(const[x,y,a,b]of[[816,366,1,1],[1029,366,-1,1],[816,579,1,-1],[1029,579,-1,-1]]){c.beginPath();c.moveTo(x+a*30,y);c.lineTo(x,y);c.lineTo(x,y+b*30);c.stroke()}},
+ dsc(c){pixels(c,[[rect(60,150,960,555),body],
+  [g=>{g.translate(555,390);g.rotate(.5);g.scale(.9,.9);rect(-150,-195,300,105,24)(g);rect(-30,-90,60,60)(g);rect(-42,-45,84,285,42)(g)},WHITE],
+  [g=>{g.translate(555,390);g.rotate(.5);g.scale(.9,.9);rect(-120,-172,240,16)(g);rect(-120,-132,240,16)(g)},deep,.45],
+  [rect(195,630,780,15),light],[rect(195,630,300,15),WHITE],[poly([105,592],[105,683],[172,638]),WHITE]])},
+ can(c){pixels(c,[[poly([435,135],[645,135],[690,195],[690,660],[660,705],[420,705],[390,660],[390,195]),(x,y)=>.5+.45*Math.abs((x-36)/10)+rnd(x,y)*.08],[rect(435,135,210,15),light],[rect(390,195,300,15),light],[rect(405,675,270,15),light],
+  [dot([540,390,112,105]),WHITE],[rect(480,450,120,90,10),WHITE],[dot([495,398,32,34],[585,398,32,34]),deep],[poly([540,425],[518,465],[562,465]),deep],[g=>{rect(510,495,15,45)(g);rect(555,495,15,45)(g)},deep]])},
+ ipod(c){const wire=g=>{g.lineWidth=16;g.beginPath();g.moveTo(187,300);g.bezierCurveTo(187,480,292,430,292,540);g.moveTo(397,300);g.bezierCurveTo(397,480,292,430,292,540);g.bezierCurveTo(292,690,500,690,500,540);g.lineTo(500,277);g.bezierCurveTo(500,160,705,160,705,262);g.stroke()};
+  pixels(c,[[rect(60,150,960,555),body],[wire,WHITE,.45],[dot([195,262,46],[390,262,46]),WHITE],[g=>{rect(165,270,45,105)(g);rect(375,270,45,105)(g)},WHITE],[dot([202,262,18],[382,262,18]),light],
+  [rect(570,240,270,420,30),WHITE],[rect(600,270,210,135),deep],[dot([705,532,92]),light],[dot([705,532,34]),WHITE]])},
+ spotify(c){const m=pixels(c,[[svg('spotify',270,150,22.5),body]]);loose(c,44,9,70,36,(x,y)=>{const d=Math.hypot(x-36,y-28)-18,u=(x-36)-(y-28);return d>0&&u>14?.22*(1-d/22):0},m)},
+ magnet(c){const u=w=>g=>{g.lineWidth=w;g.beginPath();g.moveTo(600,255);g.lineTo(360,255);g.arc(360,420,165,-Math.PI/2,Math.PI/2,true);g.lineTo(600,585);g.stroke()};
+  const m=pixels(c,[[u(130),body],[g=>{rect(510,180,90,150)(g);rect(510,510,90,150)(g)},light]]);loose(c,42,11,69,45,(x,y)=>.42*Math.pow(1-(x-42)/28,1.1)*(Math.abs(y-28)<9+(x-42)*.35),m)}
+};
+// one climb runs through all 9 slides; heights in rows, x in slides
+const pts=[[0,2],[.35,4],[.75,8],[1,5],[1.6,2],[2.3,4],[3,2],[3.6,3],[4.3,5],[5,3],[5.6,4],[6.4,6],[7,4],[7.6,5],[8.3,6],[8.75,7],[9,7]];
+const h=x=>{for(let j=1;j<pts.length;j++)if(x<=pts[j][0]){const[a,b]=pts[j-1],[d,e]=pts[j];let t=(x-a)/(d-a);t=t*t*(3-2*t);return b+(e-b)*t}return 7};
+const logo='<svg width="40" height="40" viewBox="0 0 28 28" fill="#0c0c0c"><path d="M5.66406 4.60809L9.33259 10.9634H18.6627L13.9994 19.0481L21.3342 19.0451L25.9988 10.9634L22.3303 4.60809H5.66406Z"/><path d="M1.99609 10.9635H9.33316L14 19.0482L10.3296 25.4005L1.99609 10.9635Z"/></svg>';
+const one=+new URLSearchParams(location.search).get('s');if(one)document.body.className='one';
+document.fonts.load('92px "Inter Display"').then(()=>S.forEach((s,i)=>{if(one&&one!=i+1)return;
+ const e=document.createElement('section'),L=i?105:150,y0=i?660:645;if(!i)e.className='cover';
+ e.innerHTML=`<canvas width="2160" height="2700"></canvas><div class="top"><b>${logo}PIXELUP LABS</b><span>${i+1}/${S.length}</span></div>`;document.body.append(e);
+ const block=(k,t,x,y)=>{const d=document.createElement('div');d.className=k;d.textContent=t;e.append(d);const w=Math.ceil(d.offsetWidth/30)*30;d.style.cssText=`left:${x}px;top:${y}px;width:${w}px`;return[d,w]};
+ block('t',s.tab,60,y0-60);let end=0;
+ s.b.forEach((t,j)=>{const[d,w]=block(i?'b s':'b',t,60,y0+j*L),x=Math.min(60+s.step[j],1020-w);d.style.left=x+'px';end=x+w;if(x<60)console.warn('too wide',i+1,t)});
+ if(s.tail){const[d,w]=block('t',s.tail,0,y0+s.b.length*L);d.style.left=end-w+'px'}
+ if(s.li)e.insertAdjacentHTML('beforeend',`<ul>${s.li.map(t=>`<li>${t}</li>`).join('')}</ul>`);
+ const c=e.querySelector('canvas').getContext('2d');c.scale(2,2);
+ // ruler, with the guide line moving right one step per slide
+ for(let x=30;x<W;x+=30){c.fillStyle=x%150?'#e4e4ea':'#b9b9c4';c.fillRect(x,0,2,x%150?12:22)}
+ const gx=Math.round(W*(i+.5)/S.length/30)*30;c.fillStyle='#9aa1ff';c.fillRect(gx,105,2,(i?975:H)-105);c.fillStyle='#2436ff';c.fillRect(gx-8,0,18,22);
+ for(let q=0;q<W/N;q++){const n=Math.round(h(i+(q+.5)*N/W)*(i?.8:1)+rnd((q>>1)+i*36,3)*1.4);for(let r=0;r<n;r++){c.fillStyle=mix(.1+.34*Math.pow((r+1)/n,1.3)+rnd(q+i*72,r)*.07);c.fillRect(q*N,H-(r+1)*N,N-1,N-1)}}
+
+ if(i){c.translate(108,15);c.scale(.8,.8)}
+ ART[s.art](c)}));
+</script></body></html>

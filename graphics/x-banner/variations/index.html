@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>X banners, light mode</title>
+<style>@font-face{font-family:"Inter Display";src:url(../InterDisplay-Medium.ttf);font-weight:500}
+body{margin:0 auto;max-width:1100px;padding:40px 20px 80px;font:500 17px/1.4 "Inter Display";color:#0c0c0c;background:#fff}
+h1{font-size:32px;letter-spacing:-.03em;margin:0 0 8px;font-weight:500}label{color:#555}
+section{margin-top:48px}h2{font-size:20px;margin:0 0 12px;font-weight:500}h2 a{color:#2436ff;margin-left:12px;font-size:16px}
+.p{position:relative;padding-bottom:16%;border:1px solid #ddd}.p>img:first-child{display:block;width:100%}
+.p .a{position:absolute;left:2.7%;top:58%;width:22.3%;border-radius:50%;border:4px solid #fff;box-sizing:border-box}
+.off .a{display:none}.off .p{padding:0}</style>
+<h1>X banners, light mode</h1><label><input type="checkbox" checked onchange="document.body.classList.toggle('off',!this.checked)"> Show profile picture (position is approximate)</label>
+<main></main><script>
+const L=n=>`png/light-${n}@2x.png`,V=[['1A. Resolve, light',L('1a')],['1B. Startup to enterprise',L('1b')],['1C. PIXELUP LABS rising',L('1c')],['1D. Trust, in three steps',L('1d')],['1E. Not a risky bet',L('1e')],['1F. Seed to Series B',L('1f')],['1G. Four passes',L('1g')],['1H. Pixel perfect',L('1h')],['1I. Diagonal focus',L('1i')],['1J. Up',L('1j')],['1K. Mark in focus',L('1k')],['1L. Unknown to undeniable',L('1l')],['4. Pixel wall (the one you liked)','png/4@2x.png'],['4A. Staircase',L('4a')],['4B. Blue only',L('4b')],['4C. Small to big',L('4c')],['4D. Two rows',L('4d')],['1 + 4 combined',L('mix')],['Earlier: 1 pixel = $1M','png/5@2x.png'],['Earlier: original','../png/banner@2x.png']];
+document.querySelector('main').innerHTML=V.map(([n,f])=>`<section><h2>${n}<a href="${f}" download>Download PNG</a></h2><div class="p"><img src="${f}" alt="${n} banner"><img class="a" src="../avatar.png" alt=""></div></section>`).join('')
+</script></html>

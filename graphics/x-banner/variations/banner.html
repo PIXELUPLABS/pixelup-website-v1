@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>PIXELUP LABS X banner variations</title>
+<!-- 1500 x 500. banner.html?v=1..5. X's avatar covers roughly x 40-380, y 335-500: no text there. -->
+<style>
+@font-face{font-family:"Inter Display";src:url(../InterDisplay-Medium.ttf);font-weight:500}
+*{box-sizing:border-box;margin:0}
+body{width:1500px;height:500px;overflow:hidden;position:relative;background:#0c0c0c;color:#fff;font:500 24px/1.3 "Inter Display";letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
+canvas{position:absolute;inset:0;width:1500px;height:500px}
+h1{position:absolute;font-weight:500;letter-spacing:-.045em;line-height:1.02;white-space:nowrap}
+p{position:absolute;white-space:nowrap}
+.tile{position:absolute;width:100px;height:100px;display:grid;place-items:center}
+.tile svg{fill:currentColor}
+.col{position:absolute;bottom:0;text-align:left;font-size:17px;line-height:1.25;letter-spacing:-.01em}
+.col span{display:block;color:#6a6a76}
+</style><body><canvas width="3000" height="1000"></canvas><script src="marks.js"></script><script>
+const v=+new URLSearchParams(location.search).get('v')||1,c=document.querySelector('canvas').getContext('2d');c.scale(2,2);
+const add=h=>document.body.insertAdjacentHTML('beforeend',h);
+const MA='M20.5938 22.9268L13.2363 35.6689L0 12.7432H14.7148L20.5938 22.9268Z',MB='M41.1885 12.7441L35.3086 22.9287L20.5947 22.9268L26.4736 12.7441H14.7158L7.3584 0H33.8301L41.1885 12.7441Z';
+const R=[[243,243,255],[154,161,255],[47,66,255],[36,54,255],[27,43,217]];
+const mix=t=>{t=Math.max(0,Math.min(.999,t))*4;const k=t|0,f=t-k;return R[k].map((a,j)=>Math.round(a+(R[k+1][j]-a)*f))};
+const rgb=a=>`rgb(${a})`,rnd=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
+const fit=()=>document.querySelectorAll('.tile svg').forEach(e=>{const X=[],Y=[],I=e.getScreenCTM().inverse();e.querySelectorAll('path').forEach(p=>{const m=I.multiply(p.getScreenCTM()),n=p.getTotalLength();for(let i=0;i<=600;i++){const q=p.getPointAtLength(n*i/600).matrixTransform(m);X.push(q.x);Y.push(q.y)}});const x=Math.min(...X),y=Math.min(...Y),w=Math.max(...X)-x,h=Math.max(...Y)-y,k=Math.min(60/w,48/h);e.setAttribute('viewBox',[x,y,w,h].join(' '));e.setAttribute('width',w*k);e.setAttribute('height',h*k)});
+const V={
+// 1. one line that resolves from coarse pixels to sharp type
+1(){const o=document.createElement('canvas');o.width=1500;o.height=500;const g=o.getContext('2d',{willReadFrequently:true});g.font='500 148px "Inter Display"';g.letterSpacing='-7px';g.fillStyle='#fff';const w=g.measureText('Look enterprise ready').width,x0=(1500-w)/2;g.fillText('Look enterprise ready',x0,250);
+ const d=g.getImageData(0,0,1500,500).data,zones=[[0,360,20],[360,600,12],[600,840,6]];
+ for(const[a,b,n]of zones)for(let x=a;x<b;x+=n)for(let y=100;y<316;y+=n){let s=0;for(let i=0;i<n;i++)for(let j=0;j<n;j++)s+=d[((y+j)*1500+x+i)*4+3];s/=n*n*255;if(s<.12)continue;const t=Math.max(0,(x-120)/720),q=mix(.62-.55*t);c.globalAlpha=Math.min(1,.25+s);c.fillStyle=rgb(q);c.fillRect(x,y,n-1,n-1)}
+ c.globalAlpha=1;c.save();c.beginPath();c.rect(840,0,660,500);c.clip();c.font=g.font;c.letterSpacing=g.letterSpacing;c.fillStyle='#fff';c.fillText('Look enterprise ready',x0,250);c.restore();
+ add(`<p style="right:${x0}px;top:392px;color:#9a9a9a">Brands, websites and products for startups</p>`)},
+// 2. the mark, cropped huge, lit by the brand glow
+2(){const S=21,X=690,Y=-120;c.save();c.translate(X,Y);c.scale(S,S);const p=new Path2D(MA+MB);c.clip(p);c.scale(1/S,1/S);c.translate(-X,-Y);
+ for(let i=0;i<30;i++){const x=680+i*30,u=i/29,g=c.createLinearGradient(0,-40-u*260,0,640-u*170);[[0,'#0c0c0c'],[.3,'#1b2bd9'],[.58,'#2f42ff'],[.8,'#9aa1ff'],[1,'#f3f3ff']].forEach(s=>g.addColorStop(...s));c.fillStyle=g;c.fillRect(x,0,30.5,500);const s=c.createLinearGradient(x,0,x+30,0);s.addColorStop(0,'rgba(255,255,255,.16)');s.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=s;c.fillRect(x,0,30,500)}c.restore();
+ add(`<h1 style="left:60px;top:56px;font-size:68px">We build brands<br>that command<br>enterprise trust</h1>`)},
+// 3. stepped glow, one sentence
+3(){for(let i=0;i<30;i++){const u=i/29,top=430-Math.pow(u,1.5)*620,g=c.createLinearGradient(0,top,0,top+640);[[0,'#1b2bd9'],[.25,'#2436ff'],[.55,'#2f42ff'],[.85,'#9aa1ff'],[1,'#f3f3ff']].forEach(s=>g.addColorStop(...s));c.fillStyle='#1b2bd9';c.fillRect(i*50,0,50,500);c.fillStyle=g;c.fillRect(i*50,0,50.5,500);const s=c.createLinearGradient(i*50,0,i*50+50,0);s.addColorStop(0,`rgba(255,255,255,${.05+.1*u})`);s.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=s;c.fillRect(i*50,0,50,500)}
+ add(`<h1 style="left:60px;top:52px;font-size:124px">A market leader,<br><span style="opacity:.5">not a risky bet</span></h1>`)},
+// 4. client marks as pixels in a wall
+4(){document.body.style.background='#fff';document.body.style.color='#0c0c0c';
+ for(let x=6;x<15;x++)for(let y=0;y<5;y++){const e=(x-6)/8,r=rnd(x+2,y+7);if(r>.25+e*1.1)continue;c.fillStyle=rgb(mix(.05+r*.75));c.fillRect(x*100,y*100,100,100)}
+ const at=[[13,0],[10,1],[8,3],[12,3],[14,2],[11,4],[9,0],[13,4],[11,2]];
+ add(at.map(([x,y],i)=>{const m=MARKS[i];return `<div class="tile" style="left:${x*100}px;top:${y*100}px;background:${m[1]};color:${m[2]}"><svg>${m[3]}</svg></div>`}).join('')+`<h1 style="left:60px;top:56px;font-size:72px">The studio behind<br>the brands<br>you trust</h1>`);fit()},
+// 5. funding chart: one pixel is $1M. Figures from lib/clients.ts
+5(){document.body.style.background='#fff';document.body.style.color='#0c0c0c';
+ const D=[['CTGT',7,'$7.2M'],['Streamline',9,'$8.6M'],['Sully',22,'$22M'],['Pogo',32,'$32M'],['Greptile',50,'$50M'],['Bland',50,'$50M'],['Reducto',75,'$75M']],n=20,W=5;
+ D.forEach(([a,m,l],i)=>{const x=560+i*130;for(let k=0;k<m;k++){const r=k/W|0,q=k%W,h=Math.ceil(m/W);c.fillStyle=rgb(mix(.3+.6*(r+1)/h*(.4+.6*i/6)+rnd(k,i)*.08));c.fillRect(x+q*n,480-r*n,n-1,n-1)}
+  add(`<div class="col" style="left:${x}px;bottom:${Math.ceil(m/W)*n+10}px">${a}<span>${l}</span></div>`)});
+ add(`<h1 style="left:60px;top:52px;font-size:76px">Brands for startups<br>on the way up</h1><p style="left:62px;top:232px;color:#6a6a76;font-size:22px"><i style="display:inline-block;width:19px;height:19px;background:#2436ff;margin-right:10px;vertical-align:-3px"></i>1 pixel = $1M, latest round or total raised</p>`)}
+};
+document.fonts.load('148px "Inter Display"').then(()=>V[v]());
+</script></body></html>

@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>PIXELUP LABS X banner</title>
+<!-- 1500 x 500. Everything sits on a 20px grid. X covers roughly x 40-380, y 335-500 with the avatar, so keep that area free of text. -->
+<style>
+@font-face{font-family:"Inter Display";src:url(InterDisplay-Medium.ttf);font-weight:500}
+:root{--blue:#2436ff;--soft:#9aa1ff;--pale:#f3f3ff}
+*{box-sizing:border-box;margin:0}
+body{width:1500px;height:500px;overflow:hidden;position:relative;background:#fff;color:#fff;font:500 72px/80px "Inter Display";letter-spacing:-.045em;-webkit-font-smoothing:antialiased}
+canvas{position:absolute;inset:0;width:1500px;height:500px}
+.b{position:absolute;height:80px;padding:0 14px;background:var(--blue);white-space:nowrap;line-height:70px}
+.t{position:absolute;height:20px;padding:0 10px;background:var(--blue);font-size:15px;line-height:21px;letter-spacing:0;white-space:nowrap}
+.l{position:absolute;display:flex;justify-content:space-between;align-items:center;left:880px;width:560px;height:40px}
+.l i{display:block;background:var(--blue);-webkit-mask:var(--m) center/contain no-repeat}
+.c{position:absolute;width:12px;height:12px;border:solid var(--blue);border-width:2px 0 0 2px}
+.g{position:absolute;background:var(--soft)}
+</style><body><canvas width="3000" height="1000"></canvas>
+<div class="g" style="left:840px;top:0;width:1px;height:500px"></div>
+<div class="c" style="left:860px;top:40px"></div><div class="c" style="left:1448px;top:40px;transform:scaleX(-1)"></div>
+<div class="c" style="left:860px;top:448px;transform:scaleY(-1)"></div><div class="c" style="left:1448px;top:448px;transform:scale(-1)"></div>
+<div class="t" style="left:640px;top:100px">pixelup.fig</div>
+<div class="b" style="left:640px;top:120px">Brands that</div>
+<div class="b" style="left:780px;top:200px">command</div>
+<div class="b" style="left:840px;top:280px">enterprise trust</div>
+<div class="t" id="end" style="top:360px">Seed → Series B</div>
+<div class="l" style="top:56px" data-l="greptile:142:33 bland:84:28 reducto:118:27 chatbase:136:25"></div>
+<div class="l" style="top:408px" data-l="streamline:142:26 sully:98:26 pogo:76:36 valley:100:26"></div>
+<script>
+// widths snap up to the 20px grid so the blocks step like pixels
+const fit=()=>{document.querySelectorAll('.b,.t').forEach(e=>{e.style.width='';e.style.width=Math.ceil(e.offsetWidth/20)*20+'px'});const l=[...document.querySelectorAll('.b')].at(-1),e=document.getElementById('end');e.style.left=l.offsetLeft+l.offsetWidth-e.offsetWidth+'px'};
+document.fonts.load('72px "Inter Display"').then(fit);
+document.querySelectorAll('.l').forEach(r=>r.innerHTML=r.dataset.l.split(' ').map(s=>{const[n,w,h]=s.split(':');return `<i style="--m:url(logos/${n}.svg);width:${w}px;height:${h}px"></i>`}).join(''));
+const c=document.querySelector('canvas').getContext('2d');c.scale(2,2);
+// ruler
+for(let x=20;x<1500;x+=20){c.fillStyle=x%100?'#e4e4ea':'#b9b9c4';c.fillRect(x,0,1,x%100?7:13)}
+const ramp=[[243,243,255],[154,161,255],[47,66,255],[36,54,255],[27,43,217]];
+const mix=t=>{t=Math.max(0,Math.min(.999,t))*4;const k=t|0,f=t-k;return 'rgb('+ramp[k].map((v,j)=>Math.round(v+(ramp[k+1][j]-v)*f))+')'};
+const rnd=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
+const N=10,A=new Path2D('M20.5938 22.9268L13.2363 35.6689L0 12.7432H14.7148Z'),B=new Path2D('M41.1885 12.7441L35.3086 22.9287L20.5947 22.9268L26.4736 12.7441H14.7158L7.3584 0H33.8301Z');
+const S=7.85,X=250,Y=40,px=(x,y,t,s=N-1)=>{c.fillStyle=mix(t);c.fillRect(x*N+(N-1-s)/2,y*N+(N-1-s)/2,s,s)};
+const t0=document.createElement('canvas').getContext('2d');
+const cov=(p,x,y)=>{let n=0;for(let i=0;i<4;i++)for(let j=0;j<4;j++)n+=t0.isPointInPath(p,((x+(i+.5)/4)*N-X)/S,((y+(j+.5)/4)*N-Y)/S);return n/16};
+// terrain: steps up to the right, falls away before the headline
+const pts=[[0,3],[12,4],[24,6],[36,9],[46,13],[53,16],[57,15],[61,9],[66,4],[74,2],[84,0]];
+const h=x=>{for(let j=1;j<pts.length;j++)if(x<=pts[j][0]){const[a,b]=pts[j-1],[d,e]=pts[j];let t=(x-a)/(d-a);t=t*t*(3-2*t);return b+(e-b)*t}return 0};
+for(let x=0;x<84;x++){const n=Math.round(h(x)+rnd(x>>1,3)*1.4);for(let r=0;r<n;r++)px(x,49-r,.1+.3*Math.pow((r+1)/n,1.3)+rnd(x,r)*.07)}
+// mark
+for(let y=0;y<50;y++)for(let x=0;x<70;x++){const a=cov(A,x,y),b=cov(B,x,y),k=Math.max(a,b);if(k<.52)continue;
+ const t=a>b?.98-.03*(y-17)+rnd(x,y)*.1:.42+.013*(x-13)+.012*y+rnd(x,y)*.12;px(x,y,Math.max(.3,t),9)}
+// pixels lifting off the mark
+for(let y=2;y<30;y++)for(let x=48;x<63;x++){const d=(x-48)/15;if(cov(B,x,y)<.1&&rnd(x+9,y+4)>.86+.13*d&&y<21-d*12)px(x,y,.55-.35*d,9-Math.round(4*d))}
+</script></body></html>

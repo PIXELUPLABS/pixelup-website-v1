@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>PIXELUP LABS X banners, light</title>
+<!-- 1500 x 500. light.html?v=1a..1l (Resolve), 4a..4d (Pixel wall), mix. X's avatar covers roughly x 40-380, y 335-500: no text there. -->
+<style>
+@font-face{font-family:"Inter Display";src:url(../InterDisplay-Medium.ttf);font-weight:500}
+*{box-sizing:border-box;margin:0}
+body{width:1500px;height:500px;overflow:hidden;position:relative;background:#fff;color:#0c0c0c;font:500 24px/1.3 "Inter Display";letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
+canvas{position:absolute;inset:0;width:1500px;height:500px}
+h1{position:absolute;left:60px;top:56px;font-weight:500;font-size:72px;letter-spacing:-.045em;line-height:1.02;white-space:nowrap}
+p{position:absolute;white-space:nowrap;color:#6a6a76}
+.tile{position:absolute;display:grid;place-items:center}
+.tile svg{fill:currentColor}
+</style><body><canvas width="3000" height="1000"></canvas><script src="marks.js"></script><script>
+const v=new URLSearchParams(location.search).get('v')||'1a',c=document.querySelector('canvas').getContext('2d');c.scale(2,2);
+const add=h=>document.body.insertAdjacentHTML('beforeend',h);
+const R=[[243,243,255],[154,161,255],[47,66,255],[36,54,255],[27,43,217]],INK=[12,12,12],BLUE=[36,54,255];
+const lerp=(a,b,t)=>a.map((q,i)=>Math.round(q+(b[i]-q)*Math.max(0,Math.min(1,t))));
+const mix=t=>{t=Math.max(0,Math.min(.999,t))*4;return lerp(R[t|0],R[(t|0)+1],t%1)};
+const rnd=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
+const sq=(x,y,s,t)=>{c.fillStyle=`rgb(${mix(t)})`;c.fillRect(x,y,s,s)};
+// draws text through zones [x0,y0,x1,y1,pixel size, colour]; size 0 is sharp type
+const rez=(lines,zones)=>{const o=document.createElement('canvas');o.width=1500;o.height=500;const g=o.getContext('2d',{willReadFrequently:true});
+ const put=(k,f)=>{k.fillStyle=f;if(typeof lines=='function')return lines(k);for(const[s,x,y,z]of lines){k.font=`500 ${z}px "Inter Display"`;k.letterSpacing=-.045*z+'px';k.fillText(s,x,y)}};put(g,'#000');const d=g.getImageData(0,0,1500,500).data;
+ for(const[a,b,e,f,n,q]of zones){if(!n){c.save();c.beginPath();c.rect(a,b,e-a,f-b);c.clip();put(c,`rgb(${q})`);c.restore();continue}
+  for(let x=a;x<e;x+=n)for(let y=b;y<f;y+=n){let s=0;for(let i=0;i<n;i++)for(let j=0;j<n;j++)s+=(d[((y+j)*1500+x+i)*4+3]||0);s/=n*n*255;if(s<.14)continue;c.globalAlpha=Math.min(1,.12+s*1.15);c.fillStyle=`rgb(${typeof q=='function'?q(x,y):q})`;c.fillRect(x,y,n-1,n-1)}c.globalAlpha=1}};
+const tile=(i,x,y,s,mono)=>{const m=MARKS[i];add(`<div class="tile" data-s="${s}" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;background:${mono||m[1]};color:${mono?'#fff':m[2]}"><svg ${mono?'class="mono"':''}>${mono?m[3].replace(/fill="#[^"]+"/g,''):m[3]}</svg></div>`)};
+const fit=()=>document.querySelectorAll('.tile svg').forEach(e=>{const X=[],Y=[],I=e.getScreenCTM().inverse(),z=e.parentNode.dataset.s/100;e.querySelectorAll('path').forEach(p=>{const m=I.multiply(p.getScreenCTM()),n=p.getTotalLength();for(let i=0;i<=600;i++){const q=p.getPointAtLength(n*i/600).matrixTransform(m);X.push(q.x);Y.push(q.y)}});const x=Math.min(...X),y=Math.min(...Y),w=Math.max(...X)-x,h=Math.max(...Y)-y,k=Math.min(60/w,48/h)*z;e.setAttribute('viewBox',[x,y,w,h].join(' '));e.setAttribute('width',w*k);e.setAttribute('height',h*k)});
+const W=(s,z)=>{c.save();c.font=`500 ${z}px "Inter Display"`;c.letterSpacing=-.045*z+'px';const w=c.measureText(s).width;c.restore();return Math.round(w)};
+const MARK=new Path2D('M20.5938 22.9268L13.2363 35.6689L0 12.7432H14.7148L20.5938 22.9268ZM41.1885 12.7441L35.3086 22.9287L20.5947 22.9268L26.4736 12.7441H14.7158L7.3584 0H33.8301L41.1885 12.7441Z');
+const fade=(a,b)=>x=>lerp(BLUE,INK,(x-a)/(b-a));
+// MARKS: 0 Greptile 1 Chatbase 2 Fuse 3 CTGT 4 Autumn 5 Replay 6 Valley 7 Monumint 8 Reducto
+const V={
+'1a'(){rez([['Look enterprise ready',116,250,148]],[[108,100,360,316,12,BLUE],[360,100,600,316,8,BLUE],[600,100,840,316,5,fade(600,840)],[840,0,1500,500,0,INK]]);add('<p style="right:108px;top:392px">Brands, websites and products for startups</p>')},
+'1b'(){rez([['From startup',56,160,136],['to enterprise ready',420,318,136]],[[48,48,1500,204,12,x=>mix(.42+(x-48)/2600)],[0,206,1500,500,0,INK]])},
+'1c'(){rez([['PIXELUP LABS',52,250,226]],[[0,0,1500,160,0,INK],[48,160,1500,190,5,INK],[48,190,1500,222,8,lerp(INK,BLUE,.6)],[48,222,1500,258,12,BLUE]]);
+ for(let x=48;x<1452;x+=12)for(let y=258;y<330;y+=12)if(rnd(x,y)>.8+(y-258)/360)sq(x,y,11,.55-(y-258)/200);add('<p style="right:60px;top:400px;font-size:30px;color:#0c0c0c">Brands that command enterprise trust</p>')},
+'1d'(){rez([['Trust',60,240,190],['Trust',552,240,190],['Trust',1044,240,190]],[[48,60,516,300,18,mix(.36)],[540,60,1008,300,8,BLUE],[1030,0,1500,500,0,INK]]);add('<p style="right:60px;top:392px;font-size:30px;color:#0c0c0c">We bring startup brands into focus</p>')},
+// the risky word is censored
+'1e'(){const z=196,x=Math.round((1500-W('Not a risky bet',z))/2),a=x+W('Not a ',z)-4,b=a+Math.ceil((W('risky',z)+6)/14)*14;rez([['Not a risky bet',x,240,z]],[[0,0,a,500,0,INK],[a,72,b,296,14,BLUE],[b,0,1500,500,0,INK]]);add(`<p style="right:${x}px;top:392px;font-size:30px;color:#0c0c0c">Brands that command enterprise trust</p>`)},
+// each round gets sharper
+'1f'(){const z=136,g=80,w=['Seed','Series A','Series B'].map(t=>W(t,z)),x=Math.round((1500-w[0]-w[1]-w[2]-2*g)/2),b=x+w[0]+g,d=b+w[1]+g;rez([['Seed',x,230,z],['Series A',b,230,z],['Series B',d,230,z]],[[x-4,90,b-20,272,15,mix(.4)],[b-4,90,d-20,272,7,BLUE],[d-10,0,1500,500,0,INK]]);add(`<p style="right:${x}px;top:392px;font-size:30px;color:#0c0c0c">A brand that keeps up with your raise</p>`)},
+// same line, four passes
+'1g'(){const z=104,t='Look enterprise ready',x=1440-W(t,z);[[16,mix(.3)],[10,mix(.42)],[5,BLUE],[0,INK]].forEach(([n,q],i)=>{const y=112+i*106;rez([[t,x,y,z]],[[x-4,y-88,1500,y+34,n,q]])})},
+'1h'(){const z=228,x=Math.round((1500-W('Pixel perfect',z))/2),a=x+W('Pixel ',z)-12;rez([['Pixel perfect',x,256,z]],[[x-4,64,a,328,14,(X)=>mix(.45+(X-x)/2400)],[a,0,1500,500,0,INK]]);add(`<p style="right:${x}px;top:400px;font-size:30px;color:#0c0c0c">Brands, websites and products for startups</p>`)},
+// two lines, focus moves on a diagonal
+'1i'(){const L=[['Brands that command',60,164,136],['enterprise trust',W('Brands that command',136)+60-W('enterprise trust',136)+160,304,136]],o=[];[[40,204,0],[204,344,220]].forEach(([y,f,k])=>{const h=f-y;o.push([48,y,300+k,y+h,10,BLUE],[300+k,y,540+k,y+h,6,BLUE],[540+k,y,740+k,y+h,4,fade(540+k,740+k)],[740+k,y,1500,y+h,0,INK])});rez(L,o)},
+// giant Up, rising into focus
+'1j'(){const z=520,x=1440-W('Up',z);rez([['Up',x,408,z]],[[x-10,0,1500,150,0,INK],[x-10,150,1500,220,5,INK],[x-10,220,1500,300,10,lerp(INK,BLUE,.65)],[x-10,300,1500,500,20,(X,y)=>mix(.62-(y-300)/600)]]);add('<h1 style="font-size:80px">Move your<br>brand up</h1>')},
+// the mark comes into focus
+'1k'(){const S=11.6,X=960,Y=44;rez(k=>{k.save();k.translate(X,Y);k.scale(S,S);k.fill(MARK);k.restore()},[[940,24,1100,484,20,mix(.38)],[1100,24,1220,484,10,BLUE],[1220,24,1300,484,5,fade(1220,1300)],[1300,0,1500,500,0,INK]]);add('<h1 style="font-size:100px">Your brand,<br>in focus</h1>')},
+// sharp on both sides of one word
+'1l'(){const z=126,t='From unknown to undeniable',q=Math.min(z,Math.floor(z*1380/W(t,z))),x=Math.round((1500-W(t,q))/2),a=x+W('From ',q)-4,b=x+W('From unknown ',q)-8;rez([[t,x,236,q]],[[0,0,a,500,0,INK],[a,120,b,276,10,X=>mix(.3+.35*(X-a)/(b-a))],[b,0,1500,500,0,INK]]);add(`<p style="right:${x}px;top:392px;font-size:30px;color:#0c0c0c">Brands, websites and products for startups</p>`)},
+'4a'(){for(let x=0;x<15;x++){const h=[0,0,0,0,0,1,1,2,2,3,3,4,4,5,5][x];for(let r=0;r<h;r++)sq(x*100,400-r*100,100,.12+.6*rnd(x+3,r+5))}
+ [[6,4,6],[8,3,2],[9,4,7],[10,2,8],[11,3,5],[12,1,1],[13,2,4],[13,4,3],[14,0,0]].forEach(([x,y,i])=>tile(i,x*100,y*100,100));add('<h1 style="font-size:80px">Brands that take<br>startups up</h1>')},
+'4b'(){for(let x=7;x<15;x++)for(let y=0;y<5;y++)if(rnd(x+2,y+7)<.4+(x-7)/7)sq(x*100,y*100,99,.1+.3*rnd(x,y));
+ [[13,0,0],[10,1,1],[8,3,2],[12,3,3],[14,2,4],[11,4,5],[9,0,6],[13,4,7],[11,2,8]].forEach(([x,y,i],k)=>tile(i,x*100,y*100,99,k%2?'#2436ff':'#1b2bd9'));add('<h1>Built pixel by pixel,<br>for enterprise<br>trust</h1>')},
+'4c'(){const B=[[1300,0,0],[1300,200,1],[1100,100,8],[1100,300,4]];
+ for(let x=700;x<1500;x+=25)for(let y=0;y<500;y+=25){const n=x>=1100?100:x>=900?50:25,X=x-(x-700)%n,Y=y-y%n;if(x!=X||y!=Y)continue;if(B.some(b=>x>=b[0]&&x<b[0]+200&&y>=b[1]&&y<b[1]+200))continue;const u=(x-700)/800;if(rnd(x/25,y/25+2)>.12+u*1.5)continue;sq(x,y,n-1,.12+.6*rnd(x/n+1,y/n+4))}
+ B.forEach(([x,y,i])=>tile(i,x,y,199));[[1400,400,5],[1300,400,2],[1200,0,6]].forEach(([x,y,i])=>tile(i,x,y,99));add('<h1>Small details.<br>Big trust.</h1>')},
+'4d'(){const o=[0,8,1,6,2,4,5,3,7];for(let x=0;x<15;x++)for(let y=3;y<5;y++)if(x>4&&!(y==3&&x<6))sq(x*100,y*100,100,.1+.55*rnd(x+1,y));o.forEach((i,k)=>tile(i,(6+k)*100,k%2?400:300,100));add('<h1 style="font-size:104px;top:64px">Brands enterprises trust</h1>')},
+'mix'(){rez([['Look enterprise ready',116,206,148]],[[108,64,360,280,12,BLUE],[360,64,600,280,8,BLUE],[600,64,840,280,5,fade(600,840)],[840,0,1500,300,0,INK]]);
+ const at=[0,8,1,6,2,4,5,3,7];at.forEach((i,k)=>tile(i,(6+k)*100,400,100));sq(500,400,100,.2);sq(400,400,100,.08)}
+};
+document.fonts.load('148px "Inter Display"').then(()=>{V[v]();fit()});
+</script></body></html>
